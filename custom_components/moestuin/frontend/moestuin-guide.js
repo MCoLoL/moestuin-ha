@@ -48,6 +48,7 @@ const TEXTS = {
     week: "l/m² per week",
     grow: "Teeltinfo",
     kitchen: "In de keuken",
+    source: "Bron",
     tips: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", expert: "Volgens Wim Lybaert", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten" },
     caution: "Let op",
     about: "Over dit ras",
@@ -107,6 +108,7 @@ const TEXTS = {
     week: "l/m² per week",
     grow: "Growing info",
     kitchen: "In the kitchen",
+    source: "Source",
     tips: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", expert: "According to Wim Lybaert", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers" },
     caution: "Caution",
     about: "About this variety",
@@ -166,6 +168,7 @@ const TEXTS = {
     week: "l/m² par semaine",
     grow: "Conseils de culture",
     kitchen: "En cuisine",
+    source: "Source",
     tips: { thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", expert: "Selon Wim Lybaert", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs" },
     caution: "Attention",
     about: "À propos de cette variété",
@@ -225,6 +228,7 @@ const TEXTS = {
     week: "l/m² pro Woche",
     grow: "Anbautipps",
     kitchen: "In der Küche",
+    source: "Quelle",
     tips: { thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", expert: "Laut Wim Lybaert", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen" },
     caution: "Vorsicht",
     about: "Über diese Sorte",
@@ -460,7 +464,7 @@ class MoestuinGuide extends HTMLElement {
       [t.facts.days, p.days_to_harvest ? t.days(p.days_to_harvest) : null],
     ].filter(([, value]) => value);
     const from = p.expert_source;
-    const source = from ? ` <a href="${esc(from.url)}" target="_blank" rel="noopener noreferrer">${esc(from.name)}</a>` : "";
+    const source = from ? `<br><a class="link" href="${esc(from.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source)}: ${esc(from.name)}</a>` : "";
     const tips = (keys) => keys.filter((k) => p.tips[k]).map((k) => `<h4>${esc(t.tips[k])}</h4><p>${esc(p.tips[k])}${k === "expert" ? source : ""}</p>`).join("");
     const rows = Object.keys(ACTIONS).filter((a) => p[a]?.length);
     const neighbours = (list, label, cls) =>
