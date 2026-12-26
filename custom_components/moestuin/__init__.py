@@ -1,4 +1,4 @@
-"""The Moestuin (vegetable garden) integration."""
+"""The Harvestino (vegetable garden) integration."""
 
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ from .const import (
     ATTR_LOG,
     ATTR_RATING,
     ATTR_VERDICT,
+    NAME,
+    OLD_NAME,
     SERVICE_REVIEW_PLANT,
     VERDICTS,
     CONF_AI_TASK_ENTITY,
@@ -183,7 +185,7 @@ REMOVE_LOG_ENTRY_SCHEMA = vol.Schema(
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Register the Moestuin actions and the dashboard card."""
+    """Register the Harvestino actions and the dashboard card."""
     await async_register_card(hass)
     async_register_guide(hass)
 
@@ -385,7 +387,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> bool:
-    """Set up Moestuin from a config entry."""
+    """Set up Harvestino from a config entry."""
+    if entry.title == OLD_NAME:
+        # Set up before v0.40, when the app had another name. A title the user chose stays.
+        hass.config_entries.async_update_entry(entry, title=NAME)
     language = entry.options.get(CONF_LANGUAGE, entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE))
     crops = await hass.async_add_executor_job(
         partial(CropDatabase.load, zone=garden_zone(hass, entry), language=language)
@@ -423,7 +428,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
         hass, entry.runtime_data.async_fill_missing_photos(hass), "moestuin_fill_photos"
     )
     if entry.runtime_data.option(CONF_SIDEBAR, True):
-        await async_register_app_panel(hass, "Moestuin")
+        await async_register_app_panel(hass, NAME)
     return True
 
 

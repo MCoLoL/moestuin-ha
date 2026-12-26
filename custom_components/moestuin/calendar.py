@@ -1,4 +1,4 @@
-"""Sowing and harvest calendar for the Moestuin integration."""
+"""Sowing and harvest calendar for the Harvestino integration."""
 
 from __future__ import annotations
 

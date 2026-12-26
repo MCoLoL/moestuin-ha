@@ -17,8 +17,8 @@ from custom_components.moestuin.notifications import build_messages
 
 from .conftest import make_forecast
 
-GARDEN = "sensor.moestuin_my_garden"
-FROST = "binary_sensor.moestuin_night_frost"
+GARDEN = "sensor.harvestino_my_garden"
+FROST = "binary_sensor.harvestino_night_frost"
 APRIL = datetime(2027, 4, 1, 12, tzinfo=UTC)
 DECEMBER = datetime(2026, 12, 17, 12, tzinfo=UTC)
 
@@ -194,7 +194,7 @@ async def test_pots_dry_out_sooner(hass: HomeAssistant, entry) -> None:
 
 async def test_calendar_and_overviews_in_april(hass: HomeAssistant, april, entry, separate_messages) -> None:
     """Tomatoes can go into the greenhouse in April; the overviews and message say so."""
-    sensor = "sensor.moestuin_plant_out_this_month"
+    sensor = "sensor.harvestino_plant_out_this_month"
     assert hass.states.get(sensor).attributes["under_glass"] == {}
     bed = await _bed(hass, "greenhouse", "Tomaat")
     state = hass.states.get(sensor)

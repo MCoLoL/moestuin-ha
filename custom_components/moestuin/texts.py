@@ -46,7 +46,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "label.months": "Kalender",
         "label.photo": "Foto",
         "label.source_ai": "Gegevens aangevuld door AI, controleer ze even.",
-        "notify.title": "Moestuin",
+        "notify.title": "Harvestino",
         "notify.frost": "Kans op nachtvorst ({temp}°C op {day}). Dek gevoelige planten af: {crops}.",
         "notify.frost_general": "Kans op nachtvorst ({temp}°C op {day}). Dek gevoelige planten af.",
         "notify.cold": "Koude nacht verwacht ({temp}°C op {day}), geen vorst. Te koud voor: {crops}. Dek ze af of zet ze binnen.",

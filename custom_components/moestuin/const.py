@@ -1,9 +1,12 @@
-"""Constants for the Moestuin integration."""
+"""Constants for the Harvestino integration."""
 
 from datetime import timedelta
 from typing import Final
 
+# The domain keeps the first name of the app: changing it would break existing gardens and automations.
 DOMAIN: Final = "moestuin"
+NAME: Final = "Harvestino"
+OLD_NAME: Final = "Moestuin"
 
 CONF_LANGUAGE: Final = "language"
 CONF_LOCATION: Final = "location"

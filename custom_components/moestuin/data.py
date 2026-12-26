@@ -1,4 +1,4 @@
-"""Runtime data shared by the Moestuin platforms."""
+"""Runtime data shared by the Harvestino platforms."""
 
 from __future__ import annotations
 

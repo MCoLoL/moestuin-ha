@@ -14,9 +14,9 @@ from custom_components.moestuin.notifications import build_messages
 
 from .conftest import make_forecast
 
-FROST = "binary_sensor.moestuin_night_frost"
-WATER = "binary_sensor.moestuin_watering_needed"
-PESTS = "sensor.moestuin_pests_and_diseases_this_month"
+FROST = "binary_sensor.harvestino_night_frost"
+WATER = "binary_sensor.harvestino_watering_needed"
+PESTS = "sensor.harvestino_pests_and_diseases_this_month"
 DECEMBER = datetime(2026, 12, 17, 12, tzinfo=UTC)
 APRIL = datetime(2027, 4, 25, 12, tzinfo=UTC)
 WINTER = {12, 1, 2}
@@ -82,7 +82,7 @@ async def _add(hass: HomeAssistant, *names: str) -> None:
     for name in names:
         await hass.services.async_call(
             "todo", "add_item", {"item": name},
-            target={"entity_id": "todo.moestuin_my_garden"}, blocking=True,
+            target={"entity_id": "todo.harvestino_my_garden"}, blocking=True,
         )
 
 

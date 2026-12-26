@@ -1,4 +1,4 @@
-"""Tests for sharing new plants with the Moestuin plant inbox (opt-in)."""
+"""Tests for sharing new plants with the Harvestino plant inbox (opt-in)."""
 
 from unittest.mock import patch
 

@@ -1,4 +1,4 @@
-"""Config flow for the Moestuin integration."""
+"""Config flow for the Harvestino integration."""
 
 from __future__ import annotations
 
@@ -42,6 +42,7 @@ from .const import (
     CONF_SHARE_PLANTS,
     CONF_SIDEBAR,
     CONF_WEATHER_ENTITY,
+    NAME,
     SHARE_URL,
     DEFAULT_LANGUAGE,
     DEFAULT_NOTIFY_TIME,
@@ -125,7 +126,7 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
 
 
 class MoestuinConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle the setup of the Moestuin integration."""
+    """Handle the setup of the Harvestino integration."""
 
     VERSION = 1
 
@@ -142,7 +143,7 @@ class MoestuinConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             location = user_input.pop(CONF_LOCATION)
             return self.async_create_entry(
-                title="Moestuin",
+                title=NAME,
                 data={
                     **user_input,
                     CONF_LATITUDE: location[CONF_LATITUDE],

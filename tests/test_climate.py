@@ -187,7 +187,7 @@ def test_weather_in_other_units() -> None:
 async def test_choose_a_climate(hass: HomeAssistant, entry) -> None:
     """The climate is found from the location, until the user picks another one."""
     assert entry.runtime_data.crops.zone == TEMPERATE
-    attributes = hass.states.get("sensor.moestuin_crop_database").attributes
+    attributes = hass.states.get("sensor.harvestino_crop_database").attributes
     assert (attributes["climate"], attributes["climate_auto"]) == (TEMPERATE, True)
 
     result = await hass.config_entries.options.async_init(entry.entry_id)
@@ -196,7 +196,7 @@ async def test_choose_a_climate(hass: HomeAssistant, entry) -> None:
     hass.config_entries.async_update_entry(entry, options={CONF_CLIMATE: COOL})
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
-    attributes = hass.states.get("sensor.moestuin_crop_database").attributes
+    attributes = hass.states.get("sensor.harvestino_crop_database").attributes
     assert (attributes["climate"], attributes["climate_auto"]) == (COOL, False)
     tomato = next(crop for crop in attributes["crops"] if crop["id"] == "tomato")
     assert tomato["months"]["plant_out"] == [6]
@@ -212,13 +212,13 @@ async def test_height_only_counts_near_home(hass: HomeAssistant) -> None:
 async def test_scottish_garden(hass: HomeAssistant, entry) -> None:
     """A garden near Edinburgh gets the cool calendar, also for plants that are already in it."""
     await hass.services.async_call(
-        "todo", "add_item", {"item": "Tomaat"}, target={"entity_id": "todo.moestuin_my_garden"}, blocking=True
+        "todo", "add_item", {"item": "Tomaat"}, target={"entity_id": "todo.harvestino_my_garden"}, blocking=True
     )
     data = {**entry.data, CONF_LATITUDE: 55.95, CONF_LONGITUDE: -3.19}
     hass.config_entries.async_update_entry(entry, data=data)
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
-    plant = hass.states.get("sensor.moestuin_my_garden").attributes["plants"][0]
+    plant = hass.states.get("sensor.harvestino_my_garden").attributes["plants"][0]
     assert plant["months"]["plant_out"] == [6]
 
 
@@ -290,7 +290,7 @@ async def test_feeding_in_florida(hass: HomeAssistant, entry) -> None:
     hass.config_entries.async_update_entry(entry, data=data)
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.services.async_call(
-        "todo", "add_item", {"item": "Tomaat"}, target={"entity_id": "todo.moestuin_my_garden"}, blocking=True
+        "todo", "add_item", {"item": "Tomaat"}, target={"entity_id": "todo.harvestino_my_garden"}, blocking=True
     )
     garden = entry.runtime_data.garden
     assert garden.zone == TROPICAL
@@ -426,7 +426,7 @@ async def test_climate_of_a_plant(hass: HomeAssistant, entry) -> None:
     hass.config_entries.async_update_entry(entry, data=data)
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.services.async_call(
-        "todo", "add_item", {"item": "Tomaat"}, target={"entity_id": "todo.moestuin_my_garden"}, blocking=True
+        "todo", "add_item", {"item": "Tomaat"}, target={"entity_id": "todo.harvestino_my_garden"}, blocking=True
     )
     plant = entry.runtime_data.garden.plants[0]
     assert plant.climate == TROPICAL
@@ -434,7 +434,7 @@ async def test_climate_of_a_plant(hass: HomeAssistant, entry) -> None:
     by_hand = GardenPlant(uid="x", name="Arracacha", details={"climate": TROPICAL})
     assert by_hand.in_season(date(2027, 1, 15))
     assert not GardenPlant(uid="y", name="Arracacha").in_season(date(2027, 1, 15))
-    assert hass.states.get("sensor.moestuin_year_plan").attributes["season_start"] == 8
+    assert hass.states.get("sensor.harvestino_year_plan").attributes["season_start"] == 8
 
 
 def test_guide_shows_only_the_own_region() -> None:

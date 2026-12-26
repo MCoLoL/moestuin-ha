@@ -1,4 +1,4 @@
-"""Draw the Moestuin crop icons.
+"""Draw the Harvestino crop icons.
 
 Every crop in data/crops.json gets its own hand-made SVG icon (64x64, natural colours),
 drawn flat here and painted in watercolour by watercolour.py.

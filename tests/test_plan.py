@@ -10,7 +10,7 @@ from homeassistant.exceptions import ServiceValidationError
 
 from custom_components.moestuin.const import DOMAIN
 
-GARDEN = "sensor.moestuin_my_garden"
+GARDEN = "sensor.harvestino_my_garden"
 
 
 def _attrs(hass: HomeAssistant) -> dict:
@@ -36,7 +36,7 @@ async def test_beds_and_rotation(hass: HomeAssistant, entry, freezer: FrozenDate
     tomato = next(p for p in _attrs(hass)["plants"] if p["name"] == "Tomaat")
     await hass.services.async_call(
         "todo", "update_item", {"item": tomato["uid"], "status": "completed"},
-        target={"entity_id": "todo.moestuin_my_garden"}, blocking=True,
+        target={"entity_id": "todo.harvestino_my_garden"}, blocking=True,
     )
 
     # 2027: tomatoes again in the same bed -> warning; a second plant name is the same,

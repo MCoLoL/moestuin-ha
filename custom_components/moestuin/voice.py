@@ -695,7 +695,7 @@ class LogIntentHandler(intent.IntentHandler):
 
 
 async def async_setup_voice(hass: HomeAssistant, entry: MoestuinConfigEntry) -> None:
-    """Listen for garden sentences while Moestuin is loaded."""
+    """Listen for garden sentences while Harvestino is loaded."""
     voice = GardenVoice(hass, entry.runtime_data)
     intent.async_register(hass, LogIntentHandler(voice))
     entry.async_on_unload(lambda: intent.async_remove(hass, INTENT_LOG))
@@ -726,4 +726,4 @@ async def _async_listen(
     except vol.Invalid as err:
         _LOGGER.error("Garden sentences are not available: %s", err)
         return None
-    return await async_initialize_triggers(hass, triggers, answer, DOMAIN, "Moestuin", log)
+    return await async_initialize_triggers(hass, triggers, answer, DOMAIN, "Harvestino", log)

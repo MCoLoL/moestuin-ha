@@ -1,4 +1,4 @@
-"""The plant encyclopedia: look up every plant and variety Moestuin knows.
+"""The plant encyclopedia: look up every plant and variety Harvestino knows.
 
 The card reads it over the websocket when the encyclopedia is opened. The list is too
 large for entity attributes, which are sent to every open dashboard.
@@ -120,7 +120,7 @@ def ws_guide_list(
 ) -> None:
     """Send the short list of all plants."""
     if (data := _loaded(hass)) is None:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Moestuin is not loaded")
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Harvestino is not loaded")
         return
     connection.send_result(msg["id"], {"plants": guide_list(data.crops, msg["language"])})
 

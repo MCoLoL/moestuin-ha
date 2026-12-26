@@ -15,8 +15,8 @@ from custom_components.moestuin.garden import Bed, Garden, GardenPlant
 from custom_components.moestuin.suggestions import suggest_crops
 from custom_components.moestuin.year_plan import Block, YearPlan, YearPlans, Yields, make_plan, move_block, plant_area
 
-PLAN = "sensor.moestuin_year_plan"
-GARDEN = "sensor.moestuin_my_garden"
+PLAN = "sensor.harvestino_year_plan"
+GARDEN = "sensor.harvestino_my_garden"
 WINTER = date(2026, 12, 24)
 CROPS = CropDatabase.load()
 YIELDS = Yields.load()

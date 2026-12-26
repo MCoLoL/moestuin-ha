@@ -213,14 +213,14 @@ async def test_ai_assistant(hass: HomeAssistant, say, entry) -> None:
 
 
 async def test_unload(hass: HomeAssistant, say, entry) -> None:
-    """After removing Moestuin it no longer listens."""
+    """After removing Harvestino it no longer listens."""
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert "Genoteerd" not in await say("Ik heb twee kilo tomaten geoogst")
     assert INTENT_LOG not in [handler.intent_type for handler in intent.async_get(hass)]
 
 
 async def test_works_without_voice(hass: HomeAssistant, entry) -> None:
-    """Moestuin also loads when Home Assistant has no voice assistant."""
+    """Harvestino also loads when Home Assistant has no voice assistant."""
     assert "conversation" not in hass.config.components
     assert entry.state.name == "LOADED"
 

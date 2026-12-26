@@ -196,7 +196,7 @@ async def test_sent_once_on_saturday(hass: HomeAssistant, entry, notifications, 
         async_fire_time_changed(hass, moment)
         await hass.async_block_till_done(wait_background_tasks=True)
         assert len(notifications) == (0 if day == 21 else 1)
-    assert notifications[0].data["title"] == "Moestuin"
+    assert notifications[0].data["title"] == "Harvestino"
 
 
 async def _bed(hass: HomeAssistant, name: str, location: str, *plants: str) -> None:

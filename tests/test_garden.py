@@ -7,7 +7,7 @@ from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from custom_components.moestuin.ai import clean_ai_details
 from custom_components.moestuin.const import DOMAIN
 
-TODO = "todo.moestuin_my_garden"
+TODO = "todo.harvestino_my_garden"
 
 
 async def test_add_known_crop_via_list(hass: HomeAssistant, entry) -> None:
@@ -28,13 +28,13 @@ async def test_add_known_crop_via_list(hass: HomeAssistant, entry) -> None:
     assert "Afstand tussen de rijen: 90 cm" in item["description"]
     assert "Extra aandacht: Dief wekelijks" in item["description"]
 
-    garden = hass.states.get("sensor.moestuin_my_garden")
+    garden = hass.states.get("sensor.harvestino_my_garden")
     assert garden.state == "1"
     plant = garden.attributes["plants"][0]
     assert plant["photo_url"] == "https://upload.wikimedia.org/tomaat.jpg"
     assert plant["source"] == "database"
 
-    month = hass.states.get("sensor.moestuin_harvest_this_month")
+    month = hass.states.get("sensor.harvestino_harvest_this_month")
     assert month is not None
 
 
@@ -53,7 +53,7 @@ async def test_add_variety(hass: HomeAssistant, entry) -> None:
     assert "Extra aandacht: Dief wekelijks" in item["description"]
     assert "Uitplanten: mei" in item["description"]
 
-    plant = hass.states.get("sensor.moestuin_my_garden").attributes["plants"][0]
+    plant = hass.states.get("sensor.harvestino_my_garden").attributes["plants"][0]
     assert plant["crop_id"] == "tomato"
     assert plant["variety"] == "moneymaker"
     assert plant["variety_type"] == "ronde trostomaat, klassieker"
@@ -121,7 +121,7 @@ async def test_harvest_and_delete(hass: HomeAssistant, entry) -> None:
         "todo", "update_item", {"item": "Tomaat", "status": "completed"},
         target={"entity_id": TODO}, blocking=True,
     )
-    assert hass.states.get("sensor.moestuin_my_garden").state == "0"
+    assert hass.states.get("sensor.harvestino_my_garden").state == "0"
     await hass.services.async_call(
         "todo", "remove_item", {"item": "Tomaat"}, target={"entity_id": TODO}, blocking=True
     )
