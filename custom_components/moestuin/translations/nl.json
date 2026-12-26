@@ -45,6 +45,7 @@
         "title": "Moestuin-instellingen",
         "data": {
           "language": "Taal",
+          "location": "Locatie van de moestuin",
           "climate": "Klimaat",
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
@@ -62,6 +63,7 @@
         },
         "data_description": {
           "language": "Taal voor gewasnamen, tips en meldingen.",
+          "location": "Hiermee bepaalt Moestuin je klimaat en haalt het de weerhistorie op.",
           "climate": "Bepaalt wanneer je kunt zaaien, planten en oogsten. Automatisch kijkt naar de plek en hoogte van je tuin.",
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",

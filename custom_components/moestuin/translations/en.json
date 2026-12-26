@@ -45,6 +45,7 @@
         "title": "Garden settings",
         "data": {
           "language": "Language",
+          "location": "Garden location",
           "climate": "Climate",
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
@@ -62,6 +63,7 @@
         },
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
+          "location": "Used for your climate and for the weather history.",
           "climate": "Decides when you can sow, plant and harvest. Automatic looks at the location and height of your garden.",
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",

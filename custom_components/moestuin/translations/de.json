@@ -45,6 +45,7 @@
         "title": "Garteneinstellungen",
         "data": {
           "language": "Sprache",
+          "location": "Standort des Gartens",
           "climate": "Klima",
           "weather_entity": "Wetterquelle",
           "ai_task_entity": "KI für Pflanzendaten",
@@ -62,6 +63,7 @@
         },
         "data_description": {
           "language": "Sprache für Pflanzennamen, Tipps und Benachrichtigungen.",
+          "location": "Bestimmt dein Klima und den Wetterrückblick.",
           "climate": "Bestimmt, wann du säen, pflanzen und ernten kannst. Automatisch richtet sich nach Standort und Höhe deines Gartens.",
           "weather_entity": "Das Wetter an deinem Standort, zum Beispiel von Met.no.",
           "ai_task_entity": "Ergänzt Daten für Pflanzen, die nicht in der eingebauten Liste stehen. Leer lassen, um die Standard-KI von Home Assistant zu verwenden.",
