@@ -20,6 +20,7 @@
           "notify_monthly": "Maandoverzicht op de 1e van de maand (zonder weekoverzicht)",
           "notify_fertilize": "Melding als het tijd is om te bemesten",
           "notify_microgreens": "Melding als kiemgroenten in het licht mogen of klaar zijn",
+          "notify_checkups": "Vragen hoe je planten het doen, ook na zwaar weer",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Moestuin in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen"
@@ -34,7 +35,8 @@
           "sidebar": "Voegt een Moestuin-app toe aan het menu van Home Assistant.",
           "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou.",
           "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Moestuin ook op andere dagen.",
-          "notify_time": "Geldt ook voor het weekoverzicht op zaterdag. Kies een tijd in de ochtend."
+          "notify_time": "Geldt ook voor het weekoverzicht op zaterdag. Kies een tijd in de ochtend.",
+          "notify_checkups": "Op zaterdag vragen over opkomen, aanslaan en groeien. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt Moestuin de volgende ochtend of er schade is."
         }
       }
     }
@@ -55,6 +57,7 @@
           "notify_monthly": "Maandoverzicht op de 1e van de maand (zonder weekoverzicht)",
           "notify_fertilize": "Melding als het tijd is om te bemesten",
           "notify_microgreens": "Melding als kiemgroenten in het licht mogen of klaar zijn",
+          "notify_checkups": "Vragen hoe je planten het doen, ook na zwaar weer",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Moestuin in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen",
@@ -70,7 +73,8 @@
           "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou.",
           "share_new_plants": "Stuurt de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers van Moestuin, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou of je tuin verstuurd.",
           "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Moestuin ook op andere dagen.",
-          "notify_time": "Geldt ook voor het weekoverzicht op zaterdag. Kies een tijd in de ochtend."
+          "notify_time": "Geldt ook voor het weekoverzicht op zaterdag. Kies een tijd in de ochtend.",
+          "notify_checkups": "Op zaterdag vragen over opkomen, aanslaan en groeien. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt Moestuin de volgende ochtend of er schade is."
         }
       }
     }
@@ -326,6 +330,23 @@
         "leek": "Prei",
         "popcorn": "Maisscheuten"
       }
+    },
+    "checkup_question": {
+      "options": {
+        "sprouted": "Komt het op?",
+        "settled": "Is het aangeslagen?",
+        "growing": "Hoe groeit het?",
+        "recovered": "Is het hersteld?",
+        "weather": "Schade door het weer"
+      }
+    },
+    "checkup_answer": {
+      "options": {
+        "good": "Goed",
+        "partly": "Matig",
+        "bad": "Slecht",
+        "later": "Later vragen"
+      }
     }
   },
   "entity": {
@@ -434,6 +455,12 @@
     },
     "microgreens_too_early": {
       "message": "De oogst kan niet voor het zaaien zijn."
+    },
+    "checkup_closed": {
+      "message": "Deze vraag is al beantwoord."
+    },
+    "checkup_needs_plants": {
+      "message": "Kies om welke plant het gaat."
     }
   },
   "services": {
@@ -846,6 +873,40 @@
         "tray": {
           "name": "Kweekschaal",
           "description": "De id van de schaal, of de naam van de kiemgroente."
+        }
+      }
+    },
+    "answer_checkup": {
+      "name": "Tussenstand doorgeven",
+      "description": "Beantwoord een vraag over hoe een plant het doet, of over schade na zwaar weer.",
+      "fields": {
+        "question": {
+          "name": "Vraag",
+          "description": "Opgekomen, aangeslagen, groei, hersteld of schade door het weer."
+        },
+        "answer": {
+          "name": "Antwoord",
+          "description": "Goed, matig, slecht of later vragen."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Naam van de plant. Niet nodig bij de vraag over het weer."
+        },
+        "damaged": {
+          "name": "Planten met schade",
+          "description": "Bij de vraag over het weer: welke planten schade hebben."
+        },
+        "until": {
+          "name": "Tot en met",
+          "description": "Bij de vraag over het weer: de laatste dag waar het antwoord over gaat."
+        },
+        "notes": {
+          "name": "Notities",
+          "description": "Wat je zag, bijvoorbeeld: blad kapot aan de westkant."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Een foto uit de mediabibliotheek van Home Assistant."
         }
       }
     }

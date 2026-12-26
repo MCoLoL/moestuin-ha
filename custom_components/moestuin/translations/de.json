@@ -20,6 +20,7 @@
           "notify_monthly": "Monatsübersicht am 1. (ohne Wochenendübersicht)",
           "notify_fertilize": "Benachrichtigen, wenn gedüngt werden sollte",
           "notify_microgreens": "Benachrichtigen, wenn Microgreens ins Licht können oder fertig sind",
+          "notify_checkups": "Fragen, wie es deinen Pflanzen geht, auch nach Unwetter",
           "notify_time": "Uhrzeit der Benachrichtigungen",
           "sidebar": "Moestuin in der Seitenleiste anzeigen",
           "shop_links": "Links zu Saatgut-Shops anzeigen"
@@ -34,7 +35,8 @@
           "sidebar": "Fügt dem Menü von Home Assistant eine Moestuin-App hinzu.",
           "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Moestuin eine kleine Provision erhalten, ohne Mehrkosten für dich.",
           "notify_weekly": "Eine Nachricht mit allem, was du an diesem Wochenende tun kannst, passend zum Wetter. Ersetzt die einzelnen Nachrichten zum Gießen, Düngen und die Monatsübersicht. Nur echter Frost und Trockenheit bei warmem Wetter werden auch an anderen Tagen gemeldet.",
-          "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen."
+          "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen.",
+          "notify_checkups": "Am Samstag Fragen zu Keimen, Anwachsen und Wachstum. Nach viel Regen, Sturm, Hagel, großer Hitze oder Frost fragt Moestuin am nächsten Morgen, ob es Schäden gibt."
         }
       }
     }
@@ -55,6 +57,7 @@
           "notify_monthly": "Monatsübersicht am 1. (ohne Wochenendübersicht)",
           "notify_fertilize": "Benachrichtigen, wenn gedüngt werden sollte",
           "notify_microgreens": "Benachrichtigen, wenn Microgreens ins Licht können oder fertig sind",
+          "notify_checkups": "Fragen, wie es deinen Pflanzen geht, auch nach Unwetter",
           "notify_time": "Uhrzeit der Benachrichtigungen",
           "sidebar": "Moestuin in der Seitenleiste anzeigen",
           "shop_links": "Links zu Saatgut-Shops anzeigen",
@@ -70,7 +73,8 @@
           "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Moestuin eine kleine Provision erhalten, ohne Mehrkosten für dich.",
           "share_new_plants": "Sendet den Namen und die von der KI ergänzten Anbaudaten von Pflanzen, die nicht in der Liste stehen, an die Entwickler von Moestuin, damit sie später aufgenommen werden können. Über dich und deinen Garten wird nichts gesendet.",
           "notify_weekly": "Eine Nachricht mit allem, was du an diesem Wochenende tun kannst, passend zum Wetter. Ersetzt die einzelnen Nachrichten zum Gießen, Düngen und die Monatsübersicht. Nur echter Frost und Trockenheit bei warmem Wetter werden auch an anderen Tagen gemeldet.",
-          "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen."
+          "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen.",
+          "notify_checkups": "Am Samstag Fragen zu Keimen, Anwachsen und Wachstum. Nach viel Regen, Sturm, Hagel, großer Hitze oder Frost fragt Moestuin am nächsten Morgen, ob es Schäden gibt."
         }
       }
     }
@@ -326,6 +330,23 @@
         "leek": "Lauch",
         "popcorn": "Popcornsprossen"
       }
+    },
+    "checkup_question": {
+      "options": {
+        "sprouted": "Keimt es?",
+        "settled": "Ist es angewachsen?",
+        "growing": "Wie wächst es?",
+        "recovered": "Hat es sich erholt?",
+        "weather": "Wetterschaden"
+      }
+    },
+    "checkup_answer": {
+      "options": {
+        "good": "Gut",
+        "partly": "Mäßig",
+        "bad": "Schlecht",
+        "later": "Später fragen"
+      }
     }
   },
   "entity": {
@@ -434,6 +455,12 @@
     },
     "microgreens_too_early": {
       "message": "Du kannst nicht vor der Aussaat ernten."
+    },
+    "checkup_closed": {
+      "message": "Diese Frage ist schon beantwortet."
+    },
+    "checkup_needs_plants": {
+      "message": "Wähle, um welche Pflanze es geht."
     }
   },
   "services": {
@@ -846,6 +873,40 @@
         "tray": {
           "name": "Schale",
           "description": "Die ID der Schale oder der Name der Microgreens."
+        }
+      }
+    },
+    "answer_checkup": {
+      "name": "Zwischenstand melden",
+      "description": "Beantworte eine Frage dazu, wie es einer Pflanze geht, oder zu Schäden nach einem Unwetter.",
+      "fields": {
+        "question": {
+          "name": "Frage",
+          "description": "Gekeimt, angewachsen, Wachstum, erholt oder Wetterschaden."
+        },
+        "answer": {
+          "name": "Antwort",
+          "description": "Gut, mäßig, schlecht oder später fragen."
+        },
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name der Pflanze. Bei der Frage zum Wetter nicht nötig."
+        },
+        "damaged": {
+          "name": "Beschädigte Pflanzen",
+          "description": "Bei der Frage zum Wetter: welche Pflanzen beschädigt sind."
+        },
+        "until": {
+          "name": "Bis einschließlich",
+          "description": "Bei der Frage zum Wetter: der letzte Tag, um den es in der Antwort geht."
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": "Was du gesehen hast, zum Beispiel: zerrissene Blätter an der Westseite."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Ein Foto aus der Medienbibliothek von Home Assistant."
         }
       }
     }

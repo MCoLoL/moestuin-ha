@@ -18,6 +18,7 @@ from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
 from .activities import async_register_activities
+from .checkups import WeatherWatcher, async_register_checkups
 from .climate import garden_zone
 from .const import (
     ATTR_ACTION,
@@ -387,6 +388,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     )
     async_register_year_plan_services(hass, loaded)
     async_register_microgreens(hass, loaded)
+    async_register_checkups(hass, loaded)
     return True
 
 
@@ -414,6 +416,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     # The integration also works without weather, so don't block setup on it.
     entry.async_on_unload(weather.async_refresh_when_available())
     await weather.async_refresh()
+    entry.async_on_unload(WeatherWatcher(hass, entry.runtime_data).async_start())
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     async_setup_notifications(hass, entry)

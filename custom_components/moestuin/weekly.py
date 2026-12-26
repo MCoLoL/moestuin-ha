@@ -6,6 +6,7 @@ from collections.abc import Iterable
 from datetime import date, datetime, timedelta
 
 from .binary_sensor import FROST_THRESHOLD_C
+from .checkups import weather_to_send, weekly_lines
 from .climate import frost_season, review_months
 from .const import (
     ACTION_HARVEST,
@@ -13,6 +14,7 @@ from .const import (
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
     ACTIONS,
+    CONF_NOTIFY_CHECKUPS,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_WATER,
@@ -440,4 +442,6 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
         lines.append(_t(language, "ideas", crops=", ".join(ideas)))
     if not tasks:
         lines.append(_t(language, "tip", tip=data.tips.of_the_day(today, language, data.crops.zone)))
+    if data.option(CONF_NOTIFY_CHECKUPS, True):
+        lines += weekly_lines(data, today, weather_to_send(data, today))
     return "\n".join(lines)

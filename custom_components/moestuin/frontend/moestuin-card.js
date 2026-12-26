@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.36.0";
+const CARD_VERSION = "0.38.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -12,7 +12,7 @@ const I18N = {
   nl: {
     title: "Moestuin",
     tabs: { today: "Vandaag", activities: "Activiteiten", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten" },
-    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", prick_out: "Verspeend", thin: "Uitgedund", cuttings: "Gestekt", care: "Verzorgd", harvest: "Geoogst" },
+    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", checkup: "Tussenstand", prick_out: "Verspeend", thin: "Uitgedund", cuttings: "Gestekt", care: "Verzorgd", harvest: "Geoogst" },
     add_photo: "Foto",
     add_photo_title: "Eigen foto toevoegen",
     photos: (n) => `${n} foto's`,
@@ -190,7 +190,7 @@ const I18N = {
   en: {
     title: "Vegetable garden",
     tabs: { today: "Today", activities: "Activities", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", microgreens: "Microgreens" },
-    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", prick_out: "Pricked out", thin: "Thinned", cuttings: "Cuttings taken", care: "Cared for", harvest: "Harvested" },
+    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", checkup: "Check-up", prick_out: "Pricked out", thin: "Thinned", cuttings: "Cuttings taken", care: "Cared for", harvest: "Harvested" },
     add_photo: "Photo",
     add_photo_title: "Add your own photo",
     photos: (n) => `${n} photos`,
@@ -368,7 +368,7 @@ const I18N = {
   fr: {
     title: "Potager",
     tabs: { today: "Aujourd'hui", activities: "Activités", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Plan du potager", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", microgreens: "Micropousses" },
-    log: { sow_indoors: "Semé à l'intérieur", sow_outdoors: "Semé dehors", plant_out: "Repiqué dehors", set_out: "Planté", fertilize: "Fertilisé", water: "Arrosé", problem: "Problème repéré", photo: "Photo ajoutée", prick_out: "Repiqué en godets", thin: "Éclairci", cuttings: "Bouturé", care: "Entretenu", harvest: "Récolté" },
+    log: { sow_indoors: "Semé à l'intérieur", sow_outdoors: "Semé dehors", plant_out: "Repiqué dehors", set_out: "Planté", fertilize: "Fertilisé", water: "Arrosé", problem: "Problème repéré", photo: "Photo ajoutée", checkup: "Suivi", prick_out: "Repiqué en godets", thin: "Éclairci", cuttings: "Bouturé", care: "Entretenu", harvest: "Récolté" },
     add_photo: "Photo",
     add_photo_title: "Ajouter votre propre photo",
     photos: (n) => `${n} photos`,
@@ -546,7 +546,7 @@ const I18N = {
   de: {
     title: "Gemüsegarten",
     tabs: { today: "Heute", activities: "Aktivitäten", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplan", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", microgreens: "Microgreens" },
-    log: { sow_indoors: "Drinnen ausgesät", sow_outdoors: "Draußen ausgesät", plant_out: "Ausgepflanzt", set_out: "Gesteckt", fertilize: "Gedüngt", water: "Gegossen", problem: "Problem entdeckt", photo: "Foto hinzugefügt", prick_out: "Pikiert", thin: "Ausgedünnt", cuttings: "Stecklinge geschnitten", care: "Gepflegt", harvest: "Geerntet" },
+    log: { sow_indoors: "Drinnen ausgesät", sow_outdoors: "Draußen ausgesät", plant_out: "Ausgepflanzt", set_out: "Gesteckt", fertilize: "Gedüngt", water: "Gegossen", problem: "Problem entdeckt", photo: "Foto hinzugefügt", checkup: "Zwischenstand", prick_out: "Pikiert", thin: "Ausgedünnt", cuttings: "Stecklinge geschnitten", care: "Gepflegt", harvest: "Geerntet" },
     add_photo: "Foto",
     add_photo_title: "Eigenes Foto hinzufügen",
     photos: (n) => `${n} Fotos`,
@@ -824,6 +824,7 @@ const LOG_STYLE = {
   water: { icon: "mdi:watering-can", color: "#3d8bd4", soft: "#dcecf8" },
   problem: { icon: "mdi:bug-outline", color: "#c0503a", soft: "#f9d9d2" },
   photo: { icon: "mdi:camera", color: "#6a7f8f", soft: "#e2e9ee" },
+  checkup: { icon: "mdi:clipboard-check-outline", color: "#5b7f3a", soft: "#e6f0d8" },
   prick_out: { icon: "mdi:content-cut", color: "#d9713a", soft: "#fbe3d5" },
   thin: { icon: "mdi:content-cut", color: "#d9713a", soft: "#fbe3d5" },
   cuttings: { icon: "mdi:source-branch", color: "#7a5fb5", soft: "#e8e1f5" },
@@ -1147,6 +1148,11 @@ class MoestuinCard extends HTMLElement {
       this._updateActivities();
       return;
     }
+    // And for the questions on the Today page.
+    if (this._tab === "today" && this._checkups?.isConnected && this.shadowRoot.activeElement === this._checkups) {
+      this._updateCheckups();
+      return;
+    }
     const t = this._t;
     const dark = Boolean(this._hass.themes?.darkMode);
     const found = this._state("garden") || this._state("crop_database");
@@ -1175,6 +1181,7 @@ class MoestuinCard extends HTMLElement {
     this._mountGuide();
     this._mountMicrogreens();
     this._mountActivities();
+    this._mountCheckups();
 
     // On a phone the tabs scroll sideways: keep the open one in view.
     const nav = this.shadowRoot.querySelector("nav");
@@ -1314,7 +1321,7 @@ class MoestuinCard extends HTMLElement {
     if (!warnings.length) {
       warnings.push(`<div class="alert ok"><span class="a-icon">✅</span><div><b>${esc(t.no_warnings)}</b></div></div>`);
     }
-    html += `<div class="alerts">${warnings.join("")}</div>`;
+    html += `<div class="alerts">${warnings.join("")}</div><div id="checkups-slot"></div>`;
 
     if (tip && tip.state && tip.state !== "unavailable") {
       html += `<div class="tip"><span class="tip-icon">💡</span><div><div class="label">${esc(t.tip)}</div>${esc(tip.state)}</div></div>`;
@@ -2365,6 +2372,33 @@ class MoestuinCard extends HTMLElement {
       // The calendar changes with the garden, the year plan, the climate and dry beds.
       states: ["garden", "year_plan", "crop_database", "water_warning"].map((key) => this._state(key)),
       icon: (item) => this._icon(item),
+    };
+  }
+
+  // ---------- questions how the plants are doing (moestuin-checkups.js) ----------
+
+  _mountCheckups() {
+    const slot = this.shadowRoot.querySelector("#checkups-slot");
+    if (!slot) return;
+    if (!this._checkups) {
+      this._checkups = document.createElement("moestuin-checkups");
+      if (!customElements.get("moestuin-checkups")) {
+        import(new URL(`./moestuin-checkups.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Moestuin: could not load the check-ups", err)
+        );
+      }
+    }
+    slot.replaceWith(this._checkups);
+    this._updateCheckups();
+  }
+
+  _updateCheckups() {
+    this._checkups.context = {
+      hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode),
+      // New questions come with a change in the garden, or with a new day.
+      state: this._state("garden"), day: this._isoToday(),
+      icon: (item) => this._icon(item),
+      upload: (file) => this._uploadPhoto(file),
     };
   }
 
