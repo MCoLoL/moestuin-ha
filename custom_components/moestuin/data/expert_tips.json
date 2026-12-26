@@ -1,0 +1,71 @@
+{
+ "expert": "Wim Lybaert",
+ "sources": {
+  "libelle": {
+   "name": "Libelle Lekker",
+   "url": "https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert"
+  },
+  "stad": {
+   "name": "Stadstuinieren",
+   "url": "https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/"
+  }
+ },
+ "crops": {
+  "fennel": {
+   "source": "libelle",
+   "tip": {
+    "nl": "Rond de langste dag schiet venkel snel door. Zaai dus vroeg en oogst voor 21 juni, of zaai daarna voor een oogst in de herfst. Zandgrond droogt snel uit: geef jonge planten extra water en leg 3 cm grasmaaisel tussen de rijen.",
+    "en": "Around the longest day fennel bolts easily. So sow early and harvest before 21 June, or sow after that for an autumn crop. Sandy soil dries out fast: give young plants extra water and spread 3 cm of grass clippings between the rows."
+   }
+  },
+  "lettuce": {
+   "source": "libelle",
+   "tip": {
+    "nl": "Kiemt het zaad niet omdat het te warm is? Leg het een nacht in de koelkast en zaai het daarna. Snijsla kun je al na zo'n vijf weken oogsten, als hij 10 cm hoog is.",
+    "en": "Is it too warm for the seed to germinate? Put it in the fridge for a night and then sow it. Cutting lettuce is ready after about five weeks, when it is 10 cm tall."
+   }
+  },
+  "green_bean": {
+   "source": "libelle",
+   "tip": {
+    "nl": "Begin vroeg met plukken en ga elke twee tot drie dagen langs, anders stopt de plant met bonen maken. Knip uitgebloeide planten bij de grond af en laat de wortels zitten: die geven nog wekenlang stikstof aan de bodem.",
+    "en": "Start picking early and come back every two to three days, or the plant stops making beans. Cut finished plants off at ground level and leave the roots in: they feed nitrogen to the soil for weeks."
+   }
+  },
+  "courgette": {
+   "source": "libelle",
+   "tip": {
+    "nl": "Doe bij het uitplanten een handvol organische mest in elk plantgat. Leg 3 cm grasmaaisel rond de plant tegen onkruid en uitdroging, en knip bladeren met meeldauw weg.",
+    "en": "Add a handful of organic fertiliser to each hole when planting out. Spread 3 cm of grass clippings around the plant against weeds and drying out, and cut off leaves with mildew."
+   }
+  },
+  "carrot": {
+   "source": "stad",
+   "tip": {
+    "nl": "Heb geduld: wortels komen traag op gang en het onkruid is ze in het begin te snel af. Wied daarom voorzichtig rond de jonge plantjes.",
+    "en": "Be patient: carrots get going slowly and weeds outgrow them at first. So weed carefully around the young plants."
+   }
+  },
+  "tomato": {
+   "source": "stad",
+   "tip": {
+    "nl": "Begin je net? Koop dan jonge planten van zo'n 20 cm hoog: het lastigste stuk is dan voorbij en je oogst eerder. Tomaten doen het ook goed in een pot in de stad, waar het 's nachts warmer blijft.",
+    "en": "Just starting out? Buy young plants of about 20 cm tall: the hardest part is behind them and you harvest sooner. Tomatoes also do well in a pot in the city, where nights stay warmer."
+   }
+  },
+  "pumpkin": {
+   "source": "stad",
+   "tip": {
+    "nl": "Een pompoen in een bak kan, maar het is een grote eter: neem een ruime bak met veel aarde.",
+    "en": "You can grow a pumpkin in a container, but it is a hungry plant: use a large one with plenty of soil."
+   }
+  },
+  "sweet_corn": {
+   "source": "stad",
+   "tip": {
+    "nl": "Geen volle grond? Mais groeit ook in bakken, zelfs op een dak.",
+    "en": "No open ground? Sweet corn also grows in containers, even on a roof."
+   }
+  }
+ }
+}

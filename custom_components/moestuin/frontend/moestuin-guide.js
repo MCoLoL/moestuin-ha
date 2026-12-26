@@ -48,7 +48,7 @@ const TEXTS = {
     week: "l/m² per week",
     grow: "Teeltinfo",
     kitchen: "In de keuken",
-    tips: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten" },
+    tips: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", expert: "Volgens Wim Lybaert", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten" },
     caution: "Let op",
     about: "Over dit ras",
     varieties: "Rassen",
@@ -107,7 +107,7 @@ const TEXTS = {
     week: "l/m² per week",
     grow: "Growing info",
     kitchen: "In the kitchen",
-    tips: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers" },
+    tips: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", expert: "According to Wim Lybaert", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers" },
     caution: "Caution",
     about: "About this variety",
     varieties: "Varieties",
@@ -166,7 +166,7 @@ const TEXTS = {
     week: "l/m² par semaine",
     grow: "Conseils de culture",
     kitchen: "En cuisine",
-    tips: { thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs" },
+    tips: { thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", expert: "Selon Wim Lybaert", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs" },
     caution: "Attention",
     about: "À propos de cette variété",
     varieties: "Variétés",
@@ -225,7 +225,7 @@ const TEXTS = {
     week: "l/m² pro Woche",
     grow: "Anbautipps",
     kitchen: "In der Küche",
-    tips: { thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen" },
+    tips: { thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", expert: "Laut Wim Lybaert", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen" },
     caution: "Vorsicht",
     about: "Über diese Sorte",
     varieties: "Sorten",
@@ -459,7 +459,9 @@ class MoestuinGuide extends HTMLElement {
       [t.facts.rows, p.row_spacing_cm ? `${p.row_spacing_cm} cm` : null],
       [t.facts.days, p.days_to_harvest ? t.days(p.days_to_harvest) : null],
     ].filter(([, value]) => value);
-    const tips = (keys) => keys.filter((k) => p.tips[k]).map((k) => `<h4>${esc(t.tips[k])}</h4><p>${esc(p.tips[k])}</p>`).join("");
+    const from = p.expert_source;
+    const source = from ? ` <a href="${esc(from.url)}" target="_blank" rel="noopener noreferrer">${esc(from.name)}</a>` : "";
+    const tips = (keys) => keys.filter((k) => p.tips[k]).map((k) => `<h4>${esc(t.tips[k])}</h4><p>${esc(p.tips[k])}${k === "expert" ? source : ""}</p>`).join("");
     const rows = Object.keys(ACTIONS).filter((a) => p[a]?.length);
     const neighbours = (list, label, cls) =>
       list.length ? `<div class="nb"><h4>${esc(label)}</h4>${list.map((o) => `<button class="chip ${cls}" data-plant="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>` : "";
@@ -497,7 +499,7 @@ class MoestuinGuide extends HTMLElement {
       ${this._regions(p)}
       <section><h3>${esc(t.needs)}</h3><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>
       <div class="two">
-        <section><h3>${esc(t.grow)}</h3>${tips(["thinning", "water", "fertilizer", "care"])}</section>
+        <section><h3>${esc(t.grow)}</h3>${tips(["thinning", "water", "fertilizer", "care", "expert"])}</section>
         <section><h3>${esc(t.kitchen)}</h3>${tips(["taste", "cooking", "dishes", "flower"])}</section>
       </div>
       ${kinds.length ? `<section class="nb"><h3>${esc(t.varieties)}</h3>${kinds.slice(0, 12).map((o) => `<button class="chip" data-plant="${esc(o.id)}">${esc(short(o))}</button>`).join("")}
