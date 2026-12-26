@@ -84,6 +84,7 @@ from .data import MoestuinConfigEntry, MoestuinData
 from .frontend import async_register_app_panel, async_register_card, async_remove_app_panel
 from .garden import Garden
 from .guide import async_register_guide
+from .harvest_forecast import HarvestForecasts, async_register_harvest_forecast
 from .history import WeatherHistory, async_register_history
 from .jobs import Jobs
 from .microgreens import MicrogreenDatabase, Trays, async_register_microgreens
@@ -193,6 +194,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_guide(hass)
     async_register_activities(hass)
     async_register_history(hass)
+    async_register_harvest_forecast(hass)
 
     def loaded() -> MoestuinData:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)
@@ -412,7 +414,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     entry.runtime_data = MoestuinData(
         crops=crops, garden=garden, weather=weather, tips=tips, shop=shop, entry=entry, pests=pests,
         year_plans=year_plans, trays=trays, jobs=jobs,
-        history=WeatherHistory(hass, *garden_location(hass, entry)),
+        history=WeatherHistory(hass, *garden_location(hass, entry)), forecasts=HarvestForecasts(),
     )
     # The integration also works without weather, so don't block setup on it.
     entry.async_on_unload(weather.async_refresh_when_available())

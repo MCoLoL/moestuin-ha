@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.37.0";
+const CARD_VERSION = "0.43.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -855,6 +855,48 @@ const CROP_ICONS = new Set([
   "shiso", "lemon_verbena", "curry_plant", "wild_garlic", "iceberg_lettuce", "frisee",
 ]);
 
+// When a plant can be harvested, see harvest_forecast.py.
+const HARVEST_TEXT = {
+  nl: {
+    ready: "Klaar om te oogsten!",
+    around: (d) => `Oogst rond ${d}`, between: (a, b) => `waarschijnlijk tussen ${a} en ${b}`,
+    open: "bij koud weer duurt het langer",
+    if_out: (d) => `als je rond ${d} uitplant`,
+    late: "Waarschijnlijk komt er dit seizoen niet genoeg warmte meer om te oogsten.",
+    soon: "Bijna te oogsten", today: "nu", days: (n) => (n === 1 ? "over 1 dag" : `over ±${n} dagen`),
+    how: "De oogstdatum is berekend uit de warmte sinds het zaaien of planten, de weersverwachting en het weer van de afgelopen jaren bij jou in de buurt. Kijk altijd ook naar de plant zelf. Weergegevens van",
+  },
+  en: {
+    ready: "Ready to harvest!",
+    around: (d) => `Harvest around ${d}`, between: (a, b) => `probably between ${a} and ${b}`,
+    open: "cold weather can make it later",
+    if_out: (d) => `if you plant out around ${d}`,
+    late: "There is probably not enough warmth left this season for a harvest.",
+    soon: "Almost ready to harvest", today: "now", days: (n) => (n === 1 ? "in 1 day" : `in about ${n} days`),
+    how: "The harvest date is worked out from the warmth since sowing or planting, the forecast and the weather of past years in your area. Always look at the plant itself too. Weather data by",
+  },
+  fr: {
+    ready: "Prêt à récolter !",
+    around: (d) => `Récolte vers le ${d}`, between: (a, b) => `probablement entre le ${a} et le ${b}`,
+    open: "plus tard s'il fait froid",
+    if_out: (d) => `si vous repiquez vers le ${d}`,
+    late: "Il n'y aura sans doute plus assez de chaleur cette saison pour une récolte.",
+    soon: "Bientôt à récolter", today: "maintenant", days: (n) => (n === 1 ? "dans 1 jour" : `dans environ ${n} jours`),
+    how: "La date de récolte est calculée à partir de la chaleur reçue depuis le semis ou la plantation, des prévisions et de la météo des dernières années dans votre région. Observez toujours aussi la plante elle-même. Données météo de",
+  },
+  de: {
+    ready: "Erntereif!",
+    around: (d) => `Ernte um den ${d}`, between: (a, b) => `wahrscheinlich zwischen ${a} und ${b}`,
+    open: "bei kaltem Wetter später",
+    if_out: (d) => `wenn du um den ${d} auspflanzt`,
+    late: "Die Wärme reicht in dieser Saison wahrscheinlich nicht mehr für eine Ernte.",
+    soon: "Bald erntereif", today: "jetzt", days: (n) => (n === 1 ? "in 1 Tag" : `in etwa ${n} Tagen`),
+    how: "Das Erntedatum wird aus der Wärme seit der Aussaat oder Pflanzung, der Vorhersage und dem Wetter der letzten Jahre in deiner Gegend berechnet. Schau immer auch auf die Pflanze selbst. Wetterdaten von",
+  },
+};
+const HARVEST_SOON_DAYS = 21;
+const HARVEST_RETRY_MS = 600000;
+
 const loadWizard = () => import(`/moestuin_static/moestuin-wizard.js?v=${CARD_VERSION}`);
 
 const WEATHER_ICONS = {
@@ -1269,6 +1311,7 @@ class MoestuinCard extends HTMLElement {
 
   _render_today() {
     const t = this._t;
+    this._loadHarvest();
     const weather = this._state("weather_today");
     const frost = this._state("frost_warning");
     const water = this._state("water_warning");
@@ -1329,6 +1372,7 @@ class MoestuinCard extends HTMLElement {
       warnings.push(`<div class="alert ok"><span class="a-icon">✅</span><div><b>${esc(t.no_warnings)}</b></div></div>`);
     }
     html += `<div class="alerts">${warnings.join("")}</div>`;
+    html += this._harvestSoonHtml();
 
     if (tip && tip.state && tip.state !== "unavailable") {
       html += `<div class="tip"><span class="tip-icon">💡</span><div><div class="label">${esc(t.tip)}</div>${esc(tip.state)}</div></div>`;
@@ -1397,8 +1441,70 @@ class MoestuinCard extends HTMLElement {
     return rows.length ? `<div class="glass-box">${rows.join("")}</div>` : "";
   }
 
+  // ---------- harvest forecast ----------
+
+  // Asked again when the garden changes and on a new day; until then the usual number of days is shown.
+  _loadHarvest() {
+    const garden = this._state("garden");
+    if (!garden || !this._hass.connection) return;
+    const key = `${garden.last_updated}|${this._isoToday()}`;
+    if (this._harvestBusy || key === this._harvestKey || Date.now() < (this._harvestRetry || 0)) return;
+    this._harvestBusy = true;
+    this._hass.connection
+      .sendMessagePromise({ type: "moestuin/harvest_forecast" })
+      .then(({ plants }) => {
+        this._harvestKey = key;
+        this._harvest = plants;
+      })
+      .catch(() => {
+        // No past weather (yet): the card falls back on the usual number of days.
+        this._harvestRetry = Date.now() + HARVEST_RETRY_MS;
+      })
+      .finally(() => {
+        this._harvestBusy = false;
+        // Not while someone is typing the name of a plant; the next change draws it too.
+        if (["today", "garden"].includes(this._tab) && !this.shadowRoot.activeElement?.value) this._render();
+      });
+  }
+
+  _daysFromToday(iso) {
+    return Math.round((new Date(iso + "T12:00:00") - new Date(this._isoToday() + "T12:00:00")) / 86400000);
+  }
+
+  _harvestHtml(uid) {
+    const f = this._harvest?.[uid];
+    if (!f) return null;
+    const t = HARVEST_TEXT[this._lang];
+    const day = (iso) => this._fmtDate(iso, { day: "numeric", month: "long" });
+    let title, more;
+    if (f.too_late) title = t.late;
+    else if (f.likely <= this._isoToday()) title = t.ready;
+    else {
+      title = t.around(day(f.likely));
+      const from = f.earliest > this._isoToday() ? f.earliest : this._isoToday();
+      more = f.latest ? t.between(day(from), day(f.latest)) : t.open;
+      if (f.plant_out) more = `${t.if_out(day(f.plant_out))}, ${more}`;
+    }
+    const bar = f.too_late || f.plant_out ? "" : `<div class="bar"><i style="width:${Math.max(3, f.progress)}%"></i></div>`;
+    return `<div class="progress">${bar}<div class="p-text">${esc(title)}</div>${more ? `<div class="muted small">${esc(more)}</div>` : ""}</div>`;
+  }
+
+  _harvestSoonHtml() {
+    const t = HARVEST_TEXT[this._lang];
+    const soon = (this._state("garden")?.attributes.plants || [])
+      .filter((p) => !p.harvested && this._harvest?.[p.uid]?.likely)
+      .map((p) => ({ p, days: Math.max(0, this._daysFromToday(this._harvest[p.uid].likely)) }))
+      .filter((item) => item.days <= HARVEST_SOON_DAYS)
+      .sort((a, b) => a.days - b.days);
+    if (!soon.length) return "";
+    return `<div class="soon"><div class="label">${esc(t.soon)}</div><div class="chips">${soon
+      .map(({ p, days }) => `<span class="chip">${this._icon(p)}<b>${esc(p.name)}</b> <span class="muted">${esc(days ? t.days(days) : t.today)}</span></span>`)
+      .join("")}</div></div>`;
+  }
+
   _render_garden() {
     const t = this._t;
+    this._loadHarvest();
     const garden = this._state("garden");
     const crops = this._state("crop_database")?.attributes.crops || [];
     const plants = garden?.attributes.plants || [];
@@ -1407,6 +1513,8 @@ class MoestuinCard extends HTMLElement {
     const today = new Date();
     const progress = (p) => {
       if (!p.planted_on || !p.days_to_harvest) return null;
+      // The first harvest is in: nothing to count down any more.
+      if ((p.log || []).some((e) => e.action === "harvest")) return null;
       const days = Math.floor((today - new Date(p.planted_on + "T12:00:00")) / 86400000);
       // Not sown or planted yet (date in the future): nothing to count down.
       if (days < 0) return null;
@@ -1422,7 +1530,8 @@ class MoestuinCard extends HTMLElement {
       return list.length ? this._mediaUrl(list[(this._photoIdx[p.uid] || 0) % list.length]) : null;
     };
     const card = (p) => {
-      const prog = p.harvested ? null : progress(p);
+      const forecast = p.harvested ? null : this._harvestHtml(p.uid);
+      const prog = p.harvested || forecast ? null : progress(p);
       const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => near(p, id)).map((id) => this._cropById(id)?.name);
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
@@ -1446,6 +1555,7 @@ class MoestuinCard extends HTMLElement {
           ${p.tips?.caution ? `<div class="caution"><b>${esc(t.tip_labels.caution)}</b> ${esc(p.tips.caution)}</div>` : ""}
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
           ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
+          ${forecast || ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
           <div class="muted small">
             ${p.planted_on ? `${esc(p.planted_on > this._isoToday() ? t.planned_for : t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._hass.locale?.language))}` : ""}
@@ -1469,7 +1579,7 @@ class MoestuinCard extends HTMLElement {
       </div>
       <div id="plant-tip" class="tip-slot"></div>
       ${growing.length || harvested.length
-        ? `<div class="plants">${growing.map(card).join("")}${harvested.map(card).join("")}</div>`
+        ? `<div class="plants">${growing.map(card).join("")}${harvested.map(card).join("")}</div>${growing.some((p) => this._harvest?.[p.uid]) ? `<p class="muted small">${esc(HARVEST_TEXT[this._lang].how)} <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>` : ""}`
         : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}<div style="margin-top:14px"><button class="primary" id="wizard-open">${esc(t.wizard)}</button></div></div>`}
       <div data-year-plan="suggest"></div>`;
   }
@@ -2647,6 +2757,9 @@ const STYLES = `
   .progress .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a8d46f, #3f8f4a); }
   .p-text { font-size: 0.8rem; color: var(--mt-green-dark); font-weight: 700; margin-top: 3px; }
   .dark .p-text { color: var(--mt-green); }
+  .soon { margin-top: 14px; }
+  .soon .label { margin-bottom: 6px; }
+  .soon .chip { background: var(--mt-leaf-soft); }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   .pill {
     display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 0.82rem; font-weight: 700; border: none;

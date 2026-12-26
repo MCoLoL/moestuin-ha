@@ -1,6 +1,6 @@
 """Temperature and rain of the past years at the garden, from Open-Meteo.
 
-Nothing is fetched until someone opens the weather history. After that the days are
+Nothing is fetched until someone opens the garden or the weather history. After that the days are
 kept on disk, so a refresh only asks for the last few days.
 """
 
@@ -66,24 +66,43 @@ class WeatherHistory:
     async def async_get(self) -> dict[str, Any]:
         """Return the history, brought up to date first when needed."""
         async with self._lock:
-            if not self._loaded:
-                await self._async_load()
             today = dt_util.now().date()
-            failed = False
-            if self._needs_refresh(today):
-                try:
-                    await self._async_refresh(today)
-                except (aiohttp.ClientError, TimeoutError, KeyError, TypeError, ValueError) as err:
-                    _LOGGER.warning("Could not fetch the weather history: %s", err)
-                    if not self.days:
-                        raise HomeAssistantError("The weather history could not be fetched") from err
-                    failed = True
-            if not self.days:
-                raise HomeAssistantError("There is no weather history for this location")
+            failed = not await self._async_bring_up_to_date(today)
             if self._summary is None or self._summary[0] != today:
                 days = dict(self.days)
                 self._summary = (today, await self._hass.async_add_executor_job(summarize, days, today))
             return {**self._summary[1], "stale": failed}
+
+    async def async_days(self, fetch: bool = True) -> dict[date, Day]:
+        """Return the weather per day.
+
+        Without `fetch` nothing is asked for a garden whose history was never opened: then
+        there are no days.
+        """
+        async with self._lock:
+            if not self._loaded:
+                await self._async_load()
+            if not self.days and not fetch:
+                return {}
+            await self._async_bring_up_to_date(dt_util.now().date())
+            return dict(self.days)
+
+    async def _async_bring_up_to_date(self, today: date) -> bool:
+        """Load and fetch what is missing. Return False when only older days are there."""
+        if not self._loaded:
+            await self._async_load()
+        up_to_date = True
+        if self._needs_refresh(today):
+            try:
+                await self._async_refresh(today)
+            except (aiohttp.ClientError, TimeoutError, KeyError, TypeError, ValueError) as err:
+                _LOGGER.warning("Could not fetch the weather history: %s", err)
+                if not self.days:
+                    raise HomeAssistantError("The weather history could not be fetched") from err
+                up_to_date = False
+        if not self.days:
+            raise HomeAssistantError("There is no weather history for this location")
+        return up_to_date
 
     def _needs_refresh(self, today: date) -> bool:
         if today - timedelta(days=1) in self.days:

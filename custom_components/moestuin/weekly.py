@@ -22,6 +22,7 @@ from .const import (
 from .coordinator import ForecastDay, GardenWeather
 from .data import MoestuinData
 from .garden import GardenPlant
+from .harvest_forecast import HarvestForecast
 from .locations import COVERED, NIGHT_WARMTH_C, OPEN, cold_advice, dry_days_for, place_months, place_text, too_cold
 from .texts import day_text, text
 from .water import RAIN_COMING_MM, bed_water_status
@@ -239,10 +240,16 @@ def _next_step(plant: GardenPlant, month: int, hold: str | None, location: str) 
     return next((action for action in options if month in months[action]), None)
 
 
-def _ready_to_harvest(plant: GardenPlant, today: date, location: str) -> bool:
+def _ready_to_harvest(plant: GardenPlant, today: date, location: str, forecast: HarvestForecast | None) -> bool:
     """Return True for a plant that was sown or planted long enough ago, in its harvest months."""
+    if forecast and (likely := forecast.likely):
+        # A warm year can be ahead of the calendar.
+        in_time = today.month in plant.months(location)[ACTION_HARVEST] or (today - likely).days <= 30
+        return likely <= today + timedelta(days=1) and in_time
     if plant.harvested or today.month not in plant.months(location)[ACTION_HARVEST]:
         return False
+    if forecast:
+        return False  # not ripe this season
     started = [item for item in plant.log if item["action"] in (ACTION_SOW_INDOORS, *IN_GROUND_ACTIONS)]
     if not any(item["action"] in IN_GROUND_ACTIONS for item in started):
         return False
@@ -409,7 +416,11 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
         waiting[hold].append(f"{_t(language, 'feeding_task')} ({_names(feed, language)})")
         feed = []
 
-    harvest = [plant.name for plant in garden.plants if _ready_to_harvest(plant, today, garden.location_of(plant))]
+    harvest = [
+        plant.name
+        for plant in garden.plants
+        if _ready_to_harvest(plant, today, garden.location_of(plant), data.forecasts.get(plant.uid, today))
+    ]
 
     tasks: list[str] = []
     best = _best_day(weekend)

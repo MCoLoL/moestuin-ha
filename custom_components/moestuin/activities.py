@@ -19,6 +19,7 @@ import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
 
 from .climate import feed_season, season_start, water_season
@@ -285,6 +286,9 @@ class ActivityCalendar:
                 if item["action"] in IN_GROUND_ACTIONS and item["date"] == subject.planted.isoformat()
             )
             ready = self._ready(subject, subject.planted, action)
+            forecast = self._data.forecasts.get(plant.uid, self._today)
+            if forecast and forecast.likely:
+                ready = _index(forecast.likely)
             life = self._life(subject, _index(subject.planted), ready)
             lives.update(life)
             harvest.update(range(ready, life.stop))
@@ -483,11 +487,17 @@ def async_register_activities(hass: HomeAssistant) -> None:
 @websocket_api.websocket_command(
     {vol.Required("type"): "moestuin/activities", vol.Optional("language", default=DEFAULT_LANGUAGE): vol.In(LANGUAGES)}
 )
-@callback
-def ws_activities(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+@websocket_api.async_response
+async def ws_activities(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
     """Send the activity calendar."""
     for entry in hass.config_entries.async_entries(DOMAIN):
         if entry.state is ConfigEntryState.LOADED:
+            try:
+                await entry.runtime_data.forecasts.async_update(hass, entry.runtime_data)
+            except HomeAssistantError:
+                pass  # then the harvest months follow from the calendar
             result = activities(hass, entry.runtime_data, dt_util.now().date(), msg["language"])
             connection.send_result(msg["id"], result)
             return

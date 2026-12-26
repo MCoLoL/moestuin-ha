@@ -17,6 +17,7 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Past bij jouw plek**: de kalender past zich aan het klimaat en de hoogte van je tuin aan, in heel Europa, de Verenigde Staten en Canada. Je kunt de streek ook zelf kiezen, en bij elke plant de kalender in andere streken bekijken. Alle [schema's per streek](docs/planting-schedules/nl.md) staan ook als tabel klaar.
 - **Deze maand**: vier sensoren met wat er nu gezaaid, geplant en geoogst kan worden.
 - **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met signalen voor **nachtvorst** en **droogte**.
+- **Oogstvoorspelling**: wanneer je elke plant ongeveer kunt oogsten, berekend uit de warmte sinds het zaaien of planten, de weersverwachting en het weer van de afgelopen jaren. In de kas gaat het sneller, en je ziet het ook als er dit seizoen niet genoeg warmte meer komt.
 - **Weerhistorie**: temperatuur en neerslag van de afgelopen tien jaar op de plek van je moestuin, per dag, maand en jaar, vergeleken met het gemiddelde. Met de laatste nachtvorst in het voorjaar en de eerste in het najaar.
 - **Encyclopedie**: zoek in bijna 3.500 planten en rassen (groenten, fruit en noten, kruiden, eetbare bloemen, tomaten, aardappelen, granen en groenbemesters) met kalender, verzorging, smaak en gerechten, en zet ze met één tik in je moestuin.
 - **Kiemgroenten**: 33 soorten voor op een kweekschaal binnen, het hele jaar door, van tuinkers en radijs tot daikon, rode shiso en maisscheuten. Per soort lees je hoe je weekt, zaait en oogst. Zaai je een schaal, dan houdt Moestuin bij wanneer hij in het licht mag en wanneer je kunt oogsten, met een melding op de dag zelf.
@@ -88,7 +89,7 @@ Met de optie **"Nieuwe planten delen voor de gewassenlijst"** (standaard uit) st
 
 ## Privacy
 
-Moestuin werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen. Open je de weerhistorie, dan vraagt Moestuin het weer op bij [Open-Meteo](https://open-meteo.com/) met de locatie van je moestuin, afgerond op ongeveer een kilometer. Weergegevens: Open-Meteo.com (CC BY 4.0).
+Moestuin werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen. Open je je moestuin of de weerhistorie, dan vraagt Moestuin het weer op bij [Open-Meteo](https://open-meteo.com/) met de locatie van je moestuin, afgerond op ongeveer een kilometer. Weergegevens: Open-Meteo.com (CC BY 4.0).
 
 ## Licentie
 
@@ -126,7 +127,7 @@ Works with Assist, Home Assistant's voice assistant, without any setup. Say or t
 
 ### Seed shop links and privacy
 
-Moestuin can show a "Buy seeds" link next to crops. The maker of Moestuin may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Moestuin runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details. When you open the weather history (temperature and rain of the past ten years), Moestuin asks [Open-Meteo](https://open-meteo.com/) for the weather, with the location of your garden rounded to about a kilometre. Weather data by Open-Meteo.com (CC BY 4.0).
+Moestuin can show a "Buy seeds" link next to crops. The maker of Moestuin may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Moestuin runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details. When you open your garden (for the harvest forecast) or the weather history (temperature and rain of the past ten years), Moestuin asks [Open-Meteo](https://open-meteo.com/) for the weather, with the location of your garden rounded to about a kilometre. Weather data by Open-Meteo.com (CC BY 4.0).
 
 ### License
 

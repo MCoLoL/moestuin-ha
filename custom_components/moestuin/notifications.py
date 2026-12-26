@@ -164,6 +164,10 @@ def async_setup_notifications(hass: HomeAssistant, entry: MoestuinConfigEntry) -
 
     async def _daily(now: datetime) -> None:
         await data.weather.async_request_refresh()
+        try:
+            await data.forecasts.async_update(hass, data)
+        except HomeAssistantError as err:
+            _LOGGER.debug("No harvest forecast: %s", err)
         for message in build_messages(data, dt_util.as_local(now)):
             await async_send(hass, data, message)
 

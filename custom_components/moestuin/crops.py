@@ -240,6 +240,10 @@ class CropDatabase:
         database._lowland = lowland
         return database
 
+    def lowland(self, plant_id: str) -> tuple[Crop, Variety | None] | None:
+        """Return a crop or variety with its calendar for the Low Countries, whatever the climate here."""
+        return self._lowland.get(plant_id)
+
     def region_months(self, plant_id: str) -> dict[str, dict[str, list[int]]]:
         """Return the calendar of a crop or variety in every climate zone."""
         if (known := self._lowland.get(plant_id)) is None:
