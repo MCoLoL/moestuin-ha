@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "i18n"
 DATA = HERE.parent / "custom_components" / "moestuin" / "data"
 LANGUAGES = ("fr", "de")
-FILES = ("crops", "crop_tips", "varieties", "tips", "pests", "microgreens", "guide", "guide_varieties")
+FILES = ("crops", "crop_tips", "varieties", "tips", "pests", "microgreens", "guide", "guide_varieties", "example_gardens")
 
 # Sentences that many texts in crops.txt start with.
 SHARED = {

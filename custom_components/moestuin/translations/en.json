@@ -328,6 +328,22 @@
         "leek": "Leek",
         "popcorn": "Popcorn shoots"
       }
+    },
+    "example_garden": {
+      "options": {
+        "first_garden": "My first garden",
+        "square_metre": "One box, eleven crops",
+        "family": "Family garden with crop rotation",
+        "balcony": "Sunny balcony",
+        "half_shade": "Garden in partial shade",
+        "pizza": "Pizza garden",
+        "children": "Snack garden for children",
+        "herbs": "Herb box by the kitchen",
+        "greenhouse": "Greenhouse full of summer crops",
+        "winter": "Harvest in winter",
+        "easy_care": "Low-maintenance garden",
+        "bees": "Garden full of bees and flowers"
+      }
     }
   },
   "entity": {
@@ -415,6 +431,9 @@
     },
     "garden_not_empty": {
       "message": "Your garden is already set up. The setup wizard only works in an empty garden."
+    },
+    "example_not_found": {
+      "message": "This example garden does not exist."
     },
     "plan_year_past": {
       "message": "Choose this year or a later year."
@@ -746,6 +765,20 @@
         "preview": {
           "name": "Suggestion only",
           "description": "Show the suggestion without saving anything."
+        }
+      }
+    },
+    "use_example_garden": {
+      "name": "Take over an example garden",
+      "description": "Puts the beds and plants of an example garden in your garden. What is already there stays.",
+      "fields": {
+        "garden": {
+          "name": "Example garden",
+          "description": "Which garden to take over."
+        },
+        "leave_out": {
+          "name": "Leave out",
+          "description": "Crops you don't want."
         }
       }
     },

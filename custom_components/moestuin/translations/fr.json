@@ -328,6 +328,22 @@
         "leek": "Poireau",
         "popcorn": "Pousses de maïs"
       }
+    },
+    "example_garden": {
+      "options": {
+        "first_garden": "Mon premier potager",
+        "square_metre": "Un bac, onze cultures",
+        "family": "Potager familial avec rotation",
+        "balcony": "Balcon ensoleillé",
+        "half_shade": "Potager à mi-ombre",
+        "pizza": "Potager à pizza",
+        "children": "Potager à grignoter pour enfants",
+        "herbs": "Bac d'aromatiques près de la cuisine",
+        "greenhouse": "Serre de légumes d'été",
+        "winter": "Récolter en hiver",
+        "easy_care": "Potager facile à vivre",
+        "bees": "Potager plein d'abeilles et de fleurs"
+      }
     }
   },
   "entity": {
@@ -415,6 +431,9 @@
     },
     "garden_not_empty": {
       "message": "Votre potager est déjà configuré. L'assistant ne fonctionne que pour un potager vide."
+    },
+    "example_not_found": {
+      "message": "Ce potager modèle n'existe pas."
     },
     "plan_year_past": {
       "message": "Choisissez cette année ou une année suivante."
@@ -746,6 +765,20 @@
         "preview": {
           "name": "Proposition seulement",
           "description": "Affiche la proposition sans rien enregistrer."
+        }
+      }
+    },
+    "use_example_garden": {
+      "name": "Reprendre un potager modèle",
+      "description": "Ajoute les planches et les plantes d'un potager modèle à votre potager. Ce qui s'y trouve déjà reste en place.",
+      "fields": {
+        "garden": {
+          "name": "Potager modèle",
+          "description": "Le potager à reprendre."
+        },
+        "leave_out": {
+          "name": "À laisser de côté",
+          "description": "Les cultures dont vous ne voulez pas."
         }
       }
     },

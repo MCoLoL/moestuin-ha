@@ -587,6 +587,31 @@ setup_garden:
       default: false
       selector:
         boolean:
+use_example_garden:
+  fields:
+    garden:
+      required: true
+      selector:
+        select:
+          translation_key: example_garden
+          options:
+            - first_garden
+            - square_metre
+            - family
+            - balcony
+            - half_shade
+            - pizza
+            - children
+            - herbs
+            - greenhouse
+            - winter
+            - easy_care
+            - bees
+    leave_out:
+      required: false
+      example: "[\"tomato\"]"
+      selector:
+        object:
 start_microgreens:
   fields:
     crop:

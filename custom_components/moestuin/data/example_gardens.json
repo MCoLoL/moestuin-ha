@@ -1,0 +1,489 @@
+{
+  "gardens": [
+    {
+      "id": "first_garden",
+      "place": "garden",
+      "sun": "full_sun",
+      "level": 1,
+      "name": {"nl": "Mijn eerste moestuin", "en": "My first garden"},
+      "text": {
+        "nl": "Twee bedden met gewassen die bijna altijd lukken. Klein genoeg om in een uurtje per week bij te houden.",
+        "en": "Two beds with crops that almost always succeed. Small enough to look after in an hour a week."
+      },
+      "tip": {
+        "nl": "Zaai sla en radijs niet in één keer, maar elke twee weken een stukje. Dan oogst je de hele zomer.",
+        "en": "Don't sow all the lettuce and radishes at once, but a little every two weeks. That way you harvest all summer."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Bed", "en": "Bed"},
+          "x": 0, "y": 0, "width": 120, "length": 200,
+          "plants": [
+            {"crop": "lettuce", "area": [0, 0, 120, 30]},
+            {"crop": "radish", "area": [0, 30, 120, 30]},
+            {"crop": "carrot", "area": [0, 60, 120, 50]},
+            {"crop": "onion", "area": [0, 110, 120, 50]},
+            {"crop": "beetroot", "area": [0, 160, 120, 40]}
+          ]
+        },
+        {
+          "name": {"nl": "Bed", "en": "Bed"},
+          "x": 170, "y": 0, "width": 120, "length": 200,
+          "plants": [
+            {"crop": "courgette", "area": [10, 0, 100, 100]},
+            {"crop": "green_bean", "area": [0, 100, 120, 50]},
+            {"crop": "nasturtium", "area": [0, 150, 60, 50]},
+            {"crop": "calendula", "area": [60, 150, 60, 50]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square_metre",
+      "place": "raised",
+      "sun": "full_sun",
+      "level": 1,
+      "name": {"nl": "Eén bak, elf gewassen", "en": "One box, eleven crops"},
+      "text": {
+        "nl": "Eén vierkante bak met elf gewassen in vakken van 30 bij 30 cm. Je kunt overal bij zonder op de grond te stappen.",
+        "en": "One square raised bed with eleven crops in squares of 30 by 30 cm. You can reach everything without stepping on the soil."
+      },
+      "tip": {
+        "nl": "Zet de kant met tomaat en peultjes op het noorden, dan houden ze de zon niet tegen. Is een vak leeg, zaai het dan opnieuw in.",
+        "en": "Put the side with the tomato and mangetout to the north, so they don't block the sun. When a square is empty, sow it again."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Bak", "en": "Raised bed"},
+          "x": 0, "y": 0, "width": 120, "length": 120,
+          "plants": [
+            {"crop": "snow_pea", "area": [0, 0, 60, 30]},
+            {"crop": "tomato", "area": [60, 0, 60, 60]},
+            {"crop": "radish", "area": [0, 30, 30, 30]},
+            {"crop": "carrot", "area": [30, 30, 30, 30]},
+            {"crop": "lettuce", "area": [0, 60, 30, 30]},
+            {"crop": "beetroot", "area": [30, 60, 30, 30]},
+            {"crop": "basil", "area": [60, 60, 30, 30]},
+            {"crop": "calendula", "area": [90, 60, 30, 30]},
+            {"crop": "rocket", "area": [0, 90, 30, 30]},
+            {"crop": "green_bean", "area": [30, 90, 30, 30]},
+            {"crop": "nasturtium", "area": [60, 90, 60, 30]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "place": "garden",
+      "sun": "full_sun",
+      "level": 2,
+      "name": {"nl": "Gezinstuin met wisselteelt", "en": "Family garden with crop rotation"},
+      "text": {
+        "nl": "Vier bedden, elk met zijn eigen plantenfamilies. Schuif elk jaar een bed op, dan blijft de grond gezond.",
+        "en": "Four beds, each with its own plant families. Move everything up one bed every year and the soil stays healthy."
+      },
+      "tip": {
+        "nl": "Na de aardappelen komt het bed vroeg vrij. Zaai er dan nog veldsla of een groenbemester.",
+        "en": "The potato bed is free early. Sow lamb's lettuce or a green manure there afterwards."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Aardappelen", "en": "Potatoes"},
+          "x": 0, "y": 0, "width": 120, "length": 300,
+          "plants": [
+            {"crop": "potato", "area": [0, 0, 120, 210]},
+            {"crop": "lambs_lettuce", "area": [0, 210, 120, 45]},
+            {"crop": "calendula", "area": [0, 255, 120, 45]}
+          ]
+        },
+        {
+          "name": {"nl": "Bonen en vruchtgewassen", "en": "Beans and fruiting crops"},
+          "x": 170, "y": 0, "width": 120, "length": 300,
+          "plants": [
+            {"crop": "courgette", "area": [10, 0, 100, 100]},
+            {"crop": "sweet_corn", "area": [0, 100, 120, 120]},
+            {"crop": "green_bean", "area": [0, 220, 120, 80]}
+          ]
+        },
+        {
+          "name": {"nl": "Kolen en sla", "en": "Cabbages and lettuce"},
+          "x": 340, "y": 0, "width": 120, "length": 300,
+          "plants": [
+            {"crop": "kale", "area": [0, 0, 120, 60]},
+            {"crop": "pointed_cabbage", "area": [0, 60, 120, 100]},
+            {"crop": "broccoli", "area": [0, 160, 120, 70]},
+            {"crop": "lettuce", "area": [0, 230, 120, 70]}
+          ]
+        },
+        {
+          "name": {"nl": "Wortels en uien", "en": "Carrots and onions"},
+          "x": 510, "y": 0, "width": 120, "length": 300,
+          "plants": [
+            {"crop": "carrot", "area": [0, 0, 120, 75]},
+            {"crop": "onion", "area": [0, 75, 120, 75]},
+            {"crop": "beetroot", "area": [0, 150, 120, 60]},
+            {"crop": "leek", "area": [0, 210, 120, 90]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balcony",
+      "place": "balcony",
+      "sun": "full_sun",
+      "level": 1,
+      "name": {"nl": "Zonnig balkon", "en": "Sunny balcony"},
+      "text": {
+        "nl": "Acht potten met groente, kruiden en aardbeien. Er is geen tuin voor nodig.",
+        "en": "Eight pots with vegetables, herbs and strawberries. No garden needed."
+      },
+      "tip": {
+        "nl": "Zet munt altijd in een eigen pot, want hij verdringt de rest. Kies voor de tomaat een pot van minstens 20 liter.",
+        "en": "Always give mint a pot of its own, because it pushes out everything else. Choose a pot of at least 20 litres for the tomato."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Pot", "en": "Pot"},
+          "x": 0, "y": 0, "width": 50, "length": 50,
+          "location": "pot",
+          "plants": [
+            {"crop": "tomato", "area": [0, 0, 50, 50]}
+          ]
+        },
+        {
+          "name": {"nl": "Pot", "en": "Pot"},
+          "x": 80, "y": 0, "width": 50, "length": 50,
+          "location": "pot",
+          "plants": [
+            {"crop": "bell_pepper", "area": [0, 0, 50, 50]}
+          ]
+        },
+        {
+          "name": {"nl": "Pot", "en": "Pot"},
+          "x": 160, "y": 0, "width": 40, "length": 40,
+          "location": "pot",
+          "plants": [
+            {"crop": "strawberry", "area": [0, 0, 40, 40]}
+          ]
+        },
+        {
+          "name": {"nl": "Pot", "en": "Pot"},
+          "x": 240, "y": 0, "width": 40, "length": 40,
+          "location": "pot",
+          "plants": [
+            {"crop": "lettuce", "area": [0, 0, 40, 40]}
+          ]
+        },
+        {
+          "name": {"nl": "Pot", "en": "Pot"},
+          "x": 0, "y": 90, "width": 40, "length": 40,
+          "location": "pot",
+          "plants": [
+            {"crop": "radish", "area": [0, 0, 40, 40]}
+          ]
+        },
+        {
+          "name": {"nl": "Pot", "en": "Pot"},
+          "x": 80, "y": 90, "width": 30, "length": 30,
+          "location": "pot",
+          "plants": [
+            {"crop": "basil", "area": [0, 0, 30, 30]}
+          ]
+        },
+        {
+          "name": {"nl": "Pot", "en": "Pot"},
+          "x": 160, "y": 90, "width": 30, "length": 30,
+          "location": "pot",
+          "plants": [
+            {"crop": "parsley", "area": [0, 0, 30, 30]}
+          ]
+        },
+        {
+          "name": {"nl": "Pot", "en": "Pot"},
+          "x": 240, "y": 90, "width": 40, "length": 40,
+          "location": "pot",
+          "plants": [
+            {"crop": "mint", "area": [0, 0, 40, 40]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "half_shade",
+      "place": "garden",
+      "sun": "partial_shade",
+      "level": 1,
+      "name": {"nl": "Tuin in de halfschaduw", "en": "Garden in partial shade"},
+      "text": {
+        "nl": "Voor een plek met drie tot zes uur zon. Bladgroente blijft hier juist langer mals en schiet minder snel door.",
+        "en": "For a spot with three to six hours of sun. Leafy greens stay tender longer here and bolt less quickly."
+      },
+      "tip": {
+        "nl": "Slakken houden van schaduw. Geef 's ochtends water in plaats van 's avonds en controleer jonge plantjes vaak.",
+        "en": "Slugs like shade. Water in the morning instead of the evening and check young plants often."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Bed", "en": "Bed"},
+          "x": 0, "y": 0, "width": 120, "length": 200,
+          "plants": [
+            {"crop": "lettuce", "area": [0, 0, 120, 60]},
+            {"crop": "spinach", "area": [0, 60, 120, 50]},
+            {"crop": "radish", "area": [0, 110, 120, 30]},
+            {"crop": "lambs_lettuce", "area": [0, 140, 120, 60]}
+          ]
+        },
+        {
+          "name": {"nl": "Bed", "en": "Bed"},
+          "x": 170, "y": 0, "width": 120, "length": 200,
+          "plants": [
+            {"crop": "swiss_chard", "area": [0, 0, 120, 40]},
+            {"crop": "parsley", "area": [0, 40, 120, 50]},
+            {"crop": "rhubarb", "area": [10, 95, 100, 105]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pizza",
+      "place": "raised",
+      "sun": "full_sun",
+      "level": 2,
+      "name": {"nl": "Pizzatuin", "en": "Pizza garden"},
+      "text": {
+        "nl": "Alles voor op de pizza uit één bak: tomaat, paprika, ui, basilicum, oregano en rucola.",
+        "en": "Everything for on a pizza from one raised bed: tomato, sweet pepper, onion, basil, oregano and rocket."
+      },
+      "tip": {
+        "nl": "Pluk basilicum steeds net boven een bladpaar, dan vertakt de plant en krijg je meer blad.",
+        "en": "Always pick basil just above a pair of leaves. The plant then branches and gives more leaves."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Bak", "en": "Raised bed"},
+          "x": 0, "y": 0, "width": 120, "length": 200,
+          "plants": [
+            {"crop": "tomato", "area": [0, 0, 120, 60]},
+            {"crop": "bell_pepper", "area": [0, 60, 60, 60]},
+            {"crop": "basil", "area": [60, 60, 60, 60]},
+            {"crop": "oregano", "area": [0, 120, 60, 40]},
+            {"crop": "rocket", "area": [60, 120, 60, 40]},
+            {"crop": "onion", "area": [0, 160, 120, 40]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "children",
+      "place": "garden",
+      "sun": "full_sun",
+      "level": 1,
+      "name": {"nl": "Snoeptuin voor kinderen", "en": "Snack garden for children"},
+      "text": {
+        "nl": "Gewassen die je zo van de plant eet of die lekker groot worden. Radijs is al na een paar weken klaar.",
+        "en": "Crops to eat straight from the plant, and some that grow really big. Radishes are ready after just a few weeks."
+      },
+      "tip": {
+        "nl": "Geef ieder kind een eigen rij met een naambordje. Zaai samen de radijs, dan zien ze snel resultaat.",
+        "en": "Give each child a row of their own with a name tag. Sow the radishes together, so they see results quickly."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Snoepbed", "en": "Snack bed"},
+          "x": 0, "y": 0, "width": 120, "length": 150,
+          "plants": [
+            {"crop": "strawberry", "area": [0, 0, 120, 60]},
+            {"crop": "radish", "area": [0, 60, 120, 30]},
+            {"crop": "snow_pea", "area": [0, 90, 120, 30]},
+            {"crop": "carrot", "area": [0, 120, 120, 30]}
+          ]
+        },
+        {
+          "name": {"nl": "Reuzenbed", "en": "Giant bed"},
+          "x": 170, "y": 0, "width": 150, "length": 210,
+          "plants": [
+            {"crop": "pumpkin", "area": [0, 0, 150, 150]},
+            {"crop": "sweet_corn", "area": [0, 150, 150, 60]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herbs",
+      "place": "raised",
+      "sun": "full_sun",
+      "level": 1,
+      "name": {"nl": "Kruidenbak bij de keuken", "en": "Herb box by the kitchen"},
+      "text": {
+        "nl": "Acht keukenkruiden bij de hand. De meeste komen elk jaar vanzelf terug.",
+        "en": "Eight kitchen herbs within reach. Most of them come back by themselves every year."
+      },
+      "tip": {
+        "nl": "Rozemarijn, salie, tijm en oregano willen droge, arme grond. Meng aan hun kant wat zand door de aarde en geef daar weinig water.",
+        "en": "Rosemary, sage, thyme and oregano want dry, poor soil. Mix some sand into the soil on their side and water it sparingly."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Bak", "en": "Raised bed"},
+          "x": 0, "y": 0, "width": 120, "length": 120,
+          "plants": [
+            {"crop": "rosemary", "area": [0, 0, 60, 60]},
+            {"crop": "sage", "area": [60, 0, 60, 60]},
+            {"crop": "thyme", "area": [0, 60, 60, 30]},
+            {"crop": "oregano", "area": [60, 60, 60, 30]},
+            {"crop": "parsley", "area": [0, 90, 40, 30]},
+            {"crop": "chives", "area": [40, 90, 40, 30]},
+            {"crop": "basil", "area": [80, 90, 40, 30]}
+          ]
+        },
+        {
+          "name": {"nl": "Pot", "en": "Pot"},
+          "x": 150, "y": 40, "width": 40, "length": 40,
+          "location": "pot",
+          "plants": [
+            {"crop": "mint", "area": [0, 0, 40, 40]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greenhouse",
+      "place": "greenhouse",
+      "sun": "full_sun",
+      "level": 2,
+      "name": {"nl": "Kas vol zomergroente", "en": "Greenhouse full of summer crops"},
+      "text": {
+        "nl": "Warmteminnaars aan weerszijden van een pad, voor een onverwarmde kas van 2 bij 3 meter.",
+        "en": "Heat lovers on both sides of a path, for an unheated greenhouse of 2 by 3 metres."
+      },
+      "tip": {
+        "nl": "Zet op warme dagen de deur en ramen open. Dat voorkomt schimmel en laat hommels binnen voor de bestuiving.",
+        "en": "Open the door and windows on warm days. That prevents mould and lets bumblebees in to pollinate."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Kas", "en": "Greenhouse"},
+          "x": 0, "y": 0, "width": 200, "length": 300,
+          "location": "greenhouse",
+          "plants": [
+            {"crop": "tomato", "area": [0, 0, 70, 240]},
+            {"crop": "basil", "area": [0, 240, 70, 60]},
+            {"crop": "bell_pepper", "area": [130, 0, 70, 150]},
+            {"crop": "eggplant", "area": [130, 150, 70, 120]},
+            {"crop": "lettuce", "area": [130, 270, 70, 30]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "place": "garden",
+      "sun": "full_sun",
+      "level": 2,
+      "name": {"nl": "Oogsten in de winter", "en": "Harvest in winter"},
+      "text": {
+        "nl": "Groente die tegen kou kan, zodat er ook na de zomer verse oogst is. Je zaait in het voorjaar en de zomer.",
+        "en": "Vegetables that can take the cold, for a fresh harvest after summer too. You sow in spring and summer."
+      },
+      "tip": {
+        "nl": "Leg bij strenge vorst een vliesdoek over de veldsla en winterpostelein, dan kun je blijven plukken.",
+        "en": "In hard frost, put fleece over the lamb's lettuce and winter purslane so you can keep picking."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Bed", "en": "Bed"},
+          "x": 0, "y": 0, "width": 120, "length": 240,
+          "plants": [
+            {"crop": "kale", "area": [0, 0, 120, 60]},
+            {"crop": "brussels_sprouts", "area": [0, 60, 120, 120]},
+            {"crop": "winter_purslane", "area": [0, 180, 120, 60]}
+          ]
+        },
+        {
+          "name": {"nl": "Bed", "en": "Bed"},
+          "x": 170, "y": 0, "width": 120, "length": 240,
+          "plants": [
+            {"crop": "leek", "area": [0, 0, 120, 100]},
+            {"crop": "garlic", "area": [0, 100, 120, 60]},
+            {"crop": "lambs_lettuce", "area": [0, 160, 120, 80]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "easy_care",
+      "place": "garden",
+      "sun": "full_sun",
+      "level": 1,
+      "name": {"nl": "Tuin met weinig werk", "en": "Low-maintenance garden"},
+      "text": {
+        "nl": "Eén bed met planten die elk jaar terugkomen en twee bedden die je na het planten vooral met rust laat.",
+        "en": "One bed of plants that return every year, and two beds you can mostly leave alone after planting."
+      },
+      "tip": {
+        "nl": "Leg een laag stro of gemaaid gras tussen de planten. Dan hoef je minder te wieden en minder water te geven.",
+        "en": "Put a layer of straw or grass clippings between the plants. You will weed less and water less."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Vaste planten", "en": "Perennials"},
+          "x": 0, "y": 0, "width": 120, "length": 300,
+          "plants": [
+            {"crop": "rhubarb", "area": [10, 0, 100, 100]},
+            {"crop": "strawberry", "area": [0, 100, 120, 120]},
+            {"crop": "chives", "area": [0, 220, 120, 30]},
+            {"crop": "thyme", "area": [0, 250, 120, 50]}
+          ]
+        },
+        {
+          "name": {"nl": "Bed", "en": "Bed"},
+          "x": 170, "y": 0, "width": 120, "length": 300,
+          "plants": [
+            {"crop": "potato", "area": [0, 0, 120, 210]},
+            {"crop": "kale", "area": [0, 210, 120, 90]}
+          ]
+        },
+        {
+          "name": {"nl": "Bed", "en": "Bed"},
+          "x": 340, "y": 0, "width": 120, "length": 300,
+          "plants": [
+            {"crop": "garlic", "area": [0, 0, 120, 75]},
+            {"crop": "onion", "area": [0, 75, 120, 75]},
+            {"crop": "swiss_chard", "area": [0, 150, 120, 80]},
+            {"crop": "calendula", "area": [0, 230, 120, 70]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bees",
+      "place": "garden",
+      "sun": "full_sun",
+      "level": 1,
+      "name": {"nl": "Tuin vol bijen en bloemen", "en": "Garden full of bees and flowers"},
+      "text": {
+        "nl": "Eetbare bloemen en kruiden waar bijen en hommels op afkomen, met aardbeien en pronkbonen om te oogsten.",
+        "en": "Edible flowers and herbs that attract bees and bumblebees, with strawberries and runner beans to harvest."
+      },
+      "tip": {
+        "nl": "Gebruik hier geen bestrijdingsmiddelen en laat een deel van de tijm bloeien. Daar komen de meeste bijen op af.",
+        "en": "Don't use pesticides here and let part of the thyme flower. That attracts the most bees."
+      },
+      "beds": [
+        {
+          "name": {"nl": "Bed", "en": "Bed"},
+          "x": 0, "y": 0, "width": 120, "length": 300,
+          "plants": [
+            {"crop": "runner_bean", "area": [0, 0, 120, 60]},
+            {"crop": "borage", "area": [0, 60, 120, 50]},
+            {"crop": "strawberry", "area": [0, 110, 120, 60]},
+            {"crop": "lavender", "area": [0, 170, 120, 50]},
+            {"crop": "thyme", "area": [0, 220, 120, 30]},
+            {"crop": "nasturtium", "area": [0, 250, 60, 50]},
+            {"crop": "calendula", "area": [60, 250, 60, 50]}
+          ]
+        }
+      ]
+    }
+  ]
+}
