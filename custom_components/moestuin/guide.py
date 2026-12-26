@@ -107,7 +107,6 @@ def guide_plant(crops: CropDatabase, plant_id: str, language: str) -> dict[str, 
         "tips": tips,
         "expert_source": crop.expert_source,
         "region": crops.zone,
-        "regions": crops.region_months(plant_id),
         "friends": names(crops.friends(crop.id)),
         "enemies": names(crops.enemies(crop.id)),
     }
