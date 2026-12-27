@@ -539,7 +539,8 @@ class GardenVoice:
             if is_new and not plant.log:
                 await garden.async_remove([uid])
                 continue
-            plant.planted_on, plant.bed_id = planted_on, bed_id
+            plant.planted_on = planted_on
+            plant.put_in(bed_id)
             await garden.async_update(plant)
         for bed_id, last_watered in undo.beds.items():
             if bed := garden.find_bed(bed_id):

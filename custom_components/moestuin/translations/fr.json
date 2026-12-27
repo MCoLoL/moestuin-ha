@@ -738,6 +738,20 @@
         }
       }
     },
+    "arrange_bed": {
+      "name": "Organiser la planche",
+      "description": "Donne aux plantes leur place dans une planche, pour le dessin de votre potager.",
+      "fields": {
+        "bed": {
+          "name": "Planche",
+          "description": "Nom ou identifiant de la planche sur le plan."
+        },
+        "plants": {
+          "name": "Plantes",
+          "description": "Liste avec, pour chaque plante, le nom ou l'identifiant et une zone (area) : x, y, width et length en cm depuis le coin supérieur gauche de la planche. Sans zone, le dessin choisit une place."
+        }
+      }
+    },
     "setup_garden": {
       "name": "Créer le potager",
       "description": "Crée des planches avec des cultures adaptées à partir de quelques réponses (l'assistant). Fonctionne seulement si votre potager est encore vide.",

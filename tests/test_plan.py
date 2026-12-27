@@ -62,6 +62,24 @@ async def test_beds_and_rotation(hass: HomeAssistant, entry, freezer: FrozenDate
     new = next(p for p in _attrs(hass)["plants"] if p["uid"] == new["uid"])
     assert new["rotation_warning"] == []
 
+    # A spot in the bed is kept inside the bed, and forgotten when the plant moves to another bed.
+    spot = {"x": 90, "y": 20, "width": 60, "length": 80}
+    await hass.services.async_call(
+        DOMAIN, "arrange_bed", {"bed": "Bed 2", "plants": [{"plant": new["uid"], "area": spot}]}, blocking=True
+    )
+    await hass.async_block_till_done()
+    new = next(p for p in _attrs(hass)["plants"] if p["uid"] == new["uid"])
+    assert new["area"] == {"x": 60, "y": 20, "width": 60, "length": 80}
+    for target in ("Bed 1", "Bed 2"):
+        await hass.services.async_call(DOMAIN, "move_plant", {"plant": new["uid"], "bed": target}, blocking=True)
+    await hass.async_block_till_done()
+    new = next(p for p in _attrs(hass)["plants"] if p["uid"] == new["uid"])
+    assert new["area"] is None
+    with pytest.raises(ServiceValidationError):
+        await hass.services.async_call(
+            DOMAIN, "arrange_bed", {"bed": "Bed 2", "plants": [{"plant": "Ananas", "area": None}]}, blocking=True
+        )
+
     # Deleting a bed keeps the plant, without a bed.
     await hass.services.async_call(DOMAIN, "delete_bed", {"bed_id": second["id"]}, blocking=True)
     await hass.async_block_till_done()
