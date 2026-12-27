@@ -361,8 +361,8 @@ class PestsSensor(MoestuinEntity, SensorEntity):
 
     def _active(self) -> list[dict[str, Any]]:
         today = dt_util.now().date()
-        crops = {p.crop_id: p.name for p in self.data.garden.outside(today) if p.crop_id}
-        return self.data.pests.active(today.month, crops, self.data.language)
+        plants = [(p.crop_id, p.name) for p in self.data.garden.outside(today)]
+        return self.data.pests.active(today.month, plants, self.data.language)
 
     @property
     def native_value(self) -> int:

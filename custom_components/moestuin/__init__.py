@@ -75,7 +75,7 @@ from .const import (
 )
 from .garden import Bed
 from .locations import ATTR_LOCATION, DEFAULT_SIZE, LOCATIONS, OPEN, place_text
-from .pests import Pests, async_identify
+from .pests import Pests, async_identify, async_register_pests
 from .seeds import Seed
 from .setup_wizard import async_register_setup_garden
 from .coordinator import WeatherCoordinator
@@ -194,6 +194,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_guide(hass)
     async_register_activities(hass)
     async_register_guidance(hass)
+    async_register_pests(hass)
 
     def loaded() -> MoestuinData:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)
