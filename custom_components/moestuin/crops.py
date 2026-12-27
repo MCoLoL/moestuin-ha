@@ -36,6 +36,7 @@ class Crop:
     aliases: tuple[str, ...] = ()
     # Growing and kitchen tips per language, from crop_tips.json.
     tips: dict[str, dict[str, str]] = field(default_factory=dict)
+    expert_source: dict[str, str] | None = None  # name and url of where the "expert" tip was published
     water_l_m2_week: int | None = None
     germination_min_c: int | None = None
     row_spacing_cm: int | None = None
@@ -221,6 +222,20 @@ class CropDatabase:
             crops.extend(replace(Crop.from_dict(item), extended=True) for item in guide["crops"])
             for crop_id, items in guide["varieties"].items():
                 varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
+        expert_file = path.with_name("expert_tips.json")
+        if expert_file.exists():
+            raw_expert = load_data(expert_file, translations)
+            expert, sources = raw_expert["crops"], raw_expert["sources"]
+            crops = [
+                replace(
+                    crop,
+                    tips={**crop.tips, "expert": expert[crop.id]["tip"]},
+                    expert_source=sources[expert[crop.id]["source"]],
+                )
+                if crop.id in expert
+                else crop
+                for crop in crops
+            ]
         more_file = path.with_name("guide_varieties.json")
         if more_file.exists():
             for crop_id, items in load_data(more_file, translations).items():
