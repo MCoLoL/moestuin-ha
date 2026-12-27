@@ -64,6 +64,9 @@ class GardenPlant:
     kind: str | None = None  # seed, plant, bulb, tuber, green_manure
     family: str | None = None
     bed_id: str | None = None
+    # Spot in the bed: {"x", "y", "width", "length"} in cm from its top left corner.
+    # None: no spot chosen, the drawing picks one.
+    area: dict[str, int] | None = None
     # After the season: {"rating": 1-5, "verdict": repeat/maybe/avoid, "note", "date"}.
     review: dict[str, Any] | None = None
     variety: str | None = None  # id of a variety in varieties.json
@@ -90,6 +93,12 @@ class GardenPlant:
             for key, value in (self.details.get("tips") or {}).items()
             if isinstance(value, dict)
         }
+
+    def put_in(self, bed_id: str | None) -> None:
+        """Put the plant in a bed (None: in no bed). In another bed its old spot means nothing."""
+        if bed_id != self.bed_id:
+            self.area = None
+        self.bed_id = bed_id
 
     @property
     def season_year(self) -> int | None:
@@ -335,6 +344,7 @@ class GardenPlant:
             "log": [dict(item) for item in self.log],
             "family": self.family,
             "bed_id": self.bed_id,
+            "area": dict(self.area) if self.area else None,
             "year": self.season_year,
             "review": dict(self.review) if self.review else None,
             "harvest_totals": self.harvest_totals,
@@ -516,9 +526,10 @@ class Garden:
         self._keep(plant)
         await self._async_save()
 
-    async def async_update(self, plant: GardenPlant) -> None:
-        """Store changes to a plant."""
-        self._keep(plant)
+    async def async_update(self, *plants: GardenPlant) -> None:
+        """Store changes to one or more plants."""
+        for plant in plants:
+            self._keep(plant)
         await self._async_save()
 
     async def async_remove(self, uids: list[str]) -> None:
@@ -594,7 +605,7 @@ class Garden:
         self._beds.pop(bed_id, None)
         for plant in self._plants.values():
             if plant.bed_id == bed_id:
-                plant.bed_id = None
+                plant.put_in(None)
         await self._async_save()
 
     async def async_set_plan(self, width: int, length: int) -> None:

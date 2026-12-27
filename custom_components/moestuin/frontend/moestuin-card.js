@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.43.0";
+const CARD_VERSION = "0.45.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -49,7 +49,6 @@ const I18N = {
     plan_new_bed: "Nieuw bed",
     plan_size: "Tuin",
     plan_save: "Opslaan",
-    plan_hint: "Sleep een bed om het te verplaatsen. Tik op een bed om te zien wat erin staat.",
     plan_empty: "Teken je moestuin: maak je eerste bed aan en sleep het naar de goede plek.",
     bed_name: "Naam",
     bed_width: "Breedte (cm)",
@@ -228,7 +227,6 @@ const I18N = {
     plan_new_bed: "New bed",
     plan_size: "Garden",
     plan_save: "Save",
-    plan_hint: "Drag a bed to move it. Tap a bed to see what grows in it.",
     plan_empty: "Draw your garden: create your first bed and drag it to the right spot.",
     bed_name: "Name",
     bed_width: "Width (cm)",
@@ -407,7 +405,6 @@ const I18N = {
     plan_new_bed: "Nouvelle planche",
     plan_size: "Potager",
     plan_save: "Enregistrer",
-    plan_hint: "Faites glisser une planche pour la déplacer. Touchez-la pour voir ce qui y pousse.",
     plan_empty: "Dessinez votre potager : créez une première planche et faites-la glisser au bon endroit.",
     bed_name: "Nom",
     bed_width: "Largeur (cm)",
@@ -586,7 +583,6 @@ const I18N = {
     plan_new_bed: "Neues Beet",
     plan_size: "Garten",
     plan_save: "Speichern",
-    plan_hint: "Ziehe ein Beet, um es zu verschieben. Tippe es an, um zu sehen, was darin wächst.",
     plan_empty: "Zeichne deinen Garten: Lege dein erstes Beet an und ziehe es an die richtige Stelle.",
     bed_name: "Name",
     bed_width: "Breite (cm)",
@@ -1094,11 +1090,6 @@ class MoestuinCard extends HTMLElement {
     return `<img class="${cls}" src="${this._iconUrl(item)}" alt="" loading="lazy" draggable="false">`;
   }
 
-  // The same icon inside an SVG drawing (the garden map), centred on (cx, cy).
-  _svgIcon(item, cx, cy, size) {
-    return `<image href="${this._iconUrl(item)}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`;
-  }
-
   // ---------- setup wizard (moestuin-wizard.js) ----------
 
   // Show the wizard instead of the card while the garden is empty. Returns whether it did.
@@ -1139,6 +1130,11 @@ class MoestuinCard extends HTMLElement {
     // The same for the microgreens: that element redraws itself when a tray changes.
     if (this._tab === "microgreens" && this._microgreens?.isConnected && this.shadowRoot.activeElement === this._microgreens) {
       this._updateMicrogreens();
+      return;
+    }
+    // Never pull the drawing from under someone's finger; the next change catches up.
+    if (this._tab === "plan" && this._gardenView?.isConnected && this._gardenView.dragging) {
+      this._lastKey = null;
       return;
     }
     const t = this._t;
@@ -1806,38 +1802,6 @@ class MoestuinCard extends HTMLElement {
     const { plants, beds, size } = this._plan();
     const sel = beds.find((b) => b.id === this._bedSel);
     const growing = plants.filter((p) => !p.harvested);
-    const year = new Date().getFullYear();
-    const grid = [];
-    for (let x = 100; x < size.width; x += 100) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${size.length}"/>`);
-    for (let y = 100; y < size.length; y += 100) grid.push(`<line x1="0" y1="${y}" x2="${size.width}" y2="${y}"/>`);
-    const label = Math.max(size.width, size.length) / 40;
-    const bedSvg = beds.map((b) => {
-      const inBed = growing.filter((p) => p.bed_id === b.id);
-      const warn = inBed.some((p) => (p.rotation_warning || []).length);
-      // Lay the plant emojis out in a small grid inside the bed.
-      const cols = Math.max(1, Math.floor(b.width / 45));
-      const cell = Math.min(b.width / cols, 45);
-      const place = PLACES.includes(b.location) ? b.location : "open";
-      const pot = place === "pot";
-      const icons = pot
-        ? inBed.slice(0, 1).map((p) => this._svgIcon(p, b.x + b.width / 2, b.y + b.length / 2, Math.min(b.width, b.length) * 0.75)).join("")
-        : inBed.slice(0, 40).map((p, i) => {
-        const cx = b.x + 10 + (i % cols) * cell + cell / 2 - 5;
-        const cy = b.y + label * 2.2 + Math.floor(i / cols) * cell + cell / 2;
-        return cy < b.y + b.length ? this._svgIcon(p, cx, cy, cell * 0.8) : "";
-      }).join("");
-      return `<g class="bed place-${place} ${b.id === this._bedSel ? "sel" : ""} ${warn ? "warn" : ""} ${b.water?.needs ? "thirsty" : ""}" data-bed="${esc(b.id)}">
-        <rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.length}" rx="${pot ? Math.min(b.width, b.length) / 2 : Math.min(14, b.width / 8)}"/>
-        ${this._panes(b, place)}
-        <text class="bed-name" x="${pot ? b.x + b.width / 2 : b.x + 8}" y="${pot ? b.y + b.length + label * 1.1 : b.y + label * 1.2}" ${pot ? 'text-anchor="middle"' : ""} font-size="${label}">${warn ? "⚠️ " : ""}${b.water?.needs ? "💧 " : ""}${esc(b.name)}</text>
-        ${icons}
-      </g>`;
-    }).join("");
-    const svg = `<svg id="plan-svg" viewBox="-20 -20 ${size.width + 40} ${size.length + 40}" preserveAspectRatio="xMidYMid meet">
-      <rect class="lawn" x="0" y="0" width="${size.width}" height="${size.length}" rx="16"/>
-      <g class="grid">${grid.join("")}</g>
-      ${bedSvg}
-    </svg>`;
 
     let detail = "";
     if (sel) {
@@ -1913,21 +1877,11 @@ class MoestuinCard extends HTMLElement {
             <input id="plan-w" type="number" min="1" step="0.5" value="${size.width / 100}"> × <input id="plan-l" type="number" min="1" step="0.5" value="${size.length / 100}"> ${esc(t.meters)}
             <button class="pill" id="plan-save">${esc(t.plan_save)}</button></span>
         </div>
-        <div class="plan-wrap">${svg}</div>
-        <div class="muted small">${esc(beds.length ? t.plan_hint : t.plan_empty)}</div>
+        ${beds.length ? "" : `<div class="muted small">${esc(t.plan_empty)}</div>`}
+        <div data-garden-view></div>
       </section>
       ${detail}
     </div>`;
-  }
-
-  // Glass panes, drawn over a greenhouse or cold frame.
-  _panes(b, place) {
-    if (place !== "greenhouse" && place !== "cold_frame") return "";
-    const lines = [];
-    for (let y = 50; y < b.length; y += 50) lines.push(`<line x1="${b.x}" y1="${b.y + y}" x2="${b.x + b.width}" y2="${b.y + y}"/>`);
-    const middle = b.x + b.width / 2;
-    lines.push(`<line x1="${middle}" y1="${b.y}" x2="${middle}" y2="${b.y + b.length}"/>`);
-    return `<g class="panes">${lines.join("")}</g>`;
   }
 
   // Watering text for a bed: no mention of rain where no rain gets in.
@@ -1980,8 +1934,8 @@ class MoestuinCard extends HTMLElement {
 
   _wirePlan() {
     const root = this.shadowRoot;
-    const svg = root.querySelector("#plan-svg");
-    if (!svg) return;
+    if (!root.querySelector("[data-garden-view]")) return;
+    this._mountGardenView();
     const call = (service, data) => this._hass.callService("moestuin", service, data, undefined, true, true);
     const newBed = async (data) => {
       const res = await call("save_bed", data);
@@ -1996,48 +1950,6 @@ class MoestuinCard extends HTMLElement {
       const w = Math.round(Number(root.querySelector("#plan-w").value) * 100);
       const l = Math.round(Number(root.querySelector("#plan-l").value) * 100);
       if (w >= 100 && l >= 100) call("set_plan", { width: w, length: l });
-    });
-    // Drag beds; a click without moving selects the bed.
-    const toCm = (ev) => {
-      const pt = svg.createSVGPoint();
-      pt.x = ev.clientX;
-      pt.y = ev.clientY;
-      return pt.matrixTransform(svg.getScreenCTM().inverse());
-    };
-    svg.querySelectorAll("g.bed").forEach((g) => {
-      g.addEventListener("pointerdown", (ev) => {
-        const bed = this._plan().beds.find((b) => b.id === g.dataset.bed);
-        if (!bed) return;
-        const start = toCm(ev);
-        let moved = false;
-        let pos = { x: bed.x, y: bed.y };
-        g.setPointerCapture(ev.pointerId);
-        const move = (e) => {
-          const p = toCm(e);
-          const dx = p.x - start.x;
-          const dy = p.y - start.y;
-          if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
-          const size = this._plan().size;
-          pos = {
-            x: Math.max(0, Math.min(size.width - bed.width, Math.round((bed.x + dx) / 10) * 10)),
-            y: Math.max(0, Math.min(size.length - bed.length, Math.round((bed.y + dy) / 10) * 10)),
-          };
-          g.setAttribute("transform", `translate(${pos.x - bed.x} ${pos.y - bed.y})`);
-        };
-        const up = () => {
-          g.removeEventListener("pointermove", move);
-          g.removeEventListener("pointerup", up);
-          if (moved) {
-            call("save_bed", { bed_id: bed.id, x: pos.x, y: pos.y });
-          } else {
-            this._bedSel = this._bedSel === bed.id ? null : bed.id;
-            this._bedAdd = "";
-            this._render();
-          }
-        };
-        g.addEventListener("pointermove", move);
-        g.addEventListener("pointerup", up);
-      });
     });
     const sel = this._bedSel;
     if (!sel) return;
@@ -2331,6 +2243,72 @@ class MoestuinCard extends HTMLElement {
     this._microgreens.context = {
       hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION, state: this._state("microgreens"),
     };
+  }
+
+  // ---------- drawing of the garden (moestuin-garden-view.js) ----------
+
+  // The drawing lives outside the redraw, so the zoom, the month and the angle are kept.
+  _mountGardenView() {
+    const slot = this.shadowRoot.querySelector("[data-garden-view]");
+    if (!slot) return;
+    if (!this._gardenView) {
+      this._gardenLoading ||= Promise.all(
+        ["view", "looks"].map((part) => import(new URL(`./moestuin-garden-${part}.js?v=${CARD_VERSION}`, import.meta.url).href))
+      ).then(([, { LOOKS }]) => {
+        const view = (this._gardenView = document.createElement("moestuin-garden-view"));
+        view.looks = LOOKS;
+        const save = async (service, data) => {
+          try {
+            await this._hass.callService("moestuin", service, data);
+          } catch (err) {
+            console.error("Moestuin: could not save the drawing", err);
+            this._mountGardenView(); // show what is really stored
+          }
+        };
+        view.addEventListener("garden-bed", (ev) => {
+          this._bedSel = ev.detail.id;
+          this._bedAdd = "";
+          this._render();
+        });
+        view.addEventListener("garden-move", (ev) => save("save_bed", { bed_id: ev.detail.id, x: ev.detail.x, y: ev.detail.y }));
+        view.addEventListener("garden-area", (ev) => save("arrange_bed", { bed: ev.detail.bed, plants: ev.detail.plants }));
+        this._mountGardenView();
+      }, (err) => {
+        this._gardenLoading = null;
+        console.error("Moestuin: drawing not loaded", err);
+      });
+      return;
+    }
+    const { plants, beds, size } = this._plan();
+    // The day the plant went into the ground, and the day it was picked for the last time.
+    const day = (p, actions, last) => {
+      const days = (p.log || []).filter((x) => actions.includes(x.action)).map((x) => x.date).sort();
+      return (last ? days.at(-1) : days[0]) || null;
+    };
+    const now = new Date();
+    this._gardenView.data = {
+      language: this._lang,
+      dark: Boolean(this._hass.themes?.darkMode),
+      today: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`,
+      bed: this._bedSel,
+      size,
+      beds: beds.map((b) => ({
+        ...b,
+        location: PLACES.includes(b.location) ? b.location : "open",
+        dry: Boolean(b.water?.needs),
+        warn: plants.some((p) => p.bed_id === b.id && !p.harvested && (p.rotation_warning || []).length),
+      })),
+      plants: plants.filter((p) => p.bed_id && !p.harvested).map((p) => {
+        const crop = this._cropById(p.crop_id);
+        return {
+          id: p.uid, name: p.name, crop_id: p.crop_id, icon: p.icon, bed_id: p.bed_id, area: p.area, months: p.months,
+          spacing: p.spacing_cm, row: p.row_spacing_cm, days: p.days_to_harvest,
+          start: day(p, ["plant_out", "set_out", "sow_outdoors"]) || (day(p, ["sow_indoors"]) ? null : p.planted_on || null),
+          friends: crop?.friends, enemies: crop?.enemies,
+        };
+      }),
+    };
+    if (this._gardenView.parentNode !== slot) slot.replaceChildren(this._gardenView);
   }
 
   // ---------- year plan (moestuin-yearplan.js) ----------
@@ -2631,21 +2609,6 @@ const STYLES = `
     font: inherit; width: 64px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(120,130,100,0.3);
     background: var(--mt-bg); color: var(--mt-text);
   }
-  .plan-wrap { border-radius: 16px; overflow: hidden; background: #e7f0d8; margin-bottom: 8px; }
-  .dark .plan-wrap { background: #26301f; }
-  #plan-svg { display: block; width: 100%; height: auto; max-height: 520px; touch-action: none; user-select: none; }
-  .lawn { fill: #cfe6b4; }
-  .dark .lawn { fill: #34462a; }
-  .grid line { stroke: rgba(60, 90, 40, 0.18); stroke-width: 1.5; stroke-dasharray: 6 6; }
-  .bed { cursor: grab; }
-  .bed rect { fill: #a7784f; stroke: #7a5232; stroke-width: 4; }
-  .bed.sel rect { stroke: #3f8f4a; stroke-width: 8; }
-  .bed.warn rect { stroke: #d0603a; }
-  .bed.place-greenhouse rect { fill: #a9cfc6; stroke: #4f8a7d; }
-  .bed.place-cold_frame rect { fill: #c3d3b0; stroke: #8a6a45; }
-  .bed.place-pot rect { fill: #c9714a; stroke: #96492a; }
-  .bed.sel rect { stroke: #3f8f4a; }
-  .panes line { stroke: rgba(255, 255, 255, 0.65); stroke-width: 3; pointer-events: none; }
   .place-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .place-row .pill, .plan-bar .pill { display: inline-flex; align-items: center; gap: 5px; }
   .place-btn.on { background: var(--mt-green-dark); color: #fff; }
@@ -2654,7 +2617,6 @@ const STYLES = `
   .glass-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
   .glass summary { cursor: pointer; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; }
   .glass summary ha-icon { --mdc-icon-size: 18px; margin-right: 5px; }
-  .bed-name { fill: #fff8ea; font-weight: 800; paint-order: stroke; stroke: rgba(70, 45, 20, 0.5); stroke-width: 3px; }
   .bed-detail { display: flex; flex-direction: column; gap: 10px; }
   .bed-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
   .bed-form label { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; font-weight: 700; color: var(--mt-muted); }
@@ -2713,8 +2675,6 @@ const STYLES = `
   .suggest { display: flex; flex-direction: column; gap: 6px; }
 
   /* Water */
-  .bed.thirsty rect { stroke: #3d8bd4; stroke-dasharray: 14 8; }
-  .bed.sel rect { stroke: #3f8f4a; stroke-width: 8; stroke-dasharray: none; }
   .water-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: #e8f2fb; color: #1f4f78; flex-wrap: wrap; }
   .water-row.needs { background: #d4e8fa; box-shadow: inset 0 0 0 2px #3d8bd4; }
   .dark .water-row { background: #1f3346; color: #b9dcf7; }

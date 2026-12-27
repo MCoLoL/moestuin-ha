@@ -18,6 +18,9 @@
     "set_plan": {
       "service": "mdi:ruler-square"
     },
+    "arrange_bed": {
+      "service": "mdi:view-grid-plus-outline"
+    },
     "move_plant": {
       "service": "mdi:cursor-move"
     },

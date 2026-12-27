@@ -42,6 +42,7 @@ from .const import (
     SERVICE_DELETE_SEED,
     SERVICE_SAVE_SEED,
     ATTR_AMOUNT,
+    ATTR_AREA,
     ATTR_PHOTO,
     ATTR_UNIT,
     HARVEST_UNITS,
@@ -58,6 +59,7 @@ from .const import (
     ATTR_ENTRY_ID,
     ATTR_NOTES,
     ATTR_PLANT,
+    ATTR_PLANTS,
     ATTR_PLANTED_ON,
     CONF_SIDEBAR,
     DEFAULT_LANGUAGE,
@@ -66,6 +68,7 @@ from .const import (
     SERVICE_ADD_PLANT,
     SERVICE_LOG_ACTION,
     SERVICE_DELETE_BED,
+    SERVICE_ARRANGE_BED,
     SERVICE_MOVE_PLANT,
     SERVICE_REMOVE_LOG_ENTRY,
     SERVICE_SAVE_BED,
@@ -169,6 +172,21 @@ SAVE_SEED_SCHEMA = vol.Schema(
 )
 DELETE_SEED_SCHEMA = vol.Schema({vol.Required(ATTR_SEED_ID): cv.string})
 MOVE_PLANT_SCHEMA = vol.Schema({vol.Required(ATTR_PLANT): cv.string, vol.Optional(ATTR_BED): cv.string})
+SPOT = vol.All(vol.Coerce(int), vol.Range(min=0, max=100000))
+SIZE = vol.All(vol.Coerce(int), vol.Range(min=1, max=100000))
+AREA_SCHEMA = vol.Schema(
+    {vol.Required("x"): SPOT, vol.Required("y"): SPOT, vol.Required("width"): SIZE, vol.Required("length"): SIZE}
+)
+ARRANGE_BED_SCHEMA = vol.Schema(
+    {
+        vol.Required(ATTR_BED): cv.string,
+        vol.Required(ATTR_PLANTS): vol.All(
+            cv.ensure_list,
+            vol.Length(min=1),
+            [{vol.Required(ATTR_PLANT): cv.string, vol.Required(ATTR_AREA): vol.Any(None, AREA_SCHEMA)}],
+        ),
+    }
+)
 
 REVIEW_PLANT_SCHEMA = vol.Schema(
     {
@@ -321,6 +339,11 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         plant = await data.async_move_plant(call.data[ATTR_PLANT], call.data.get(ATTR_BED))
         return plant.as_attributes(data.language, data.garden.location_of(plant))
 
+    async def arrange_bed(call: ServiceCall) -> None:
+        await loaded().async_arrange_bed(
+            call.data[ATTR_BED], [(item[ATTR_PLANT], item[ATTR_AREA]) for item in call.data[ATTR_PLANTS]]
+        )
+
     async def review_plant(call: ServiceCall) -> ServiceResponse:
         data = loaded()
         plant = await data.async_review_plant(
@@ -380,6 +403,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         DOMAIN, SERVICE_MOVE_PLANT, move_plant, schema=MOVE_PLANT_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
+    hass.services.async_register(DOMAIN, SERVICE_ARRANGE_BED, arrange_bed, schema=ARRANGE_BED_SCHEMA)
     async_register_year_plan_services(hass, loaded)
     async_register_microgreens(hass, loaded)
     return True

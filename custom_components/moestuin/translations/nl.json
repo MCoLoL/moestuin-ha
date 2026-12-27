@@ -698,6 +698,20 @@
         }
       }
     },
+    "arrange_bed": {
+      "name": "Bak indelen",
+      "description": "Geeft planten een eigen plek in een bed, voor de tekening van je moestuin.",
+      "fields": {
+        "bed": {
+          "name": "Bed",
+          "description": "Naam of id van het bed op je plattegrond."
+        },
+        "plants": {
+          "name": "Planten",
+          "description": "Lijst met per plant de naam of id en een vak (area): x, y, width en length in cm vanaf de linkerbovenhoek van het bed. Zonder vak kiest de tekening zelf een plek."
+        }
+      }
+    },
     "setup_garden": {
       "name": "Moestuin klaarzetten",
       "description": "Maakt bedden met passende gewassen op basis van een paar antwoorden (de startwizard). Werkt alleen als je moestuin nog leeg is.",

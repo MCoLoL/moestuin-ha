@@ -139,7 +139,7 @@ def async_register_year_plan_services(hass: HomeAssistant, loaded: Callable[[], 
             plant = await data.async_add_plant(hass, crop.id, day, None, action, bed.id if bed else None)
         elif not any(item["action"] == action for item in plant.log):
             plant.add_log(action, day)
-            plant.bed_id = bed.id if bed else plant.bed_id
+            plant.put_in(bed.id if bed else plant.bed_id)
             await data.garden.async_update(plant)
         block.plant_uid = plant.uid
         await data.year_plans.async_save(plan)
