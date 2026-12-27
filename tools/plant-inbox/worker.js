@@ -1,7 +1,7 @@
 /*
- * Moestuin plant inbox: a small Cloudflare Worker.
+ * Harvestino plant inbox: a small Cloudflare Worker.
  *
- * The Moestuin integration sends plants that are not in the built-in list here (only when the
+ * The Harvestino integration sends plants that are not in the built-in list here (only when the
  * user turned "Share new plants" on). Each new plant becomes one GitHub issue with the label
  * "nieuw-gewas", so it can be added to crops.json in a later release.
  *
@@ -56,7 +56,7 @@ async function github(env, path, init = {}) {
 
 export default {
   async fetch(request, env) {
-    if (request.method !== "POST") return new Response("Moestuin plant inbox", { status: 200 });
+    if (request.method !== "POST") return new Response("Harvestino plant inbox", { status: 200 });
     const text = await request.text();
     if (text.length > 4000) return new Response("Too large", { status: 413 });
     let plant;

@@ -1,4 +1,4 @@
-"""Tests for setting up the Moestuin integration."""
+"""Tests for setting up the Harvestino integration."""
 
 from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
 from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
@@ -38,11 +38,11 @@ async def test_config_flow_and_setup(hass: HomeAssistant, weather, notifications
     entry = hass.config_entries.async_entries(DOMAIN)[0]
     assert entry.state is ConfigEntryState.LOADED
     ids = hass.states.async_entity_ids()
-    assert "calendar.moestuin_sowing_and_harvest_calendar" in ids
-    assert "todo.moestuin_my_garden" in ids
-    assert "sensor.moestuin_weather_today" in ids
-    assert "binary_sensor.moestuin_night_frost" in ids
-    assert "sensor.moestuin_harvest_this_month" in ids
+    assert "calendar.harvestino_sowing_and_harvest_calendar" in ids
+    assert "todo.harvestino_my_garden" in ids
+    assert "sensor.harvestino_weather_today" in ids
+    assert "binary_sensor.harvestino_night_frost" in ids
+    assert "sensor.harvestino_harvest_this_month" in ids
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert entry.state is ConfigEntryState.NOT_LOADED
@@ -64,6 +64,6 @@ async def test_options_change_language(hass: HomeAssistant, entry) -> None:
     )
     await hass.async_block_till_done()
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    state = hass.states.get("sensor.moestuin_crop_database")
+    state = hass.states.get("sensor.harvestino_crop_database")
     names = [crop["name"] for crop in state.attributes["crops"]]
     assert "Tomato" in names

@@ -1,5 +1,5 @@
 /*
- * Moestuin year plan: choose what you want to eat, get a plan with amounts, months and beds.
+ * Harvestino year plan: choose what you want to eat, get a plan with amounts, months and beds.
  * Used by moestuin-card.js, which keeps one element alive so choices survive a redraw.
  * mode "plan" shows the whole plan, mode "suggest" only the crop suggestions.
  */
@@ -7,7 +7,7 @@
 const T = {
   nl: {
     title: "Wat wil je eten?",
-    intro: "Kies je gewassen en voor hoeveel personen. Moestuin rekent uit hoeveel planten je nodig hebt, wanneer je begint en in welk bed ze passen.",
+    intro: "Kies je gewassen en voor hoeveel personen. Harvestino rekent uit hoeveel planten je nodig hebt, wanneer je begint en in welk bed ze passen.",
     persons: "Personen", year: "Jaar", pick: "Zoek een gewas, bijv. Prei", popular: "Veel gekozen", chosen: (n) => `Jouw keuze (${n})`,
     amount: { little: "weinig", normal: "gewoon", lots: "veel" }, amount_hint: "Tik op weinig, gewoon of veel om de hoeveelheid aan te passen.",
     make: "Maak mijn jaarplan", remake: "Plan opnieuw maken", making: "Even rekenen…", cancel: "Annuleren", edit: "Aanpassen",
@@ -40,7 +40,7 @@ const T = {
   },
   en: {
     title: "What do you want to eat?",
-    intro: "Choose your crops and for how many people. Moestuin works out how many plants you need, when to start and which bed they fit in.",
+    intro: "Choose your crops and for how many people. Harvestino works out how many plants you need, when to start and which bed they fit in.",
     persons: "People", year: "Year", pick: "Find a crop, e.g. Leek", popular: "Often chosen", chosen: (n) => `Your choice (${n})`,
     amount: { little: "a little", normal: "normal", lots: "a lot" }, amount_hint: "Tap a little, normal or a lot to change the amount.",
     make: "Make my year plan", remake: "Make the plan again", making: "Working it out…", cancel: "Cancel", edit: "Change",
@@ -73,7 +73,7 @@ const T = {
   },
   fr: {
     title: "Que voulez-vous manger ?",
-    intro: "Choisissez vos cultures et le nombre de personnes. Moestuin calcule combien de plantes il vous faut, quand commencer et dans quelle planche elles tiennent.",
+    intro: "Choisissez vos cultures et le nombre de personnes. Harvestino calcule combien de plantes il vous faut, quand commencer et dans quelle planche elles tiennent.",
     persons: "Personnes", year: "Année", pick: "Chercher une culture, par ex. Poireau", popular: "Souvent choisi", chosen: (n) => `Votre choix (${n})`,
     amount: { little: "un peu", normal: "normal", lots: "beaucoup" }, amount_hint: "Touchez un peu, normal ou beaucoup pour changer la quantité.",
     make: "Créer mon plan annuel", remake: "Refaire le plan", making: "Calcul en cours…", cancel: "Annuler", edit: "Modifier",
@@ -106,7 +106,7 @@ const T = {
   },
   de: {
     title: "Was möchtest du essen?",
-    intro: "Wähle deine Kulturen und für wie viele Personen. Moestuin rechnet aus, wie viele Pflanzen du brauchst, wann du anfängst und in welches Beet sie passen.",
+    intro: "Wähle deine Kulturen und für wie viele Personen. Harvestino rechnet aus, wie viele Pflanzen du brauchst, wann du anfängst und in welches Beet sie passen.",
     persons: "Personen", year: "Jahr", pick: "Kultur suchen, z. B. Lauch", popular: "Oft gewählt", chosen: (n) => `Deine Auswahl (${n})`,
     amount: { little: "wenig", normal: "normal", lots: "viel" }, amount_hint: "Tippe auf wenig, normal oder viel, um die Menge zu ändern.",
     make: "Jahresplan erstellen", remake: "Plan neu erstellen", making: "Wird berechnet…", cancel: "Abbrechen", edit: "Ändern",
@@ -473,7 +473,7 @@ class MoestuinYearPlan extends HTMLElement {
       await action();
       return true;
     } catch (err) {
-      console.error("Moestuin year plan", err);
+      console.error("Harvestino year plan", err);
       this._message = err?.message || this._t.failed;
       this._render();
       return false;

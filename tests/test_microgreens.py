@@ -15,7 +15,7 @@ from custom_components.moestuin.crops import CropDatabase
 from custom_components.moestuin.microgreens import MicrogreenDatabase, Tray
 from custom_components.moestuin.notifications import build_messages
 
-SENSOR = "sensor.moestuin_microgreens"
+SENSOR = "sensor.harvestino_microgreens"
 DB = MicrogreenDatabase.load()
 FRONTEND = Path(__file__).parent.parent / "custom_components" / "moestuin" / "frontend"
 
@@ -121,10 +121,10 @@ async def test_calendar(hass: HomeAssistant, entry) -> None:
     await entry.runtime_data.trays.async_start(DB.get("daikon"), date(2027, 5, 14))
     result = await hass.services.async_call(
         "calendar", "get_events",
-        {"entity_id": "calendar.moestuin_planting_diary", "start_date_time": "2027-05-13 00:00:00", "end_date_time": "2027-05-25 00:00:00"},
+        {"entity_id": "calendar.harvestino_planting_diary", "start_date_time": "2027-05-13 00:00:00", "end_date_time": "2027-05-25 00:00:00"},
         blocking=True, return_response=True,
     )
-    events = {e["start"]: e["summary"] for e in result["calendar.moestuin_planting_diary"]["events"]}
+    events = {e["start"]: e["summary"] for e in result["calendar.harvestino_planting_diary"]["events"]}
     assert events == {
         "2027-05-14": "Kiemgroenten gezaaid: Daikon",
         "2027-05-17": "Kiemgroenten in het licht zetten: Daikon",

@@ -1,9 +1,9 @@
 /*
- * Moestuin sidebar app: a full page with all parts of the Moestuin card.
+ * Harvestino sidebar app: a full page with all parts of the Harvestino card.
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.48.0";
+const PANEL_VERSION = "0.49.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
 const FULL_VIEWS = ["activities", "microgreens", "guide", "weather"];
@@ -97,7 +97,7 @@ class MoestuinPanel extends HTMLElement {
   }
 
   _build(wide) {
-    const title = this._panel?.title || "Moestuin";
+    const title = this._panel?.title || "Harvestino";
     const lang = (this._hass.locale?.language || this._hass.language || "nl").slice(0, 2);
     const names = {
       nl: { garden: "Mijn tuin", activities: "Activiteiten", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie" },

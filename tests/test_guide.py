@@ -134,10 +134,10 @@ async def test_add_from_encyclopedia(hass: HomeAssistant, entry, aioclient_mock)
     aioclient_mock.get("https://en.wikipedia.org/api/rest_v1/page/summary/Elder", status=404)
     await hass.services.async_call("moestuin", "add_plant", {"crop": "elder"}, blocking=True)
     await hass.async_block_till_done()
-    plant = hass.states.get("sensor.moestuin_my_garden").attributes["plants"][0]
+    plant = hass.states.get("sensor.harvestino_my_garden").attributes["plants"][0]
     assert plant["name"] == "Vlier" and plant["source"] == "database" and plant["icon"] == "elder"
     assert "giftig" in plant["tips"]["caution"]
-    month = hass.states.get("sensor.moestuin_harvest_this_month")
+    month = hass.states.get("sensor.harvestino_harvest_this_month")
     if month:
         assert "Vlier" in month.attributes["in_my_garden"]
 

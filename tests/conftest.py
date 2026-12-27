@@ -1,4 +1,4 @@
-"""Common fixtures for the Moestuin tests."""
+"""Common fixtures for the Harvestino tests."""
 
 from __future__ import annotations
 
@@ -123,10 +123,10 @@ def notifications(hass: HomeAssistant) -> list[ServiceCall]:
 
 @pytest.fixture
 async def entry(hass: HomeAssistant, weather, notifications) -> MockConfigEntry:
-    """A loaded Moestuin config entry."""
+    """A loaded Harvestino config entry."""
     config_entry = MockConfigEntry(
         domain=DOMAIN,
-        title="Moestuin",
+        title="Harvestino",
         data={
             CONF_LANGUAGE: "nl",
             CONF_LATITUDE: 52.09,

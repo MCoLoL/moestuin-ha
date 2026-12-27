@@ -1,5 +1,5 @@
 /*
- * Moestuin weather history: temperature and rain of the past years at the garden.
+ * Harvestino weather history: temperature and rain of the past years at the garden.
  * Three views: the last 30 days, one year per month (tap a month for its days) and all years.
  * Used by moestuin-card.js, which keeps one element alive so the chosen period survives a redraw.
  * The figures are worked out in history.py.
@@ -140,7 +140,7 @@ class MoestuinHistory extends HTMLElement {
       this._loaded = Date.now();
       if (changed) this._render();
     } catch (err) {
-      console.error("Moestuin: could not load the weather history", err);
+      console.error("Harvestino: could not load the weather history", err);
       this._failed = !this._data;
       this._loaded = Date.now();
       if (this._failed) this._message();

@@ -10,8 +10,8 @@ from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.moestuin.const import DOMAIN
 
-GARDEN = "sensor.moestuin_my_garden"
-WATER = "binary_sensor.moestuin_watering_needed"
+GARDEN = "sensor.harvestino_my_garden"
+WATER = "binary_sensor.harvestino_watering_needed"
 
 
 def _bed(hass: HomeAssistant, name: str) -> dict:

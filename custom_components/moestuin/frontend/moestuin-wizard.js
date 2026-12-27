@@ -1,5 +1,5 @@
 /*
- * Moestuin setup wizard: a few questions, a suggestion, and your garden is ready.
+ * Harvestino setup wizard: a few questions, a suggestion, and your garden is ready.
  * Shown by the card and the sidebar app while the garden is still empty.
  */
 
@@ -22,7 +22,7 @@ const FOOD_ICONS = {
 
 const TEXTS = {
   nl: {
-    title: "Welkom bij Moestuin!",
+    title: "Welkom bij Harvestino!",
     intro: "Beantwoord een paar vragen en je moestuin staat klaar.",
     later: "Liever zelf beginnen",
     back: "Terug",
@@ -85,12 +85,12 @@ const TEXTS = {
     saving: "Moestuin klaarzetten…",
     failed: "Dat lukte niet. Probeer het nog eens.",
     done: "Je moestuin staat klaar!",
-    done_text: (plants, beds) => `${plants} ${plants === 1 ? "gewas" : "gewassen"} in ${beds}. Leg in de plantagenda vast wanneer je zaait of plant, dan houdt Moestuin de rest bij.`,
+    done_text: (plants, beds) => `${plants} ${plants === 1 ? "gewas" : "gewassen"} in ${beds}. Leg in de plantagenda vast wanneer je zaait of plant, dan houdt Harvestino de rest bij.`,
     beds: { garden: (n) => `${n} bedden`, raised: (n) => `${n} bakken`, balcony: (n) => `${n} potten` },
     open: "Naar mijn moestuin",
   },
   en: {
-    title: "Welcome to Moestuin!",
+    title: "Welcome to Harvestino!",
     intro: "Answer a few questions and your vegetable garden is ready.",
     later: "I'd rather start myself",
     back: "Back",
@@ -153,12 +153,12 @@ const TEXTS = {
     saving: "Setting up your garden…",
     failed: "That didn't work. Please try again.",
     done: "Your garden is ready!",
-    done_text: (plants, beds) => `${plants} ${plants === 1 ? "crop" : "crops"} in ${beds}. Record in the planting diary when you sow or plant, and Moestuin keeps track of the rest.`,
+    done_text: (plants, beds) => `${plants} ${plants === 1 ? "crop" : "crops"} in ${beds}. Record in the planting diary when you sow or plant, and Harvestino keeps track of the rest.`,
     beds: { garden: (n) => `${n} beds`, raised: (n) => `${n} raised beds`, balcony: (n) => `${n} pots` },
     open: "Go to my garden",
   },
   fr: {
-    title: "Bienvenue dans Moestuin !",
+    title: "Bienvenue dans Harvestino !",
     intro: "Répondez à quelques questions et votre potager est prêt.",
     later: "Je préfère commencer seul",
     back: "Retour",
@@ -221,12 +221,12 @@ const TEXTS = {
     saving: "Création de votre potager…",
     failed: "Cela n'a pas fonctionné. Réessayez.",
     done: "Votre potager est prêt !",
-    done_text: (plants, beds) => `${plants} ${plants === 1 ? "culture" : "cultures"} dans ${beds}. Notez dans le journal quand vous semez ou plantez, et Moestuin s'occupe du reste.`,
+    done_text: (plants, beds) => `${plants} ${plants === 1 ? "culture" : "cultures"} dans ${beds}. Notez dans le journal quand vous semez ou plantez, et Harvestino s'occupe du reste.`,
     beds: { garden: (n) => `${n} planches`, raised: (n) => `${n} bacs`, balcony: (n) => `${n} pots` },
     open: "Aller à mon potager",
   },
   de: {
-    title: "Willkommen bei Moestuin!",
+    title: "Willkommen bei Harvestino!",
     intro: "Beantworte ein paar Fragen und dein Gemüsegarten ist fertig.",
     later: "Ich fange lieber selbst an",
     back: "Zurück",
@@ -289,7 +289,7 @@ const TEXTS = {
     saving: "Dein Garten wird angelegt…",
     failed: "Das hat nicht geklappt. Versuche es noch einmal.",
     done: "Dein Garten ist fertig!",
-    done_text: (plants, beds) => `${plants} ${plants === 1 ? "Kultur" : "Kulturen"} in ${beds}. Trage im Gartentagebuch ein, wann du säst oder pflanzt, den Rest behält Moestuin im Blick.`,
+    done_text: (plants, beds) => `${plants} ${plants === 1 ? "Kultur" : "Kulturen"} in ${beds}. Trage im Gartentagebuch ein, wann du säst oder pflanzt, den Rest behält Harvestino im Blick.`,
     beds: { garden: (n) => `${n} Beeten`, raised: (n) => `${n} Hochbeeten`, balcony: (n) => `${n} Töpfen` },
     open: "Zu meinem Garten",
   },
@@ -391,7 +391,7 @@ class MoestuinWizard extends HTMLElement {
       this._proposal = await this._call(true);
       this._step = "proposal";
     } catch (err) {
-      console.error("Moestuin: no suggestion", err);
+      console.error("Harvestino: no suggestion", err);
       this._message = err?.message || TEXTS[this._lang].failed;
       this._step = "foods";
     }
@@ -406,7 +406,7 @@ class MoestuinWizard extends HTMLElement {
       this._proposal = await this._call(false);
       this._step = "done";
     } catch (err) {
-      console.error("Moestuin: could not set up the garden", err);
+      console.error("Harvestino: could not set up the garden", err);
       this._message = err?.message || TEXTS[this._lang].failed;
       this._step = "proposal";
     }

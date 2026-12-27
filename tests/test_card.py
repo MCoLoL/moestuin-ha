@@ -16,7 +16,7 @@ FRONTEND = Path(__file__).parent.parent / "custom_components" / "moestuin" / "fr
 
 async def test_tip_of_the_day(hass: HomeAssistant, entry) -> None:
     """A Dutch tip is shown, with all tips of the month as attribute."""
-    state = hass.states.get("sensor.moestuin_tip_of_the_day")
+    state = hass.states.get("sensor.harvestino_tip_of_the_day")
     assert state is not None
     assert state.state in state.attributes["tips"]
     assert len(state.attributes["tips"]) >= 3
@@ -36,15 +36,15 @@ async def test_garden_attributes_have_months(hass: HomeAssistant, entry) -> None
     """The card gets the calendar months of each plant."""
     await hass.services.async_call(
         "todo", "add_item", {"item": "Tomaat"},
-        target={"entity_id": "todo.moestuin_my_garden"}, blocking=True,
+        target={"entity_id": "todo.harvestino_my_garden"}, blocking=True,
     )
-    plant = hass.states.get("sensor.moestuin_my_garden").attributes["plants"][0]
+    plant = hass.states.get("sensor.harvestino_my_garden").attributes["plants"][0]
     assert plant["months"]["plant_out"] == [5, 6]
 
 
 async def test_shop_links_off_by_default_data(hass: HomeAssistant, entry) -> None:
     """Without a configured shop no links are shown."""
-    crops = hass.states.get("sensor.moestuin_crop_database").attributes["crops"]
+    crops = hass.states.get("sensor.harvestino_crop_database").attributes["crops"]
     assert all(crop["shop_url"] is None for crop in crops)
 
 
@@ -61,11 +61,11 @@ async def test_shop_links(hass: HomeAssistant, entry) -> None:
 
 
 async def test_sidebar_app(hass: HomeAssistant, entry) -> None:
-    """Moestuin is added to the sidebar, and removed again on unload."""
+    """Harvestino is added to the sidebar, and removed again on unload."""
     from homeassistant.components.frontend import DATA_PANELS
 
     panel = hass.data[DATA_PANELS]["moestuin"]
-    assert panel.sidebar_title == "Moestuin"
+    assert panel.sidebar_title == "Harvestino"
     assert panel.sidebar_icon == "mdi:sprout"
     assert panel.config["_panel_custom"]["name"] == "moestuin-panel"
 

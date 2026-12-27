@@ -13,8 +13,8 @@ from custom_components.moestuin.const import DOMAIN
 from custom_components.moestuin.garden import GardenPlant, fertilize_season
 from custom_components.moestuin.notifications import build_messages
 
-GARDEN = "sensor.moestuin_my_garden"
-DIARY = "calendar.moestuin_planting_diary"
+GARDEN = "sensor.harvestino_my_garden"
+DIARY = "calendar.harvestino_planting_diary"
 
 
 def _plant(hass: HomeAssistant, name: str) -> dict:
@@ -91,7 +91,7 @@ async def test_harvest_is_logged(hass: HomeAssistant, entry, freezer: FrozenDate
     uid = _plant(hass, "Sla")["uid"]
     await hass.services.async_call(
         "todo", "update_item", {"item": uid, "status": "completed"},
-        target={"entity_id": "todo.moestuin_my_garden"}, blocking=True,
+        target={"entity_id": "todo.harvestino_my_garden"}, blocking=True,
     )
     await hass.async_block_till_done()
     plant = _plant(hass, "Sla")

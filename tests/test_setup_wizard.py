@@ -140,7 +140,7 @@ async def test_setup_garden(hass: HomeAssistant, entry) -> None:
     await call(hass, place="raised", foods=["salad", "roots"], leave_out=[suggested[0]])
     await hass.async_block_till_done()
 
-    attributes = hass.states.get("sensor.moestuin_my_garden").attributes
+    attributes = hass.states.get("sensor.harvestino_my_garden").attributes
     assert [bed["name"] for bed in attributes["beds"]] == ["Bak 1", "Bak 2", "Bak 3", "Bak 4"]
     assert sorted(p["crop_id"] for p in attributes["plants"]) == sorted(suggested[1:])
     beds = {bed["id"] for bed in attributes["beds"]}

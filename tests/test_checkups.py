@@ -69,7 +69,7 @@ async def test_questions_follow_the_diary(hass: HomeAssistant, entry) -> None:
         name for name in asked if name not in ("Radijs", "Tomaat")
     ]
     assert not {"Wortel", "Peterselie", "Prei"} & set(asked)
-    assert hass.states.get("sensor.moestuin_my_garden").attributes["open_checkups"] == len(asked)
+    assert hass.states.get("sensor.harvestino_my_garden").attributes["open_checkups"] == len(asked)
 
 
 async def test_not_up_yet(hass: HomeAssistant, entry, freezer) -> None:
@@ -157,7 +157,7 @@ async def test_hail_and_storm(hass: HomeAssistant, entry, freezer) -> None:
 
 
 async def test_recovery(hass: HomeAssistant, entry, freezer) -> None:
-    """Ten days after damage Moestuin asks whether the plant recovered."""
+    """Ten days after damage Harvestino asks whether the plant recovered."""
     await _log(hass, "Aardbei", "plant_out", 400)
     await _weather(hass, "hail")
     freezer.move_to(TODAY + timedelta(days=1))
