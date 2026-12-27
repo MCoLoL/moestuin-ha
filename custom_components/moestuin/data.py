@@ -111,7 +111,7 @@ class MoestuinData:
                     )
         plant.planted_on = planted_on.isoformat() if planted_on else None
         plant.notes = notes or None
-        plant.bed_id = self._bed_id(bed)
+        plant.put_in(self._bed_id(bed))
         if planted_on and action:
             plant.add_log(action, planted_on)
         else:
@@ -159,7 +159,7 @@ class MoestuinData:
         if plant is None:
             plant = await self.async_add_plant(hass, plant_ref, bed=bed)
         elif bed:
-            plant.bed_id = self._bed_id(bed)
+            plant.put_in(self._bed_id(bed))
         entry = plant.add_log(action, day, note, amount, unit, photo, job)
         if action == LOG_WATER and (bed := self.garden.find_bed(plant.bed_id)):
             if not bed.last_watered or bed.last_watered < day.isoformat():
@@ -179,9 +179,28 @@ class MoestuinData:
         plant = self.garden.find(plant_ref)
         if plant is None:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="plant_not_found")
-        plant.bed_id = self._bed_id(bed)
+        plant.put_in(self._bed_id(bed))
         await self.garden.async_update(plant)
         return plant
+
+    async def async_arrange_bed(self, bed_ref: str, areas: list[tuple[str, dict[str, int] | None]]) -> list[GardenPlant]:
+        """Give plants their own spot in a bed, all at once. Without an area the drawing picks a spot."""
+        bed = self.garden.find_bed(self._bed_id(bed_ref))
+        plants = [self.garden.find(ref) for ref, _ in areas]
+        if bed is None or None in plants:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="plant_not_found")
+        for plant, (_, area) in zip(plants, areas, strict=True):
+            plant.put_in(bed.id)
+            if area is not None:
+                # Keep the spot inside the bed.
+                width, length = min(area["width"], bed.width), min(area["length"], bed.length)
+                area = {
+                    "x": min(area["x"], bed.width - width), "y": min(area["y"], bed.length - length),
+                    "width": width, "length": length,
+                }
+            plant.area = area
+        await self.garden.async_update(*plants)
+        return plants
 
     async def async_review_plant(
         self,
