@@ -18,6 +18,7 @@ from .const import ACTION_HARVEST
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
 from .garden import GardenPlant
+from .who import async_acting_as
 
 
 async def async_setup_entry(
@@ -67,9 +68,8 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
     async def async_create_todo_item(self, item: TodoItem) -> None:
         """Add a plant. Details come from the built-in list or from AI."""
         planted = item.due if isinstance(item.due, date) else dt_util.now().date()
-        await self.data.async_add_plant(
-            self.hass, item.summary or "", planted, item.description
-        )
+        async with async_acting_as(self.hass, self._context):
+            await self.data.async_add_plant(self.hass, item.summary or "", planted, item.description)
 
     async def async_update_todo_item(self, item: TodoItem) -> None:
         """Rename a plant, change its date or notes, or mark it harvested."""
@@ -81,7 +81,8 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
         if item.status is not None:
             harvested = item.status == TodoItemStatus.COMPLETED
             if harvested and not plant.harvested:
-                plant.add_log(ACTION_HARVEST, dt_util.now().date())
+                async with async_acting_as(self.hass, self._context):
+                    plant.add_log(ACTION_HARVEST, dt_util.now().date())
             plant.harvested = harvested
         plant.planted_on = item.due.isoformat() if isinstance(item.due, date) else None
         # The description is generated; keep only what the user typed below it.

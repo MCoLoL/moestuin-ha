@@ -18,6 +18,7 @@ from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
 from .activities import async_register_activities
+from .checkups import WeatherWatcher, async_register_checkups
 from .climate import garden_location, garden_zone
 from .const import (
     ATTR_ACTION,
@@ -91,6 +92,7 @@ from .shop import Shop
 from .tips import Tips
 from .notifications import async_setup_notifications
 from .voice import async_setup_voice
+from .who import as_caller
 from .year_plan import YearPlans, Yields
 from .year_plan_services import async_register_year_plan_services
 
@@ -346,14 +348,14 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     hass.services.async_register(
         DOMAIN,
         SERVICE_ADD_PLANT,
-        add_plant,
+        as_caller(hass, add_plant),
         schema=ADD_PLANT_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
     hass.services.async_register(
         DOMAIN,
         SERVICE_LOG_ACTION,
-        log_action,
+        as_caller(hass, log_action),
         schema=LOG_ACTION_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
@@ -366,7 +368,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     )
     hass.services.async_register(DOMAIN, SERVICE_DELETE_BED, delete_bed, schema=DELETE_BED_SCHEMA)
     hass.services.async_register(
-        DOMAIN, SERVICE_IDENTIFY_PROBLEM, identify_problem, schema=IDENTIFY_SCHEMA,
+        DOMAIN, SERVICE_IDENTIFY_PROBLEM, as_caller(hass, identify_problem), schema=IDENTIFY_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
     hass.services.async_register(
@@ -390,6 +392,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     )
     async_register_year_plan_services(hass, loaded)
     async_register_microgreens(hass, loaded)
+    async_register_checkups(hass, loaded)
     return True
 
 
@@ -418,6 +421,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     # The integration also works without weather, so don't block setup on it.
     entry.async_on_unload(weather.async_refresh_when_available())
     await weather.async_refresh()
+    entry.async_on_unload(WeatherWatcher(hass, entry.runtime_data).async_start())
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     async_setup_notifications(hass, entry)

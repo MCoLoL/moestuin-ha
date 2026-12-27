@@ -27,6 +27,7 @@ from .year_plan import (
     move_block,
     waiting_plant,
 )
+from .who import as_caller
 
 SERVICE_MAKE_YEAR_PLAN = "make_year_plan"
 SERVICE_DELETE_YEAR_PLAN = "delete_year_plan"
@@ -152,7 +153,7 @@ def async_register_year_plan_services(hass: HomeAssistant, loaded: Callable[[], 
     hass.services.async_register(
         DOMAIN,
         SERVICE_COMPLETE_PLAN_TASK,
-        complete_plan_task,
+        as_caller(hass, complete_plan_task),
         schema=COMPLETE_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )

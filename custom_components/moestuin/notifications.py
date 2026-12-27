@@ -4,17 +4,21 @@ from __future__ import annotations
 
 from datetime import datetime, time
 import logging
+from typing import Any
 
-from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.core import Event, HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
 from .binary_sensor import frost_risk
+from .checkup_texts import checkup_text
+from .checkups import GOOD, async_answer_weather, weather_message, weather_to_send, weekly_lines
 from .climate import review_months
 from .const import (
     ACTION_PLANT_OUT,
     ACTION_SOW_OUTDOORS,
+    CONF_NOTIFY_CHECKUPS,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_MICROGREENS,
@@ -23,7 +27,9 @@ from .const import (
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     CONF_NOTIFY_WEEKLY,
+    CONF_SIDEBAR,
     DEFAULT_NOTIFY_TIME,
+    DOMAIN,
 )
 from .data import MoestuinConfigEntry, MoestuinData
 from .locations import early_crops, place_text
@@ -32,6 +38,7 @@ from .water import bed_water_status
 from .weekly import SATURDAY, cannot_wait, weekly_message
 
 _LOGGER = logging.getLogger(__name__)
+WEATHER_GOOD = "MOESTUIN_WEATHER_GOOD_"  # followed by the last day that was asked about
 
 
 def build_messages(data: MoestuinData, now: datetime) -> list[str]:
@@ -95,6 +102,9 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
     if weekly:
         return messages
 
+    if data.option(CONF_NOTIFY_CHECKUPS, True) and now.weekday() == SATURDAY:
+        messages.extend(weekly_lines(data, now.date(), None))
+
     if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1:
         lines = []
         for action, crops in data.crops.for_month(
@@ -137,21 +147,50 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
     return messages
 
 
-async def async_send(hass: HomeAssistant, data: MoestuinData, message: str) -> None:
-    """Send one notification with the configured notify action."""
+async def async_send(
+    hass: HomeAssistant, data: MoestuinData, message: str, extra: dict[str, Any] | None = None
+) -> bool:
+    """Send one notification with the configured notify action. Return whether that worked."""
     service = data.option(CONF_NOTIFY_SERVICE)
     if not service:
-        return
+        return False
     domain, _, name = str(service).partition(".")
+    content: dict[str, Any] = {"title": text(data.language, "notify.title"), "message": message}
+    # Buttons are only known to the Home Assistant app on a phone.
+    if extra and name.startswith("mobile_app_"):
+        content["data"] = extra
     try:
-        await hass.services.async_call(
-            domain,
-            name,
-            {"title": text(data.language, "notify.title"), "message": message},
-            blocking=True,
-        )
+        await hass.services.async_call(domain, name, content, blocking=True)
     except HomeAssistantError as err:
         _LOGGER.warning("Could not send garden notification with %s: %s", service, err)
+        return False
+    return True
+
+
+def _weather_buttons(data: MoestuinData, found: dict[str, Any]) -> dict[str, Any]:
+    """Return the buttons under the message after severe weather."""
+    until = max(event["date"] for event in found["events"])
+    actions = [{"action": f"{WEATHER_GOOD}{until}", "title": checkup_text(data.language, "action.good")}]
+    extra: dict[str, Any] = {"tag": "moestuin_weather", "actions": actions}
+    if data.option(CONF_SIDEBAR, True):
+        page = f"/{DOMAIN}"
+        actions.append({"action": "URI", "title": checkup_text(data.language, "action.open"), "uri": page})
+        extra |= {"url": page, "clickAction": page}
+    return extra
+
+
+async def async_ask_about_weather(hass: HomeAssistant, data: MoestuinData, now: datetime) -> None:
+    """Ask how the plants are after severe weather. On Saturday the question is in the weekend overview."""
+    if not data.option(CONF_NOTIFY_CHECKUPS, True):
+        return
+    found = weather_to_send(data, now.date())
+    if found is None:
+        return
+    in_overview = now.weekday() == SATURDAY and data.option(CONF_NOTIFY_WEEKLY, True)
+    if in_overview or await async_send(hass, data, weather_message(data, found), _weather_buttons(data, found)):
+        for event in found["events"]:
+            event["sent"] = True
+        await data.garden.async_save_changes()
 
 
 @callback
@@ -164,9 +203,22 @@ def async_setup_notifications(hass: HomeAssistant, entry: MoestuinConfigEntry) -
 
     async def _daily(now: datetime) -> None:
         await data.weather.async_request_refresh()
-        for message in build_messages(data, dt_util.as_local(now)):
+        now = dt_util.as_local(now)
+        for message in build_messages(data, now):
             await async_send(hass, data, message)
+        await async_ask_about_weather(hass, data, now)
+
+    async def _button(event: Event) -> None:
+        """All is well, tapped in the notification itself."""
+        until = str(event.data.get("action", ""))
+        if not until.startswith(WEATHER_GOOD):
+            return
+        try:
+            await async_answer_weather(data, dt_util.now().date(), GOOD, [], until.removeprefix(WEATHER_GOOD))
+        except ServiceValidationError:
+            _LOGGER.debug("The question about the weather was already answered")
 
     entry.async_on_unload(
         async_track_time_change(hass, _daily, hour=at.hour, minute=at.minute, second=0)
     )
+    entry.async_on_unload(hass.bus.async_listen("mobile_app_notification_action", _button))
