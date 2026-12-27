@@ -276,7 +276,7 @@ async def ws_weather_history(
         if entry.state is ConfigEntryState.LOADED:
             break
     else:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Moestuin is not loaded")
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Harvestino is not loaded")
         return
     history: WeatherHistory = entry.runtime_data.history
     try:

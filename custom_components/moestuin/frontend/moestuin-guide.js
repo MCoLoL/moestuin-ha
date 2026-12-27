@@ -1,5 +1,5 @@
 /*
- * Moestuin encyclopedia: look up every plant and variety, and add it to your garden.
+ * Harvestino encyclopedia: look up every plant and variety, and add it to your garden.
  * Used by moestuin-card.js; data comes from the websocket commands in guide.py.
  */
 
@@ -279,7 +279,7 @@ class MoestuinGuide extends HTMLElement {
         .sort((a, b) => (a.id !== a.crop_id) - (b.id !== b.crop_id));
       this._renderList();
     } catch (err) {
-      console.error("Moestuin: could not load the encyclopedia", err);
+      console.error("Harvestino: could not load the encyclopedia", err);
       this._frame(`<p>${esc(this._t.failed)}</p><button class="primary" id="retry">${esc(this._t.retry)}</button>`);
       this.shadowRoot.querySelector("#retry").addEventListener("click", () => this._load());
     }
@@ -405,7 +405,7 @@ class MoestuinGuide extends HTMLElement {
       this._plant = await this._call({ type: "moestuin/guide/plant", plant_id: id });
       this._renderPlant();
     } catch (err) {
-      console.error("Moestuin: could not open plant", err);
+      console.error("Harvestino: could not open plant", err);
       this._frame(`<button class="link" id="back">‹ ${esc(this._t.back)}</button><p>${esc(this._t.failed)}</p>`);
       this.shadowRoot.querySelector("#back").addEventListener("click", () => this._close());
     }
@@ -499,7 +499,7 @@ class MoestuinGuide extends HTMLElement {
       await this._context.hass.callService("moestuin", "add_plant", { crop: this._plant.id });
       message.textContent = t.added;
     } catch (err) {
-      console.error("Moestuin: could not add plant", err);
+      console.error("Harvestino: could not add plant", err);
       message.textContent = t.add_failed;
     }
     button.disabled = false;

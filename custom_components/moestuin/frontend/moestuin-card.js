@@ -1,16 +1,16 @@
 /*
- * Moestuin dashboard card for Home Assistant.
- * Plain web component, no build step. Loaded automatically by the Moestuin integration.
+ * Harvestino dashboard card for Home Assistant.
+ * Plain web component, no build step. Loaded automatically by the Harvestino integration.
  */
 
-const CARD_VERSION = "0.49.0";
+const CARD_VERSION = "0.50.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
 
 const I18N = {
   nl: {
-    title: "Moestuin",
+    title: "Harvestino",
     tabs: { today: "Vandaag", activities: "Activiteiten", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten", weather: "Weerhistorie", examples: "Voorbeeldtuinen" },
     weather_link: "Bekijk het weer van eerder",
     log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", checkup: "Tussenstand", prick_out: "Verspeend", thin: "Uitgedund", cuttings: "Gestekt", care: "Verzorgd", harvest: "Geoogst" },
@@ -171,8 +171,8 @@ const I18N = {
     ai_note: "Aangevuld door AI",
     yours: "in je tuin",
     nothing: "Niets deze maand",
-    not_setup: "Moestuin is niet gevonden. Installeer en stel de Moestuin-integratie in.",
-    no_weather: "Geen weergegevens. Kies een weerbron in de instellingen van Moestuin.",
+    not_setup: "Harvestino is niet gevonden. Installeer en stel de Harvestino-integratie in.",
+    no_weather: "Geen weergegevens. Kies een weerbron in de instellingen van Harvestino.",
     climate: {
       temperate: "West-Europa, zeeklimaat", continental: "Midden-Europa, landklimaat", cool: "Noord-Europa, koel", nordic: "Hoge noorden, korte zomer", mild: "Zuid-Europa, mild", warm: "Uiterste zuiden, bijna geen vorst", tropical: "Zonder vorst, tropisch",
       auto: "op basis van je locatie", chosen: "zelf gekozen",
@@ -347,8 +347,8 @@ const I18N = {
     ai_note: "Filled in by AI",
     yours: "in your garden",
     nothing: "Nothing this month",
-    not_setup: "Moestuin was not found. Install and set up the Moestuin integration.",
-    no_weather: "No weather data. Choose a weather source in the Moestuin settings.",
+    not_setup: "Harvestino was not found. Install and set up the Harvestino integration.",
+    no_weather: "No weather data. Choose a weather source in the Harvestino settings.",
     climate: {
       temperate: "West Europe, maritime", continental: "Central Europe, continental", cool: "North Europe, cool", nordic: "Far north, short summer", mild: "South Europe, mild", warm: "Far south, almost no frost", tropical: "No frost, tropical",
       auto: "from your location", chosen: "your choice",
@@ -523,8 +523,8 @@ const I18N = {
     ai_note: "Complété par l'IA",
     yours: "dans votre potager",
     nothing: "Rien ce mois-ci",
-    not_setup: "Moestuin est introuvable. Installez et configurez l'intégration Moestuin.",
-    no_weather: "Pas de données météo. Choisissez une source météo dans les réglages de Moestuin.",
+    not_setup: "Harvestino est introuvable. Installez et configurez l'intégration Harvestino.",
+    no_weather: "Pas de données météo. Choisissez une source météo dans les réglages de Harvestino.",
     climate: {
       temperate: "Europe de l'Ouest, océanique", continental: "Europe centrale, continental", cool: "Europe du Nord, frais", nordic: "Grand Nord, été court", mild: "Europe du Sud, doux", warm: "Extrême Sud, presque sans gel", tropical: "Sans gel, tropical",
       auto: "d'après votre emplacement", chosen: "votre choix",
@@ -699,8 +699,8 @@ const I18N = {
     ai_note: "Von der KI ergänzt",
     yours: "in deinem Garten",
     nothing: "Diesen Monat nichts",
-    not_setup: "Moestuin wurde nicht gefunden. Installiere die Integration Moestuin und richte sie ein.",
-    no_weather: "Keine Wetterdaten. Wähle in den Moestuin-Einstellungen eine Wetterquelle.",
+    not_setup: "Harvestino wurde nicht gefunden. Installiere die Integration Harvestino und richte sie ein.",
+    no_weather: "Keine Wetterdaten. Wähle in den Harvestino-Einstellungen eine Wetterquelle.",
     climate: {
       temperate: "Westeuropa, Seeklima", continental: "Mitteleuropa, kontinental", cool: "Nordeuropa, kühl", nordic: "Hoher Norden, kurzer Sommer", mild: "Südeuropa, mild", warm: "Tiefer Süden, fast kein Frost", tropical: "Ohne Frost, tropisch",
       auto: "nach deinem Standort", chosen: "selbst gewählt",
@@ -1096,7 +1096,7 @@ class MoestuinCard extends HTMLElement {
   _showWizard() {
     if (this._config.wizard === false || !this._config.tabs.includes("garden")) return false;
     if (!customElements.get("moestuin-wizard")) {
-      loadWizard().then(() => this._render(), (err) => console.error("Moestuin: wizard not loaded", err));
+      loadWizard().then(() => this._render(), (err) => console.error("Harvestino: wizard not loaded", err));
       return false;
     }
     if (!this._wizard) {
@@ -1780,7 +1780,7 @@ class MoestuinCard extends HTMLElement {
         this._photoFile = null;
       }
     } catch (err) {
-      console.error("Moestuin: could not record", err);
+      console.error("Harvestino: could not record", err);
       this._logMessage = String(err?.message || err);
     } finally {
       this._busy = false;
@@ -1815,7 +1815,7 @@ class MoestuinCard extends HTMLElement {
       await this._hass.callService("moestuin", "log_action", { plant: uid, action: "photo", photo });
       this._photoIdx[uid] = 0;
     } catch (err) {
-      console.error("Moestuin: could not add photo", err);
+      console.error("Harvestino: could not add photo", err);
     } finally {
       this._photoBusy = null;
       this._lastKey = null;
@@ -2032,7 +2032,7 @@ class MoestuinCard extends HTMLElement {
         else await call("add_plant", { crop: name, bed: sel });
         this._bedAdd = "";
       } catch (err) {
-        console.error("Moestuin: could not put plant in bed", err);
+        console.error("Harvestino: could not put plant in bed", err);
       } finally {
         this._busy = false;
         this._lastKey = null;
@@ -2243,7 +2243,7 @@ class MoestuinCard extends HTMLElement {
       this._guide = document.createElement("moestuin-guide");
       if (!customElements.get("moestuin-guide")) {
         import(new URL(`./moestuin-guide.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
-          console.error("Moestuin: could not load the encyclopedia", err)
+          console.error("Harvestino: could not load the encyclopedia", err)
         );
       }
     }
@@ -2268,7 +2268,7 @@ class MoestuinCard extends HTMLElement {
       this._microgreens = document.createElement("moestuin-microgreens");
       if (!customElements.get("moestuin-microgreens")) {
         import(new URL(`./moestuin-microgreens.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
-          console.error("Moestuin: could not load the microgreens", err)
+          console.error("Harvestino: could not load the microgreens", err)
         );
       }
     }
@@ -2298,7 +2298,7 @@ class MoestuinCard extends HTMLElement {
           try {
             await this._hass.callService("moestuin", service, data);
           } catch (err) {
-            console.error("Moestuin: could not save the drawing", err);
+            console.error("Harvestino: could not save the drawing", err);
             this._mountGardenView(); // show what is really stored
           }
         };
@@ -2312,7 +2312,7 @@ class MoestuinCard extends HTMLElement {
         this._mountGardenView();
       }, (err) => {
         this._gardenLoading = null;
-        console.error("Moestuin: drawing not loaded", err);
+        console.error("Harvestino: drawing not loaded", err);
       });
       return;
     }
@@ -2361,7 +2361,7 @@ class MoestuinCard extends HTMLElement {
       this._activities = document.createElement("moestuin-activities");
       if (!customElements.get("moestuin-activities")) {
         import(new URL(`./moestuin-activities.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
-          console.error("Moestuin: could not load the activity calendar", err)
+          console.error("Harvestino: could not load the activity calendar", err)
         );
       }
     }
@@ -2396,7 +2396,7 @@ class MoestuinCard extends HTMLElement {
       });
       if (!customElements.get("moestuin-examples")) {
         import(new URL(`./moestuin-examples.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
-          console.error("Moestuin: could not load the example gardens", err)
+          console.error("Harvestino: could not load the example gardens", err)
         );
       }
     }
@@ -2424,7 +2424,7 @@ class MoestuinCard extends HTMLElement {
       this._history = document.createElement("moestuin-history");
       if (!customElements.get("moestuin-history")) {
         import(new URL(`./moestuin-history.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
-          console.error("Moestuin: could not load the weather history", err)
+          console.error("Harvestino: could not load the weather history", err)
         );
       }
     }
@@ -2445,7 +2445,7 @@ class MoestuinCard extends HTMLElement {
       this._checkups = document.createElement("moestuin-checkups");
       if (!customElements.get("moestuin-checkups")) {
         import(new URL(`./moestuin-checkups.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
-          console.error("Moestuin: could not load the check-ups", err)
+          console.error("Harvestino: could not load the check-ups", err)
         );
       }
     }
@@ -2472,7 +2472,7 @@ class MoestuinCard extends HTMLElement {
       this._pests = document.createElement("moestuin-pests");
       if (!customElements.get("moestuin-pests")) {
         import(new URL(`./moestuin-pests.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
-          console.error("Moestuin: could not load the pests and diseases", err)
+          console.error("Harvestino: could not load the pests and diseases", err)
         );
       }
     }
@@ -2533,7 +2533,7 @@ class MoestuinCard extends HTMLElement {
     try {
       await this._hass.callService("moestuin", "add_plant", { crop: name });
     } catch (err) {
-      console.error("Moestuin: could not add plant", err);
+      console.error("Harvestino: could not add plant", err);
     } finally {
       this._busy = false;
       this._lastKey = null;
@@ -2938,10 +2938,10 @@ if (!customElements.get("moestuin-card")) {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "moestuin-card",
-    name: "Moestuin",
+    name: "Harvestino",
     description: "Sowing calendar, weather, your garden and tips in natural colours.",
     preview: true,
     documentationURL: "https://github.com/dominiquedecaluwe2328/moestuin-ha",
   });
-  console.info(`%c MOESTUIN-CARD %c ${CARD_VERSION} `, "background:#3f8f4a;color:#fff", "background:#fbf7ec;color:#3f8f4a");
+  console.info(`%c HARVESTINO-CARD %c ${CARD_VERSION} `, "background:#3f8f4a;color:#fff", "background:#fbf7ec;color:#3f8f4a");
 }

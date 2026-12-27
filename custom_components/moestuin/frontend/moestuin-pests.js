@@ -1,5 +1,5 @@
 /*
- * Moestuin pests and diseases: what to watch for each month, for the plants in your own garden.
+ * Harvestino pests and diseases: what to watch for each month, for the plants in your own garden.
  * Per pest: how to recognise it, how to keep it away, what to do about it and which plants help.
  * Used by moestuin-card.js, which keeps one element alive so the chosen month survives a redraw.
  * What is active when is worked out in pests.py.
@@ -105,7 +105,7 @@ class MoestuinPests extends HTMLElement {
       if (!data.months.some((m) => this._key(m) === this._selected)) this._selected = this._key(data.months[0]);
       this._render();
     } catch (err) {
-      console.error("Moestuin: could not load the pests and diseases", err);
+      console.error("Harvestino: could not load the pests and diseases", err);
       if (request !== this._request) return;
       this._frame(`<p>${esc(this._t.failed)}</p><button class="add" id="retry">${esc(this._t.retry)}</button>`);
       this.shadowRoot.querySelector("#retry").addEventListener("click", () => this._load());
@@ -211,7 +211,7 @@ class MoestuinPests extends HTMLElement {
       await this._context.hass.callService("moestuin", "add_plant", { crop: cropId });
       this._added.add(cropId);
     } catch (err) {
-      console.error("Moestuin: could not add the plant", err);
+      console.error("Harvestino: could not add the plant", err);
       this._error = true;
     }
     this._busy = false;

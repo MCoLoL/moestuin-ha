@@ -261,7 +261,7 @@ async def ws_examples(
     """Send all example gardens."""
     entry = next((e for e in hass.config_entries.async_entries(DOMAIN) if e.state is ConfigEntryState.LOADED), None)
     if entry is None:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Moestuin is not loaded")
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Harvestino is not loaded")
         return
     language = msg["language"]
     crops = entry.runtime_data.crops

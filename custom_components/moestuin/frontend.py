@@ -1,4 +1,4 @@
-"""Serve the Moestuin dashboard card and load it in the Home Assistant frontend."""
+"""Serve the Harvestino dashboard card and load it in the Home Assistant frontend."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ async def async_register_card(hass: HomeAssistant) -> None:
 
 
 async def async_register_app_panel(hass: HomeAssistant, title: str) -> None:
-    """Add Moestuin as an app in the Home Assistant sidebar."""
+    """Add Harvestino as an app in the Home Assistant sidebar."""
     version = hass.data.get(f"{DOMAIN}_version", "0")
     await panel_custom.async_register_panel(
         hass,

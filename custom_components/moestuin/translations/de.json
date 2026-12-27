@@ -1,7 +1,7 @@
 {
   "config": {
     "abort": {
-      "single_instance_allowed": "Moestuin ist bereits eingerichtet."
+      "single_instance_allowed": "Harvestino ist bereits eingerichtet."
     },
     "step": {
       "user": {
@@ -22,7 +22,7 @@
           "notify_microgreens": "Benachrichtigen, wenn Microgreens ins Licht können oder fertig sind",
           "notify_checkups": "Fragen, wie es deinen Pflanzen geht, auch nach Unwetter",
           "notify_time": "Uhrzeit der Benachrichtigungen",
-          "sidebar": "Moestuin in der Seitenleiste anzeigen",
+          "sidebar": "Harvestino in der Seitenleiste anzeigen",
           "shop_links": "Links zu Saatgut-Shops anzeigen"
         },
         "data_description": {
@@ -32,11 +32,11 @@
           "weather_entity": "Das Wetter an deinem Standort, zum Beispiel von Met.no.",
           "ai_task_entity": "Ergänzt Daten für Pflanzen, die nicht in der eingebauten Liste stehen. Leer lassen, um die Standard-KI von Home Assistant zu verwenden.",
           "notify_service": "Zum Beispiel die Home-Assistant-App auf deinem Handy. Leer lassen, um Benachrichtigungen auszuschalten.",
-          "sidebar": "Fügt dem Menü von Home Assistant eine Moestuin-App hinzu.",
-          "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Moestuin eine kleine Provision erhalten, ohne Mehrkosten für dich.",
+          "sidebar": "Fügt dem Menü von Home Assistant eine Harvestino-App hinzu.",
+          "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Harvestino eine kleine Provision erhalten, ohne Mehrkosten für dich.",
           "notify_weekly": "Eine Nachricht mit allem, was du an diesem Wochenende tun kannst, passend zum Wetter. Ersetzt die einzelnen Nachrichten zum Gießen, Düngen und die Monatsübersicht. Nur echter Frost und Trockenheit bei warmem Wetter werden auch an anderen Tagen gemeldet.",
           "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen.",
-          "notify_checkups": "Am Samstag Fragen zu Keimen, Anwachsen und Wachstum. Nach viel Regen, Sturm, Hagel, großer Hitze oder Frost fragt Moestuin am nächsten Morgen, ob es Schäden gibt."
+          "notify_checkups": "Am Samstag Fragen zu Keimen, Anwachsen und Wachstum. Nach viel Regen, Sturm, Hagel, großer Hitze oder Frost fragt Harvestino am nächsten Morgen, ob es Schäden gibt."
         }
       }
     }
@@ -60,7 +60,7 @@
           "notify_microgreens": "Benachrichtigen, wenn Microgreens ins Licht können oder fertig sind",
           "notify_checkups": "Fragen, wie es deinen Pflanzen geht, auch nach Unwetter",
           "notify_time": "Uhrzeit der Benachrichtigungen",
-          "sidebar": "Moestuin in der Seitenleiste anzeigen",
+          "sidebar": "Harvestino in der Seitenleiste anzeigen",
           "shop_links": "Links zu Saatgut-Shops anzeigen",
           "share_new_plants": "Neue Pflanzen für die Liste teilen"
         },
@@ -71,12 +71,12 @@
           "weather_entity": "Das Wetter an deinem Standort, zum Beispiel von Met.no.",
           "ai_task_entity": "Ergänzt Daten für Pflanzen, die nicht in der eingebauten Liste stehen. Leer lassen, um die Standard-KI von Home Assistant zu verwenden.",
           "notify_service": "Zum Beispiel die Home-Assistant-App auf deinem Handy. Leer lassen, um Benachrichtigungen auszuschalten.",
-          "sidebar": "Fügt dem Menü von Home Assistant eine Moestuin-App hinzu.",
-          "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Moestuin eine kleine Provision erhalten, ohne Mehrkosten für dich.",
-          "share_new_plants": "Sendet den Namen und die von der KI ergänzten Anbaudaten von Pflanzen, die nicht in der Liste stehen, an die Entwickler von Moestuin, damit sie später aufgenommen werden können. Über dich und deinen Garten wird nichts gesendet.",
+          "sidebar": "Fügt dem Menü von Home Assistant eine Harvestino-App hinzu.",
+          "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Harvestino eine kleine Provision erhalten, ohne Mehrkosten für dich.",
+          "share_new_plants": "Sendet den Namen und die von der KI ergänzten Anbaudaten von Pflanzen, die nicht in der Liste stehen, an die Entwickler von Harvestino, damit sie später aufgenommen werden können. Über dich und deinen Garten wird nichts gesendet.",
           "notify_weekly": "Eine Nachricht mit allem, was du an diesem Wochenende tun kannst, passend zum Wetter. Ersetzt die einzelnen Nachrichten zum Gießen, Düngen und die Monatsübersicht. Nur echter Frost und Trockenheit bei warmem Wetter werden auch an anderen Tagen gemeldet.",
           "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen.",
-          "notify_checkups": "Am Samstag Fragen zu Keimen, Anwachsen und Wachstum. Nach viel Regen, Sturm, Hagel, großer Hitze oder Frost fragt Moestuin am nächsten Morgen, ob es Schäden gibt."
+          "notify_checkups": "Am Samstag Fragen zu Keimen, Anwachsen und Wachstum. Nach viel Regen, Sturm, Hagel, großer Hitze oder Frost fragt Harvestino am nächsten Morgen, ob es Schäden gibt."
         }
       }
     }
@@ -433,7 +433,7 @@
   },
   "exceptions": {
     "not_loaded": {
-      "message": "Moestuin ist nicht eingerichtet."
+      "message": "Harvestino ist nicht eingerichtet."
     },
     "entry_not_found": {
       "message": "Dieser Eintrag steht nicht im Gartentagebuch."
@@ -885,7 +885,7 @@
     },
     "start_microgreens": {
       "name": "Microgreens säen",
-      "description": "Startet eine Schale Microgreens. Moestuin behält im Blick, wann sie ins Licht kommt und wann du ernten kannst.",
+      "description": "Startet eine Schale Microgreens. Harvestino behält im Blick, wann sie ins Licht kommt und wann du ernten kannst.",
       "fields": {
         "crop": {
           "name": "Art",

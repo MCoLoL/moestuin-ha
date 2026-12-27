@@ -1,4 +1,4 @@
-"""Frost and drought warnings for the Moestuin integration."""
+"""Frost and drought warnings for the Harvestino integration."""
 
 from __future__ import annotations
 

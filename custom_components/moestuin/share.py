@@ -36,7 +36,7 @@ def share_payload(name: str, language: str, details: dict[str, Any], version: st
 async def async_share_plant(
     hass: HomeAssistant, name: str, language: str, details: dict[str, Any], version: str, url: str | None = None
 ) -> bool:
-    """Send a new plant to the Moestuin plant inbox. Never raises."""
+    """Send a new plant to the Harvestino plant inbox. Never raises."""
     url = url or SHARE_URL
     if not url:
         return False

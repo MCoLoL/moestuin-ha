@@ -12,13 +12,13 @@ from custom_components.moestuin.notifications import build_messages
 
 from .conftest import WEATHER, make_forecast
 
-FROST = "binary_sensor.moestuin_night_frost"
-WATER = "binary_sensor.moestuin_watering_needed"
+FROST = "binary_sensor.harvestino_night_frost"
+WATER = "binary_sensor.harvestino_watering_needed"
 
 
 async def test_weather_today(hass: HomeAssistant, entry) -> None:
     """Today's weather and 5 forecast days are shown."""
-    state = hass.states.get("sensor.moestuin_weather_today")
+    state = hass.states.get("sensor.harvestino_weather_today")
     assert float(state.state) == 12.5
     assert state.attributes["high"] == 15
     assert len(state.attributes["forecast"]) == 5
@@ -34,7 +34,7 @@ async def test_frost(hass: HomeAssistant, entry) -> None:
     """Frost tomorrow turns the warning on and names sensitive plants."""
     await hass.services.async_call(
         "todo", "add_item", {"item": "Tomaat"},
-        target={"entity_id": "todo.moestuin_my_garden"}, blocking=True,
+        target={"entity_id": "todo.harvestino_my_garden"}, blocking=True,
     )
     state = hass.states.get(FROST)
     assert state.state == "on"
@@ -55,7 +55,7 @@ async def test_dry(hass: HomeAssistant, entry) -> None:
     assert hass.states.get(WATER).state == "off"
     await hass.services.async_call(
         "todo", "add_item", {"item": "Sla"},
-        target={"entity_id": "todo.moestuin_my_garden"}, blocking=True,
+        target={"entity_id": "todo.harvestino_my_garden"}, blocking=True,
     )
     assert hass.states.get(WATER).state == "on"
     messages = build_messages(entry.runtime_data, dt_util.now().replace(day=2))
@@ -76,10 +76,10 @@ async def test_monthly_message_and_calendar(hass: HomeAssistant, entry, separate
     response = await hass.services.async_call(
         "calendar", "get_events",
         {"start_date_time": "2027-05-01 00:00:00", "end_date_time": "2027-07-01 00:00:00"},
-        target={"entity_id": "calendar.moestuin_sowing_and_harvest_calendar"},
+        target={"entity_id": "calendar.harvestino_sowing_and_harvest_calendar"},
         blocking=True, return_response=True,
     )
-    assert len(response["calendar.moestuin_sowing_and_harvest_calendar"]["events"]) == 8
+    assert len(response["calendar.harvestino_sowing_and_harvest_calendar"]["events"]) == 8
 
 
 @pytest.mark.parametrize("missing", ["removed", "unavailable"])
@@ -91,11 +91,11 @@ async def test_weather_source_that_starts_later(hass: HomeAssistant, entry, miss
         hass.states.async_set(WEATHER, "unavailable")
     assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
-    assert hass.states.get("sensor.moestuin_weather_today").state == "unavailable"
+    assert hass.states.get("sensor.harvestino_weather_today").state == "unavailable"
     assert hass.states.get(FROST).state == "unavailable"
 
     hass.states.async_set(WEATHER, "pouring", {"temperature": 7})
     await hass.async_block_till_done()
-    state = hass.states.get("sensor.moestuin_weather_today")
+    state = hass.states.get("sensor.harvestino_weather_today")
     assert float(state.state) == 7 and len(state.attributes["forecast"]) == 5
     assert hass.states.get(FROST).state == "off"

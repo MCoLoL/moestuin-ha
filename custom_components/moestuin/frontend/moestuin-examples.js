@@ -1,5 +1,5 @@
 /*
- * Moestuin example gardens: ready-made beds to look at and take over.
+ * Harvestino example gardens: ready-made beds to look at and take over.
  * Used by the card (a part of its own) and by the setup wizard.
  */
 
@@ -166,7 +166,7 @@ class MoestuinExamples extends HTMLElement {
       if (language !== this._context.language) return;
       this._gardens = gardens;
     } catch (err) {
-      console.error("Moestuin: could not load the example gardens", err);
+      console.error("Harvestino: could not load the example gardens", err);
       this._message = TEXTS[language].failed;
     }
     this._render();
@@ -187,7 +187,7 @@ class MoestuinExamples extends HTMLElement {
       this._added = result.response;
       this._step = "done";
     } catch (err) {
-      console.error("Moestuin: could not take over the garden", err);
+      console.error("Harvestino: could not take over the garden", err);
       this._message = err?.message || TEXTS[this._context.language].failed;
       this._step = "browse";
     }
@@ -205,7 +205,7 @@ class MoestuinExamples extends HTMLElement {
       this._message = TEXTS[language].undone;
       this._step = "browse";
     } catch (err) {
-      console.error("Moestuin: could not undo", err);
+      console.error("Harvestino: could not undo", err);
       this._message = err?.message || TEXTS[language].failed;
       this._step = "done";
     }

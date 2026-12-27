@@ -1,1 +1,1 @@
-"""Tests for the Moestuin integration."""
+"""Tests for the Harvestino integration."""

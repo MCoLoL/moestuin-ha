@@ -7,7 +7,7 @@ from homeassistant.core import HomeAssistant
 from custom_components.moestuin.const import DOMAIN
 from custom_components.moestuin.planning import bed_suggestions
 
-GARDEN = "sensor.moestuin_my_garden"
+GARDEN = "sensor.harvestino_my_garden"
 
 
 async def test_harvest_amount_and_photo(hass: HomeAssistant, entry, freezer: FrozenDateTimeFactory) -> None:

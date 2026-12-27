@@ -1,6 +1,6 @@
 # Nieuwe planten van gebruikers ontvangen
 
-Gebruikers kunnen in de Moestuin-instellingen **"Nieuwe planten delen voor de gewassenlijst"** aanzetten. Voegen ze daarna een plant toe die niet in de lijst staat, dan stuurt Moestuin de **plantnaam en de door AI ingevulde teeltgegevens** naar een kleine ontvanger. Die maakt er een melding (issue) van in dit GitHub-project, met het label `nieuw-gewas`. Zo zie je per versie welke planten je nog kunt toevoegen.
+Gebruikers kunnen in de Harvestino-instellingen **"Nieuwe planten delen voor de gewassenlijst"** aanzetten. Voegen ze daarna een plant toe die niet in de lijst staat, dan stuurt Harvestino de **plantnaam en de door AI ingevulde teeltgegevens** naar een kleine ontvanger. Die maakt er een melding (issue) van in dit GitHub-project, met het label `nieuw-gewas`. Zo zie je per versie welke planten je nog kunt toevoegen.
 
 Er wordt niets over de gebruiker verstuurd of bewaard: geen naam, adres, locatie, IP-adres of notities.
 
