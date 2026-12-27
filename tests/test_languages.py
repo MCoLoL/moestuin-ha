@@ -188,7 +188,7 @@ def test_card_texts() -> None:
       console.log(JSON.stringify(out));
     """
     tables = [
-        ("moestuin-card.js", "I18N"), ("moestuin-card.js", "PLACE_TEXT"), ("moestuin-activities.js", "TEXTS"), ("moestuin-checkups.js", "TEXTS"), ("moestuin-guide.js", "TEXTS"), ("moestuin-history.js", "TEXTS"),
+        ("moestuin-card.js", "I18N"), ("moestuin-card.js", "PLACE_TEXT"), ("moestuin-activities.js", "TEXTS"), ("moestuin-checkups.js", "TEXTS"), ("moestuin-examples.js", "TEXTS"), ("moestuin-guide.js", "TEXTS"), ("moestuin-history.js", "TEXTS"),
         ("moestuin-microgreens.js", "TEXTS"), ("moestuin-wizard.js", "TEXTS"), ("moestuin-yearplan.js", "T"),
     ]
     result = subprocess.run(

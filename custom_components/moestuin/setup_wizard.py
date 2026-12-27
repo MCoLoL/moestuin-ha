@@ -110,11 +110,14 @@ def load_choices(crops: CropDatabase, path: Path = DATA_FILE) -> dict[str, list[
     }
 
 
-def next_start(crop: Crop, month: int) -> tuple[str, int]:
-    """Return the first thing to do for a crop from this month on, and in which month."""
+def next_start(crop: Crop, month: int, calendar: dict[str, list[int]] | None = None) -> tuple[str, int]:
+    """Return the first thing to do for a crop from this month on, and in which month.
+
+    A crop under glass has a calendar of its own.
+    """
     best: tuple[int, str, int] | None = None
     for action in (ACTION_SOW_OUTDOORS, ACTION_SOW_INDOORS, ACTION_PLANT_OUT):
-        for start in crop.months(action):
+        for start in calendar[action] if calendar else crop.months(action):
             wait = (start - month) % 12
             if best is None or wait < best[0]:
                 best = (wait, action, start)

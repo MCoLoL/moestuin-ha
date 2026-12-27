@@ -15,6 +15,7 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 ## Wat zit erin
 
 - **Startwizard**: beantwoord een paar vragen (tuin, bakken of balkon, grootte, grondsoort, zon, ervaring en wat je graag eet) en je moestuin staat klaar, met passende gewassen verdeeld over je bedden en goede buren bij elkaar. Verschijnt vanzelf zolang je moestuin leeg is.
+- **Voorbeeldtuinen**: twaalf kant-en-klare moestuinen (volle grond, bakken, balkon en kas) met elke plant op zijn plek. Neem er een over met één knop; je eigen bedden blijven staan.
 - **Zaai- en oogstkalender** als Home Assistant-agenda, met per maand wat je binnen of buiten zaait, uitplant en oogst.
 - **Past bij jouw plek**: de kalender past zich aan het klimaat en de hoogte van je tuin aan, in heel Europa, de Verenigde Staten en Canada. Je kunt de streek ook zelf kiezen, en bij elke plant de kalender in andere streken bekijken. Alle [schema's per streek](docs/planting-schedules/nl.md) staan ook als tabel klaar.
 - **Deze maand**: vier sensoren met wat er nu gezaaid, geplant en geoogst kan worden.

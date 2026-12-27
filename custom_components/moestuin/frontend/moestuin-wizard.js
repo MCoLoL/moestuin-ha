@@ -25,6 +25,7 @@ const TEXTS = {
     title: "Welkom bij Harvestino!",
     intro: "Beantwoord een paar vragen en je moestuin staat klaar.",
     later: "Liever zelf beginnen",
+    examples: "Kies een voorbeeldtuin",
     back: "Terug",
     next: "Verder",
     step: (n, total) => `Vraag ${n} van ${total}`,
@@ -93,6 +94,7 @@ const TEXTS = {
     title: "Welcome to Harvestino!",
     intro: "Answer a few questions and your vegetable garden is ready.",
     later: "I'd rather start myself",
+    examples: "Choose an example garden",
     back: "Back",
     next: "Next",
     step: (n, total) => `Question ${n} of ${total}`,
@@ -161,6 +163,7 @@ const TEXTS = {
     title: "Bienvenue dans Harvestino !",
     intro: "Répondez à quelques questions et votre potager est prêt.",
     later: "Je préfère commencer seul",
+    examples: "Choisir un potager modèle",
     back: "Retour",
     next: "Suivant",
     step: (n, total) => `Question ${n} sur ${total}`,
@@ -229,6 +232,7 @@ const TEXTS = {
     title: "Willkommen bei Harvestino!",
     intro: "Beantworte ein paar Fragen und dein Gemüsegarten ist fertig.",
     later: "Ich fange lieber selbst an",
+    examples: "Beispielgarten wählen",
     back: "Zurück",
     next: "Weiter",
     step: (n, total) => `Frage ${n} von ${total}`,
@@ -329,6 +333,7 @@ class MoestuinWizard extends HTMLElement {
     this._hass = hass;
     this.toggleAttribute("dark", Boolean(hass.themes?.darkMode));
     if (first || language !== this._lang) this._render();
+    else if (this._step === "examples") this._updateExamples();
   }
 
   get _lang() {
@@ -338,7 +343,7 @@ class MoestuinWizard extends HTMLElement {
 
   // Whether the wizard should be on screen, given the state of the garden sensor.
   visible(garden) {
-    if (["saving", "done"].includes(this._step)) return true;
+    if (["saving", "done", "examples"].includes(this._step)) return true;
     const a = garden?.attributes;
     return !this._later && Array.isArray(a?.plants) && Array.isArray(a?.beds) && !a.plants.length && !a.beds.length;
   }
@@ -413,16 +418,41 @@ class MoestuinWizard extends HTMLElement {
     this._render(true);
   }
 
+  // ---------- example gardens (moestuin-examples.js) ----------
+
+  _mountExamples() {
+    if (!this._examples) {
+      this._examples = document.createElement("moestuin-examples");
+      this._examples.addEventListener("moestuin-examples-finished", (ev) => {
+        ev.stopPropagation();
+        this._close(true);
+      });
+      if (!customElements.get("moestuin-examples")) {
+        import(new URL(`./moestuin-examples.js${new URL(import.meta.url).search}`, import.meta.url).href).catch((err) =>
+          console.error("Harvestino: could not load the example gardens", err)
+        );
+      }
+    }
+    this.shadowRoot.querySelector("#examples-slot").replaceWith(this._examples);
+    this._updateExamples();
+  }
+
+  _updateExamples() {
+    this._examples.context = { hass: this._hass, language: this._lang, dark: this.hasAttribute("dark"), hasBeds: false };
+  }
+
   // ---------- rendering ----------
 
   _render(focus = false) {
     const t = TEXTS[this._lang];
     const body = this._step === "busy" ? `<p class="busy" role="status">🌱 ${esc(t.busy)}</p>`
       : this._step === "done" ? this._doneHtml(t)
+      : this._step === "examples" ? `<button class="ghost" id="questions">${esc(t.back)}</button><div id="examples-slot"></div>`
       : ["proposal", "saving"].includes(this._step) ? this._proposalHtml(t)
       : this._questionHtml(t);
     this.shadowRoot.innerHTML = `<style>${STYLES}</style><div class="wizard">${body}</div>`;
     this._wire();
+    if (this._step === "examples") this._mountExamples();
     if (focus) this.shadowRoot.querySelector("h2")?.focus({ preventScroll: true });
   }
 
@@ -456,7 +486,8 @@ class MoestuinWizard extends HTMLElement {
       <div class="buttons">
         ${index ? `<button class="ghost" id="back">${esc(t.back)}</button>` : `<button class="ghost" id="later">${esc(t.later)}</button>`}
         ${step === "foods" ? `<button class="primary" id="suggest">${esc(t.show)}</button>`
-          : this._answers[step] ? `<button class="primary" id="next">${esc(t.next)}</button>` : ""}
+          : this._answers[step] ? `<button class="primary" id="next">${esc(t.next)}</button>`
+          : index ? "" : `<button class="ghost" id="examples">${esc(t.examples)}</button>`}
       </div>`;
   }
 
@@ -534,6 +565,14 @@ class MoestuinWizard extends HTMLElement {
       } else this._go(-1);
     });
     on("#next", () => this._go(1));
+    on("#examples", () => {
+      this._step = "examples";
+      this._render();
+    });
+    on("#questions", () => {
+      this._step = "place";
+      this._render(true);
+    });
     on("#later", () => this._close(false));
     on("#suggest", () => this._suggest());
     on("#use", () => this._use());
