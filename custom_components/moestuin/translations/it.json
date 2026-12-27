@@ -95,12 +95,18 @@
       "options": {
         "auto": "Automatico, dalla tua posizione",
         "temperate": "Europa occidentale, oceanico (Paesi Bassi, Belgio, Inghilterra, Irlanda, gran parte della Francia; costa nord-ovest degli USA)",
-        "continental": "Europa centrale, continentale (est e sud della Germania, Polonia, Austria; nord-est e Midwest degli USA, sud di Ontario e Québec)",
+        "continental": "Europa centrale, continentale (est e sud della Germania, Polonia, Austria; nord-est e Midwest degli USA, sud di Ontario e Québec; altopiani del sud della Giordania)",
         "cool": "Nord Europa, fresco (Scozia, Danimarca, sud di Norvegia e Svezia, zone in quota; Canada atlantico)",
         "nordic": "Estremo nord, estate breve (nord della Scandinavia, Finlandia, Islanda; praterie canadesi, Alaska)",
-        "mild": "Sud Europa, mite (sud della Francia, Italia, costa spagnola; interno del sud-est degli USA, California centrale)",
-        "warm": "Estremo sud, quasi senza gelo (Andalusia, Algarve, Sicilia, Creta; costa del Golfo, gran parte della Florida, California del sud)",
-        "tropical": "Senza gelo, tropicale (sud della Florida, Hawaii)"
+        "mild": "Sud Europa, mite (sud della Francia, Italia, costa spagnola; interno del sud-est degli USA, California centrale; altopiani della Giordania)",
+        "warm": "Estremo sud, quasi senza gelo (Andalusia, Algarve, Sicilia, Creta; costa del Golfo, gran parte della Florida, California del sud; valle del Giordano e Aqaba)",
+        "tropical": "Senza gelo, tropicale (sud della Florida, Hawaii)",
+        "cool_south": "Emisfero sud, altopiani freschi (Snowy Mountains; Sutherland, Dullstroom, Lesotho)",
+        "temperate_south": "Emisfero sud, temperato con gelo (Tasmania, Canberra, Ballarat; est del Free State, pendici del Drakensberg)",
+        "mild_south": "Emisfero sud, mite con gelate leggere (Melbourne, interno del Victoria e del Nuovo Galles del Sud; Johannesburg, Pretoria, Bloemfontein)",
+        "warm_south": "Emisfero sud, quasi senza gelo (Sydney, Adelaide, Perth, Alice Springs; Città del Capo, Gqeberha)",
+        "subtropical_south": "Emisfero sud, subtropicale (Brisbane, Gold Coast, costa nord del Nuovo Galles del Sud; Durban, Lowveld)",
+        "tropical_south": "Emisfero sud, tropicale (Darwin, Cairns, Broome)"
       }
     },
     "crop": {

@@ -26,6 +26,7 @@ from .crops import Crop, CropDatabase
 from .garden import Bed, Garden, GardenPlant
 from .i18n import Translations, load_data, pick
 from .locations import OPEN, place_months
+from .south import is_southern, turn_text
 from .setup_wizard import next_start
 
 if TYPE_CHECKING:
@@ -159,6 +160,7 @@ def _plant_item(plant: ExamplePlant, location: str, month: int, language: str, z
 def describe(example: ExampleGarden, month: int, language: str, zone: str = TEMPERATE) -> dict[str, Any]:
     """Return everything the card needs to show an example garden."""
     names = example.bed_names(language)
+    tip = pick(example.tip, language)
     return {
         "id": example.id,
         "place": example.place,
@@ -166,7 +168,7 @@ def describe(example: ExampleGarden, month: int, language: str, zone: str = TEMP
         "level": example.level,
         "name": pick(example.name, language),
         "text": pick(example.text, language),
-        "tip": pick(example.tip, language),
+        "tip": turn_text(tip, language) if is_southern(zone) else tip,
         "width": example.width,
         "length": example.length,
         "area_m2": round(sum(bed.width * bed.length for bed in example.beds) / 10000, 1),
