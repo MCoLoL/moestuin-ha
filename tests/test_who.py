@@ -59,3 +59,14 @@ async def test_todo_list_and_voice(hass: HomeAssistant, entry) -> None:
         context=Context(user_id=sam.id), language="nl",
     )
     assert _by(entry)[-1][1] == "Sam"
+
+
+async def test_answer_to_a_question_has_a_name(hass: HomeAssistant, entry) -> None:
+    """An answer about how a plant is doing says who gave it."""
+    user = MockUser(name="Sam").add_to_hass(hass)
+    await _log(hass, "plant_out", None)
+    await hass.services.async_call(
+        DOMAIN, "answer_checkup", {"plant": "Tomaat", "question": "growing", "answer": "good"},
+        blocking=True, context=Context(user_id=user.id),
+    )
+    assert _by(entry) == [("plant_out", None), ("checkup", "Sam")]
