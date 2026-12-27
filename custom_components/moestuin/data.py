@@ -30,6 +30,7 @@ from .microgreens import Trays
 from .pests import Pests
 from .share import async_share_plant
 from .shop import Shop
+from .steps import Steps
 from .tips import Tips
 from .year_plan import YearPlans
 
@@ -50,6 +51,7 @@ class MoestuinData:
     year_plans: YearPlans
     trays: Trays
     jobs: Jobs
+    steps: Steps
 
     def option(self, key: str, default: object = None) -> object:
         """Return an option, falling back to the setup data."""

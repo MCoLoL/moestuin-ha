@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.36.0";
+const CARD_VERSION = "0.42.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -1175,6 +1175,7 @@ class MoestuinCard extends HTMLElement {
     this._mountGuide();
     this._mountMicrogreens();
     this._mountActivities();
+    this._mountSteps();
 
     // On a phone the tabs scroll sideways: keep the open one in view.
     const nav = this.shadowRoot.querySelector("nav");
@@ -1315,6 +1316,7 @@ class MoestuinCard extends HTMLElement {
       warnings.push(`<div class="alert ok"><span class="a-icon">✅</span><div><b>${esc(t.no_warnings)}</b></div></div>`);
     }
     html += `<div class="alerts">${warnings.join("")}</div>`;
+    html += `<moestuin-steps mode="today" hidden></moestuin-steps>`;
 
     if (tip && tip.state && tip.state !== "unavailable") {
       html += `<div class="tip"><span class="tip-icon">💡</span><div><div class="label">${esc(t.tip)}</div>${esc(tip.state)}</div></div>`;
@@ -1427,6 +1429,7 @@ class MoestuinCard extends HTMLElement {
             ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${round(p.germination_min_c)}°</span>` : ""}
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
+          ${p.harvested ? "" : `<moestuin-steps mode="line" plant="${esc(p.uid)}" hidden></moestuin-steps>`}
           ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care"], t.tips_title)}
           ${this._tipBlock(p.tips, ["taste", "cooking", "dishes", "flower"], t.kitchen_title, "kitchen")}
           ${p.tips?.caution ? `<div class="caution"><b>${esc(t.tip_labels.caution)}</b> ${esc(p.tips.caution)}</div>` : ""}
@@ -2366,6 +2369,23 @@ class MoestuinCard extends HTMLElement {
       states: ["garden", "year_plan", "crop_database", "water_warning"].map((key) => this._state(key)),
       icon: (item) => this._icon(item),
     };
+  }
+
+  // ---------- step by step (moestuin-steps.js) ----------
+
+  _mountSteps() {
+    const parts = this.shadowRoot.querySelectorAll("moestuin-steps");
+    if (!parts.length) return;
+    const context = {
+      hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), garden: this._ids.my_garden,
+      states: ["garden", "crop_database", "water_warning"].map((key) => this._state(key)),
+      icon: (item) => this._icon(item),
+    };
+    parts.forEach((part) => (part.context = context));
+    import(new URL(`./moestuin-steps.js?v=${CARD_VERSION}`, import.meta.url).href).then(
+      ({ updateWindow }) => updateWindow(context),
+      (err) => console.error("Moestuin: could not load the steps", err)
+    );
   }
 
   // ---------- year plan (moestuin-yearplan.js) ----------

@@ -16,6 +16,7 @@ from .climate import TEMPERATE, feed_season, season_start, season_year, water_se
 from .const import (
     ACTION_HARVEST,
     ACTION_PLANT_OUT,
+    ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
     ACTIONS,
     CARE_ACTIONS,
@@ -41,6 +42,9 @@ from .texts import month_ranges, text
 
 STORAGE_VERSION = 1
 STORAGE_KEY = f"{DOMAIN}.garden"
+
+# These say when a plant began.
+STARTS = (ACTION_SOW_INDOORS, *IN_GROUND_ACTIONS)
 
 DETAIL_FIELDS = ("sun", "water", "feeding", "soil")
 
@@ -155,9 +159,15 @@ class GardenPlant:
 
     def remove_log(self, entry_id: str) -> bool:
         """Remove a diary entry. Return whether it existed."""
-        before = len(self.log)
-        self.log = [item for item in self.log if item["id"] != entry_id]
-        return len(self.log) != before
+        removed = next((item for item in self.log if item["id"] == entry_id), None)
+        if removed is None:
+            return False
+        self.log.remove(removed)
+        if removed["action"] in STARTS and removed["date"] == self.planted_on:
+            # It was not planted on that day after all.
+            starts = [item["date"] for item in self.log if item["action"] in STARTS]
+            self.planted_on = min(starts, default=None)
+        return True
 
     def ensure_log(self) -> None:
         """Give plants from before the diary existed a first entry from their date."""

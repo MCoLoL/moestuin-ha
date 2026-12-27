@@ -1,0 +1,1667 @@
+{
+ "steps": {
+  "prepare": {
+   "icon": "mdi:shovel",
+   "title": {
+    "nl": "Plek klaarmaken",
+    "en": "Prepare the spot",
+    "fr": "Préparer l'emplacement",
+    "de": "Platz vorbereiten"
+   },
+   "need": {
+    "nl": "een schep of woelvork, een hark en compost",
+    "en": "a spade or fork, a rake and compost",
+    "fr": "une bêche ou une fourche, un râteau et du compost",
+    "de": "Spaten oder Grabegabel, Harke und Kompost"
+   },
+   "ready": {
+    "nl": "De grond is los en kruimelig, zonder onkruid.",
+    "en": "The soil is loose and crumbly, without weeds.",
+    "fr": "La terre est meuble et fine, sans mauvaises herbes.",
+    "de": "Die Erde ist locker und krümelig, ohne Unkraut."
+   },
+   "how": [
+    {
+     "when": ["full_sun"],
+     "text": {
+      "nl": "Kies een plek die minstens 6 uur zon per dag krijgt.",
+      "en": "Choose a spot with at least 6 hours of sun a day.",
+      "fr": "Choisissez un endroit avec au moins 6 heures de soleil par jour.",
+      "de": "Wähle einen Platz mit mindestens 6 Stunden Sonne am Tag."
+     }
+    },
+    {
+     "when": ["partial_shade"],
+     "text": {
+      "nl": "Een plek met een paar uur zon per dag is genoeg.",
+      "en": "A spot with a few hours of sun a day is enough.",
+      "fr": "Quelques heures de soleil par jour suffisent.",
+      "de": "Ein paar Stunden Sonne am Tag reichen."
+     }
+    },
+    {
+     "when": ["shade"],
+     "text": {
+      "nl": "Deze plant kan goed in de schaduw staan.",
+      "en": "This plant grows well in the shade.",
+      "fr": "Cette plante pousse bien à l'ombre.",
+      "de": "Diese Pflanze wächst gut im Schatten."
+     }
+    },
+    {
+     "when": ["bed"],
+     "text": {
+      "nl": "Haal het onkruid weg, met wortel en al.",
+      "en": "Remove the weeds, roots and all.",
+      "fr": "Enlevez les mauvaises herbes avec leurs racines.",
+      "de": "Entferne das Unkraut mitsamt den Wurzeln."
+     }
+    },
+    {
+     "when": ["bed"],
+     "text": {
+      "nl": "Maak de grond ongeveer 20 cm diep los en hark hem vlak. Omspitten hoeft niet.",
+      "en": "Loosen the soil about 20 cm deep and rake it level. There is no need to turn it over.",
+      "fr": "Ameublissez la terre sur 20 cm environ et égalisez-la au râteau. Inutile de la retourner.",
+      "de": "Lockere die Erde etwa 20 cm tief und harke sie glatt. Umgraben ist nicht nötig."
+     }
+    },
+    {
+     "when": ["bed", "heavy"],
+     "text": {
+      "nl": "Verdeel een laag compost van 3 tot 5 cm over de grond. Deze plant heeft veel voeding nodig.",
+      "en": "Spread 3 to 5 cm of compost over the soil. This plant needs a lot of food.",
+      "fr": "Étalez 3 à 5 cm de compost sur la terre. Cette plante est gourmande.",
+      "de": "Verteile 3 bis 5 cm Kompost auf der Erde. Diese Pflanze braucht viele Nährstoffe."
+     }
+    },
+    {
+     "when": ["bed", "medium"],
+     "text": {
+      "nl": "Verdeel een laagje compost van 1 tot 2 cm over de grond.",
+      "en": "Spread 1 to 2 cm of compost over the soil.",
+      "fr": "Étalez 1 à 2 cm de compost sur la terre.",
+      "de": "Verteile 1 bis 2 cm Kompost auf der Erde."
+     }
+    },
+    {
+     "when": ["bed", "light"],
+     "text": {
+      "nl": "Verse mest is niet nodig: deze plant groeit het best op grond die niet te rijk is.",
+      "en": "No fresh manure needed: this plant grows best in soil that is not too rich.",
+      "fr": "Pas de fumier frais : cette plante préfère une terre pas trop riche.",
+      "de": "Frischer Mist ist nicht nötig: Diese Pflanze wächst am besten in nicht zu nährstoffreicher Erde."
+     }
+    },
+    {
+     "when": ["pot"],
+     "text": {
+      "nl": "Neem een pot met gaten in de bodem, zodat water weg kan lopen.",
+      "en": "Use a pot with holes in the bottom, so water can drain away.",
+      "fr": "Prenez un pot percé au fond pour que l'eau s'écoule.",
+      "de": "Nimm einen Topf mit Löchern im Boden, damit Wasser ablaufen kann."
+     }
+    },
+    {
+     "when": ["pot"],
+     "text": {
+      "nl": "Vul de pot met verse potgrond tot 2 cm onder de rand.",
+      "en": "Fill the pot with fresh potting compost up to 2 cm below the rim.",
+      "fr": "Remplissez le pot de terreau neuf jusqu'à 2 cm du bord.",
+      "de": "Fülle den Topf mit frischer Blumenerde bis 2 cm unter den Rand."
+     }
+    }
+   ]
+  },
+  "chit": {
+   "icon": "mdi:egg-outline",
+   "title": {
+    "nl": "Voorkiemen",
+    "en": "Chit the potatoes",
+    "fr": "Faire germer les plants",
+    "de": "Vorkeimen"
+   },
+   "need": {
+    "nl": "pootaardappelen en een eierdoos",
+    "en": "seed potatoes and an egg box",
+    "fr": "des plants de pomme de terre et une boîte à œufs",
+    "de": "Pflanzkartoffeln und einen Eierkarton"
+   },
+   "ready": {
+    "nl": "Er zitten korte, stevige scheuten van 1 à 2 cm op.",
+    "en": "They have short, sturdy shoots of 1 to 2 cm.",
+    "fr": "Ils portent des germes courts et solides de 1 à 2 cm.",
+    "de": "Sie haben kurze, kräftige Triebe von 1 bis 2 cm."
+   },
+   "how": [
+    {
+     "text": {
+      "nl": "Leg de aardappelen met de meeste ogen omhoog in een eierdoos.",
+      "en": "Put the potatoes in an egg box, with most of the eyes facing up.",
+      "fr": "Placez les pommes de terre dans une boîte à œufs, le côté avec le plus d'yeux vers le haut.",
+      "de": "Lege die Kartoffeln in einen Eierkarton, die Seite mit den meisten Augen nach oben."
+     }
+    },
+    {
+     "text": {
+      "nl": "Zet ze licht en koel weg, rond de 10 °C, bijvoorbeeld in een onverwarmde kamer.",
+      "en": "Keep them light and cool, around 10 °C, for example in an unheated room.",
+      "fr": "Gardez-les à la lumière et au frais, vers 10 °C, par exemple dans une pièce non chauffée.",
+      "de": "Stell sie hell und kühl, bei etwa 10 °C, zum Beispiel in ein ungeheiztes Zimmer."
+     }
+    }
+   ]
+  },
+  "sow_indoors": {
+   "icon": "mdi:seed",
+   "title": {
+    "nl": "Binnen zaaien",
+    "en": "Sow indoors",
+    "fr": "Semer à l'intérieur",
+    "de": "Drinnen säen"
+   },
+   "need": {
+    "nl": "een zaaibak of potjes, zaaigrond, zaden en een plantenspuit",
+    "en": "a seed tray or pots, seed compost, seeds and a spray bottle",
+    "fr": "une terrine ou des godets, du terreau de semis, des graines et un pulvérisateur",
+    "de": "Anzuchtschale oder Töpfchen, Anzuchterde, Samen und eine Sprühflasche"
+   },
+   "ready": {
+    "nl": "De zaden liggen in vochtige grond op een warme plek.",
+    "en": "The seeds are in moist soil in a warm place.",
+    "fr": "Les graines sont dans une terre humide, au chaud.",
+    "de": "Die Samen liegen in feuchter Erde an einem warmen Platz."
+   },
+   "how": [
+    {
+     "text": {
+      "nl": "Vul de zaaibak met zaaigrond, druk licht aan en maak hem vochtig.",
+      "en": "Fill the tray with seed compost, press it down lightly and moisten it.",
+      "fr": "Remplissez la terrine de terreau, tassez légèrement et humidifiez.",
+      "de": "Fülle die Schale mit Anzuchterde, drücke sie leicht an und befeuchte sie."
+     }
+    },
+    {
+     "when": ["big_seed"],
+     "text": {
+      "nl": "Leg 2 zaden in elk potje. Komen ze allebei op, haal dan de zwakste weg.",
+      "en": "Put 2 seeds in each pot. If both come up, remove the weaker one.",
+      "fr": "Mettez 2 graines par godet. Si les deux lèvent, enlevez la plus faible.",
+      "de": "Lege 2 Samen in jedes Töpfchen. Gehen beide auf, entferne den schwächeren Keimling."
+     }
+    },
+    {
+     "when": ["depth"],
+     "text": {
+      "nl": "Leg de zaden {depth} cm diep en dek ze af met een laagje aarde.",
+      "en": "Put the seeds {depth} cm deep and cover them with a little soil.",
+      "fr": "Placez les graines à {depth} cm de profondeur et couvrez-les d'un peu de terre.",
+      "de": "Lege die Samen {depth} cm tief und decke sie mit etwas Erde ab."
+     }
+    },
+    {
+     "when": ["surface"],
+     "text": {
+      "nl": "Strooi de zaden op de aarde en druk ze zacht aan. Dek ze niet af: ze hebben licht nodig.",
+      "en": "Scatter the seeds on the soil and press them down gently. Don't cover them: they need light.",
+      "fr": "Semez les graines en surface et appuyez doucement. Ne les couvrez pas : elles ont besoin de lumière.",
+      "de": "Streue die Samen auf die Erde und drücke sie sanft an. Nicht abdecken: Sie brauchen Licht."
+     }
+    },
+    {
+     "when": ["no_depth"],
+     "text": {
+      "nl": "Dek de zaden af met een laagje aarde dat twee keer zo dik is als het zaad. Heel fijn zaad druk je alleen aan.",
+      "en": "Cover the seeds with soil about twice as deep as the seed is thick. Only press down very fine seed.",
+      "fr": "Couvrez les graines d'une couche de terre deux fois plus épaisse qu'elles. Les graines très fines sont seulement tassées.",
+      "de": "Decke die Samen doppelt so hoch mit Erde ab, wie sie dick sind. Sehr feine Samen nur andrücken."
+     }
+    },
+    {
+     "when": ["temp"],
+     "text": {
+      "nl": "Zet de bak op een warme plek, minstens {temp} °C, met een doorzichtig deksel of folie erover.",
+      "en": "Put the tray in a warm place, at least {temp} °C, with a clear lid or film over it.",
+      "fr": "Placez la terrine au chaud, au moins {temp} °C, sous un couvercle transparent ou un film.",
+      "de": "Stell die Schale an einen warmen Platz, mindestens {temp} °C, mit durchsichtigem Deckel oder Folie darüber."
+     }
+    },
+    {
+     "text": {
+      "nl": "Schrijf de naam en de datum op een labeltje.",
+      "en": "Write the name and the date on a label.",
+      "fr": "Notez le nom et la date sur une étiquette.",
+      "de": "Schreibe Name und Datum auf ein Schildchen."
+     }
+    }
+   ]
+  },
+  "sow_outdoors": {
+   "icon": "mdi:seed",
+   "title": {
+    "nl": "Buiten zaaien",
+    "en": "Sow outdoors",
+    "fr": "Semer dehors",
+    "de": "Draußen säen"
+   },
+   "need": {
+    "nl": "zaden, een hark en een gieter met een fijne broeskop",
+    "en": "seeds, a rake and a watering can with a fine rose",
+    "fr": "des graines, un râteau et un arrosoir à pomme fine",
+    "de": "Samen, eine Harke und eine Gießkanne mit feiner Brause"
+   },
+   "ready": {
+    "nl": "De zaden zitten in de grond en de grond is vochtig.",
+    "en": "The seeds are in the soil and the soil is moist.",
+    "fr": "Les graines sont en terre et la terre est humide.",
+    "de": "Die Samen sind in der Erde und die Erde ist feucht."
+   },
+   "how": [
+    {
+     "when": ["temp"],
+     "text": {
+      "nl": "Wacht tot de grond minstens {temp} °C is.",
+      "en": "Wait until the soil is at least {temp} °C.",
+      "fr": "Attendez que la terre soit à au moins {temp} °C.",
+      "de": "Warte, bis die Erde mindestens {temp} °C hat."
+     }
+    },
+    {
+     "when": ["rows", "bed", "row_crop"],
+     "text": {
+      "nl": "Trek met een stokje rechte geultjes, {rows} cm uit elkaar.",
+      "en": "Draw straight, shallow furrows with a stick, {rows} cm apart.",
+      "fr": "Tracez des sillons droits avec un bâton, espacés de {rows} cm.",
+      "de": "Zieh mit einem Stock gerade Rillen im Abstand von {rows} cm."
+     }
+    },
+    {
+     "when": ["small_seed", "row_crop"],
+     "text": {
+      "nl": "Strooi de zaden dun in het geultje. Te veel zaad moet je later weer uitdunnen.",
+      "en": "Sow thinly in the furrow. Too many seeds means more thinning later.",
+      "fr": "Semez clair dans le sillon. Trop de graines, c'est plus d'éclaircissage ensuite.",
+      "de": "Streue die Samen dünn in die Rille. Zu viele musst du später ausdünnen."
+     }
+    },
+    {
+     "when": ["big_seed", "spacing"],
+     "text": {
+      "nl": "Leg om de {spacing} cm 2 zaden bij elkaar. Laat later de sterkste staan.",
+      "en": "Put 2 seeds together every {spacing} cm. Later, keep the stronger one.",
+      "fr": "Placez 2 graines ensemble tous les {spacing} cm. Gardez ensuite la plus vigoureuse.",
+      "de": "Lege alle {spacing} cm 2 Samen zusammen. Später bleibt der kräftigere Keimling stehen."
+     }
+    },
+    {
+     "when": ["broadcast"],
+     "text": {
+      "nl": "Strooi de zaden gelijkmatig over het hele vak en hark ze licht in.",
+      "en": "Scatter the seeds evenly over the whole patch and rake them in lightly.",
+      "fr": "Semez à la volée sur toute la surface et ratissez légèrement.",
+      "de": "Streue die Samen gleichmäßig über die ganze Fläche und harke sie leicht ein."
+     }
+    },
+    {
+     "when": ["depth", "row_crop"],
+     "text": {
+      "nl": "Leg de zaden {depth} cm diep en dek ze af met een laagje aarde.",
+      "en": "Put the seeds {depth} cm deep and cover them with a little soil.",
+      "fr": "Placez les graines à {depth} cm de profondeur et couvrez-les d'un peu de terre.",
+      "de": "Lege die Samen {depth} cm tief und decke sie mit etwas Erde ab."
+     }
+    },
+    {
+     "when": ["surface"],
+     "text": {
+      "nl": "Strooi de zaden op de aarde en druk ze zacht aan. Dek ze niet af: ze hebben licht nodig.",
+      "en": "Scatter the seeds on the soil and press them down gently. Don't cover them: they need light.",
+      "fr": "Semez les graines en surface et appuyez doucement. Ne les couvrez pas : elles ont besoin de lumière.",
+      "de": "Streue die Samen auf die Erde und drücke sie sanft an. Nicht abdecken: Sie brauchen Licht."
+     }
+    },
+    {
+     "when": ["no_depth", "row_crop"],
+     "text": {
+      "nl": "Dek de zaden af met een laagje aarde dat twee keer zo dik is als het zaad. Heel fijn zaad druk je alleen aan.",
+      "en": "Cover the seeds with soil about twice as deep as the seed is thick. Only press down very fine seed.",
+      "fr": "Couvrez les graines d'une couche de terre deux fois plus épaisse qu'elles. Les graines très fines sont seulement tassées.",
+      "de": "Decke die Samen doppelt so hoch mit Erde ab, wie sie dick sind. Sehr feine Samen nur andrücken."
+     }
+    },
+    {
+     "text": {
+      "nl": "Geef voorzichtig water, zodat de zaden niet wegspoelen.",
+      "en": "Water gently, so the seeds don't wash away.",
+      "fr": "Arrosez doucement pour ne pas emporter les graines.",
+      "de": "Gieße vorsichtig, damit die Samen nicht weggeschwemmt werden."
+     }
+    }
+   ]
+  },
+  "emerged": {
+   "icon": "mdi:sprout-outline",
+   "title": {
+    "nl": "Wachten tot het opkomt",
+    "en": "Wait for the seedlings",
+    "fr": "Attendre la levée",
+    "de": "Warten, bis es keimt"
+   },
+   "ready": {
+    "nl": "Je ziet de eerste groene puntjes boven de grond.",
+    "en": "You see the first green tips above the soil.",
+    "fr": "Vous voyez les premières pointes vertes sortir de terre.",
+    "de": "Du siehst die ersten grünen Spitzen über der Erde."
+   },
+   "how": [
+    {
+     "when": ["germination"],
+     "text": {
+      "nl": "Dit duurt meestal {gmin} tot {gmax} dagen. Bij koud weer duurt het langer.",
+      "en": "This usually takes {gmin} to {gmax} days, and longer in cold weather.",
+      "fr": "Cela prend en général de {gmin} à {gmax} jours, davantage par temps froid.",
+      "de": "Das dauert meist {gmin} bis {gmax} Tage, bei Kälte länger."
+     }
+    },
+    {
+     "text": {
+      "nl": "Houd de grond vochtig, maar niet kletsnat.",
+      "en": "Keep the soil moist, but not soaking wet.",
+      "fr": "Gardez la terre humide, mais pas détrempée.",
+      "de": "Halte die Erde feucht, aber nicht nass."
+     }
+    },
+    {
+     "when": ["indoors"],
+     "text": {
+      "nl": "Zet de bak meteen in het volle licht zodra je groen ziet en haal het deksel eraf. Anders worden de plantjes lang en slap.",
+      "en": "As soon as you see green, move the tray into full light and take off the lid. Otherwise the seedlings grow long and weak.",
+      "fr": "Dès que vous voyez du vert, mettez la terrine en pleine lumière et retirez le couvercle. Sinon, les plantules s'étiolent.",
+      "de": "Sobald du Grün siehst, stell die Schale ganz hell und nimm den Deckel ab. Sonst werden die Pflänzchen lang und schwach."
+     }
+    },
+    {
+     "when": ["outdoors"],
+     "text": {
+      "nl": "Bescherm de rij tegen vogels en slakken, bijvoorbeeld met een net.",
+      "en": "Protect the row from birds and slugs, for example with a net.",
+      "fr": "Protégez le rang des oiseaux et des limaces, par exemple avec un filet.",
+      "de": "Schütze die Reihe vor Vögeln und Schnecken, zum Beispiel mit einem Netz."
+     }
+    },
+    {
+     "when": ["germination"],
+     "text": {
+      "nl": "Zie je na {late} dagen nog niets? Zaai dan opnieuw, dat gebeurt iedereen weleens.",
+      "en": "Nothing after {late} days? Sow again, it happens to everyone.",
+      "fr": "Rien au bout de {late} jours ? Semez à nouveau, cela arrive à tout le monde.",
+      "de": "Nach {late} Tagen noch nichts? Dann säe noch einmal, das passiert jedem."
+     }
+    }
+   ]
+  },
+  "prick_out": {
+   "icon": "mdi:hand-back-right-outline",
+   "title": {
+    "nl": "Verspenen",
+    "en": "Prick out",
+    "fr": "Repiquer",
+    "de": "Pikieren"
+   },
+   "need": {
+    "nl": "potjes van 7 à 9 cm, potgrond en een potlood",
+    "en": "pots of 7 to 9 cm, potting compost and a pencil",
+    "fr": "des godets de 7 à 9 cm, du terreau et un crayon",
+    "de": "Töpfchen von 7 bis 9 cm, Blumenerde und einen Bleistift"
+   },
+   "ready": {
+    "nl": "Elk plantje staat in een eigen potje.",
+    "en": "Every seedling has its own pot.",
+    "fr": "Chaque plantule a son propre godet.",
+    "de": "Jedes Pflänzchen steht in einem eigenen Topf."
+   },
+   "how": [
+    {
+     "text": {
+      "nl": "Verspenen is elk zaailingetje een eigen potje geven. Dat kan zodra je het eerste echte blaadje ziet, na de twee kiemblaadjes.",
+      "en": "Pricking out means giving each seedling its own pot. Do it when the first true leaf shows, after the two seed leaves.",
+      "fr": "Repiquer, c'est donner à chaque plantule son propre godet. Faites-le à la première vraie feuille, après les deux cotylédons.",
+      "de": "Pikieren heißt: Jeder Keimling bekommt einen eigenen Topf. Das geht, sobald nach den zwei Keimblättern das erste echte Blatt kommt."
+     }
+    },
+    {
+     "text": {
+      "nl": "Wip het plantje met een potlood los. Pak het vast bij een blaadje, nooit bij het steeltje.",
+      "en": "Lift the seedling with a pencil. Hold it by a leaf, never by the stem.",
+      "fr": "Soulevez la plantule avec un crayon. Tenez-la par une feuille, jamais par la tige.",
+      "de": "Heble das Pflänzchen mit einem Bleistift heraus. Fass es an einem Blatt an, nie am Stängel."
+     }
+    },
+    {
+     "text": {
+      "nl": "Zet het in een nieuw potje, druk de aarde licht aan en geef een beetje water.",
+      "en": "Put it in a new pot, press the soil lightly and give a little water.",
+      "fr": "Installez-la dans un nouveau godet, tassez légèrement et arrosez un peu.",
+      "de": "Setze es in den neuen Topf, drücke die Erde leicht an und gieße ein wenig."
+     }
+    }
+   ]
+  },
+  "harden": {
+   "icon": "mdi:weather-partly-cloudy",
+   "title": {
+    "nl": "Laten wennen aan buiten",
+    "en": "Get used to the outdoors",
+    "fr": "Habituer à l'extérieur",
+    "de": "Abhärten"
+   },
+   "ready": {
+    "nl": "De plantjes staan hele dagen buiten zonder slap te hangen.",
+    "en": "The plants stay outside all day without wilting.",
+    "fr": "Les plants restent dehors toute la journée sans flétrir.",
+    "de": "Die Pflanzen stehen ganze Tage draußen, ohne schlappzumachen."
+   },
+   "how": [
+    {
+     "text": {
+      "nl": "Zet de plantjes een week lang overdag buiten, uit de felle zon en de wind.",
+      "en": "For a week, put the plants outside during the day, out of strong sun and wind.",
+      "fr": "Pendant une semaine, sortez les plants en journée, à l'abri du plein soleil et du vent.",
+      "de": "Stell die Pflanzen eine Woche lang tagsüber nach draußen, geschützt vor praller Sonne und Wind."
+     }
+    },
+    {
+     "text": {
+      "nl": "Begin met een paar uur en maak het elke dag wat langer.",
+      "en": "Start with a few hours and make it a little longer every day.",
+      "fr": "Commencez par quelques heures et prolongez un peu chaque jour.",
+      "de": "Beginne mit ein paar Stunden und verlängere jeden Tag ein bisschen."
+     }
+    },
+    {
+     "when": ["tender"],
+     "text": {
+      "nl": "Haal ze 's nachts binnen: ze kunnen niet tegen kou.",
+      "en": "Bring them in at night: they can't take the cold.",
+      "fr": "Rentrez-les la nuit : ils craignent le froid.",
+      "de": "Hol sie nachts herein: Sie vertragen keine Kälte."
+     }
+    },
+    {
+     "when": ["hardy"],
+     "text": {
+      "nl": "Haal ze alleen binnen als het gaat vriezen.",
+      "en": "Only bring them in when it is going to freeze.",
+      "fr": "Ne les rentrez que s'il va geler.",
+      "de": "Hol sie nur herein, wenn es friert."
+     }
+    }
+   ]
+  },
+  "plant_out": {
+   "icon": "mdi:sprout",
+   "title": {
+    "nl": "Planten",
+    "en": "Plant",
+    "fr": "Planter",
+    "de": "Pflanzen"
+   },
+   "need": {
+    "nl": "een schepje en een volle gieter",
+    "en": "a trowel and a full watering can",
+    "fr": "un transplantoir et un arrosoir plein",
+    "de": "eine Pflanzkelle und eine volle Gießkanne"
+   },
+   "ready": {
+    "nl": "De plant staat stevig en de grond eromheen is nat.",
+    "en": "The plant stands firm and the soil around it is wet.",
+    "fr": "Le plant tient bien et la terre autour est mouillée.",
+    "de": "Die Pflanze steht fest und die Erde ringsum ist nass."
+   },
+   "how": [
+    {
+     "when": ["tender", "frost_open"],
+     "text": {
+      "nl": "Wacht tot er geen nachtvorst meer komt: één koude nacht is genoeg om deze plant te verliezen.",
+      "en": "Wait until there is no more night frost: one cold night is enough to lose this plant.",
+      "fr": "Attendez la fin des gelées nocturnes : une seule nuit froide peut tuer ce plant.",
+      "de": "Warte, bis kein Nachtfrost mehr kommt: Eine kalte Nacht reicht, um diese Pflanze zu verlieren."
+     }
+    },
+    {
+     "text": {
+      "nl": "Zet de plant eerst een paar minuten met pot en al in water.",
+      "en": "First stand the plant in water, pot and all, for a few minutes.",
+      "fr": "Trempez d'abord le plant avec son pot quelques minutes dans l'eau.",
+      "de": "Stell die Pflanze zuerst mit Topf ein paar Minuten ins Wasser."
+     }
+    },
+    {
+     "when": ["spacing", "bed"],
+     "text": {
+      "nl": "Maak gaten met {spacing} cm ertussen.",
+      "en": "Make holes {spacing} cm apart.",
+      "fr": "Creusez des trous espacés de {spacing} cm.",
+      "de": "Grabe Löcher im Abstand von {spacing} cm."
+     }
+    },
+    {
+     "when": ["spacing", "rows", "bed"],
+     "text": {
+      "nl": "Houd {rows} cm tussen de rijen.",
+      "en": "Keep {rows} cm between the rows.",
+      "fr": "Laissez {rows} cm entre les rangs.",
+      "de": "Lass {rows} cm zwischen den Reihen."
+     }
+    },
+    {
+     "when": ["same_depth"],
+     "text": {
+      "nl": "Zet de plant even diep als hij in het potje stond.",
+      "en": "Plant it at the same depth as it was in its pot.",
+      "fr": "Plantez à la même profondeur que dans le pot.",
+      "de": "Setze die Pflanze so tief, wie sie im Topf stand."
+     }
+    },
+    {
+     "text": {
+      "nl": "Druk de aarde goed aan en geef meteen flink water, ook als het regent.",
+      "en": "Press the soil down firmly and water well straight away, even when it rains.",
+      "fr": "Tassez bien la terre et arrosez aussitôt copieusement, même s'il pleut.",
+      "de": "Drücke die Erde gut an und gieße sofort kräftig, auch wenn es regnet."
+     }
+    }
+   ]
+  },
+  "set_out": {
+   "icon": "mdi:shovel",
+   "title": {
+    "nl": "Poten",
+    "en": "Plant the bulbs or tubers",
+    "fr": "Mettre en terre",
+    "de": "Stecken"
+   },
+   "need": {
+    "nl": "pootgoed en een schepje",
+    "en": "bulbs or tubers and a trowel",
+    "fr": "des bulbes ou des tubercules et un transplantoir",
+    "de": "Pflanzgut und eine Pflanzkelle"
+   },
+   "ready": {
+    "nl": "Alles zit in de grond, met de punt of de ogen naar boven.",
+    "en": "Everything is in the ground, with the tip or the eyes facing up.",
+    "fr": "Tout est en terre, la pointe ou les yeux vers le haut.",
+    "de": "Alles ist in der Erde, Spitze oder Augen nach oben."
+   },
+   "how": [
+    {
+     "text": {
+      "nl": "Gebruik alleen stevig, gezond pootgoed. Gooi zachte of beschimmelde exemplaren weg.",
+      "en": "Only use firm, healthy bulbs or tubers. Throw away soft or mouldy ones.",
+      "fr": "N'utilisez que des bulbes ou tubercules fermes et sains. Jetez ceux qui sont mous ou moisis.",
+      "de": "Nimm nur festes, gesundes Pflanzgut. Weiches oder Schimmliges wirfst du weg."
+     }
+    },
+    {
+     "when": ["spacing"],
+     "text": {
+      "nl": "Houd {spacing} cm tussen de planten.",
+      "en": "Keep {spacing} cm between the plants.",
+      "fr": "Laissez {spacing} cm entre les plants.",
+      "de": "Lass {spacing} cm Abstand zwischen den Pflanzen."
+     }
+    },
+    {
+     "when": ["rows", "bed"],
+     "text": {
+      "nl": "Houd {rows} cm tussen de rijen.",
+      "en": "Keep {rows} cm between the rows.",
+      "fr": "Laissez {rows} cm entre les rangs.",
+      "de": "Lass {rows} cm zwischen den Reihen."
+     }
+    },
+    {
+     "when": ["plant_depth"],
+     "text": {
+      "nl": "Zet ze {plant_depth} cm diep.",
+      "en": "Plant them {plant_depth} cm deep.",
+      "fr": "Plantez à {plant_depth} cm de profondeur.",
+      "de": "Setze sie {plant_depth} cm tief."
+     }
+    },
+    {
+     "text": {
+      "nl": "Geef water als de grond droog is.",
+      "en": "Water if the soil is dry.",
+      "fr": "Arrosez si la terre est sèche.",
+      "de": "Gieße, wenn die Erde trocken ist."
+     }
+    }
+   ]
+  },
+  "thin": {
+   "icon": "mdi:content-cut",
+   "title": {
+    "nl": "Uitdunnen",
+    "en": "Thin out",
+    "fr": "Éclaircir",
+    "de": "Ausdünnen"
+   },
+   "ready": {
+    "nl": "De planten staan ongeveer {spacing} cm uit elkaar.",
+    "en": "The plants are about {spacing} cm apart.",
+    "fr": "Les plants sont espacés d'environ {spacing} cm.",
+    "de": "Die Pflanzen stehen etwa {spacing} cm auseinander."
+   },
+   "how": [
+    {
+     "text": {
+      "nl": "Uitdunnen is de zwakste plantjes weghalen, zodat de rest ruimte krijgt om te groeien. Doe het zodra ze 2 à 3 echte blaadjes hebben.",
+      "en": "Thinning means removing the weakest seedlings, so the others get room to grow. Do it when they have 2 to 3 true leaves.",
+      "fr": "Éclaircir, c'est enlever les plantules les plus faibles pour laisser de la place aux autres. Faites-le quand elles ont 2 à 3 vraies feuilles.",
+      "de": "Ausdünnen heißt: die schwächsten Pflänzchen entfernen, damit der Rest Platz zum Wachsen hat. Mach es, sobald sie 2 bis 3 echte Blätter haben."
+     }
+    },
+    {
+     "text": {
+      "nl": "Geef eerst water, dan komen ze makkelijk los.",
+      "en": "Water first, then they come out easily.",
+      "fr": "Arrosez d'abord, elles viendront plus facilement.",
+      "de": "Gieße vorher, dann lösen sie sich leicht."
+     }
+    },
+    {
+     "when": ["spacing"],
+     "text": {
+      "nl": "Trek of knip plantjes weg tot er {spacing} cm tussen zit.",
+      "en": "Pull or snip out seedlings until there is {spacing} cm between them.",
+      "fr": "Arrachez ou coupez des plantules jusqu'à laisser {spacing} cm entre elles.",
+      "de": "Zieh oder schneide Pflänzchen weg, bis {spacing} cm Abstand bleiben."
+     }
+    }
+   ]
+  },
+  "harvest": {
+   "icon": "mdi:basket",
+   "title": {
+    "nl": "Oogsten",
+    "en": "Harvest",
+    "fr": "Récolter",
+    "de": "Ernten"
+   },
+   "how": []
+  },
+  "dig_in": {
+   "icon": "mdi:grass",
+   "title": {
+    "nl": "Maaien en onderwerken",
+    "en": "Cut and dig in",
+    "fr": "Faucher et enfouir",
+    "de": "Mähen und einarbeiten"
+   },
+   "ready": {
+    "nl": "De resten zitten los door de bovenste laag grond.",
+    "en": "The remains are mixed loosely into the top layer of soil.",
+    "fr": "Les restes sont mélangés à la couche supérieure de la terre.",
+    "de": "Die Reste sind locker in die oberste Erdschicht eingearbeitet."
+   },
+   "how": [
+    {
+     "text": {
+      "nl": "Maai of knip alles af voordat er zaad aan komt.",
+      "en": "Mow or cut everything before it sets seed.",
+      "fr": "Fauchez ou coupez tout avant la montée en graines.",
+      "de": "Mähe oder schneide alles ab, bevor sich Samen bilden."
+     }
+    },
+    {
+     "text": {
+      "nl": "Laat het een paar dagen liggen en werk het dan licht door de grond.",
+      "en": "Leave it for a few days and then work it lightly into the soil.",
+      "fr": "Laissez sécher quelques jours, puis incorporez légèrement à la terre.",
+      "de": "Lass es ein paar Tage liegen und arbeite es dann leicht in die Erde ein."
+     }
+    },
+    {
+     "text": {
+      "nl": "Wacht 3 weken voordat je er iets nieuws zaait.",
+      "en": "Wait 3 weeks before you sow something new there.",
+      "fr": "Attendez 3 semaines avant de semer autre chose.",
+      "de": "Warte 3 Wochen, bevor du dort etwas Neues säst."
+     }
+    }
+   ]
+  },
+  "finish": {
+   "icon": "mdi:broom",
+   "title": {
+    "nl": "Opruimen",
+    "en": "Clear up",
+    "fr": "Nettoyer",
+    "de": "Aufräumen"
+   },
+   "ready": {
+    "nl": "Het vak is leeg en klaar voor iets nieuws.",
+    "en": "The spot is empty and ready for something new.",
+    "fr": "La place est libre pour une nouvelle culture.",
+    "de": "Der Platz ist leer und bereit für etwas Neues."
+   },
+   "how": [
+    {
+     "text": {
+      "nl": "Is alles geoogst? Haal de plant weg.",
+      "en": "Is everything harvested? Remove the plant.",
+      "fr": "Tout est récolté ? Enlevez la plante.",
+      "de": "Ist alles geerntet? Entferne die Pflanze."
+     }
+    },
+    {
+     "when": ["legume", "garden"],
+     "text": {
+      "nl": "Knip de plant af en laat de wortels zitten: daar zit stikstof in voor de volgende plant.",
+      "en": "Cut the plant off and leave the roots: they hold nitrogen for the next crop.",
+      "fr": "Coupez la plante et laissez les racines : elles contiennent de l'azote pour la culture suivante.",
+      "de": "Schneide die Pflanze ab und lass die Wurzeln drin: Sie enthalten Stickstoff für die nächste Kultur."
+     }
+    },
+    {
+     "when": ["garden"],
+     "text": {
+      "nl": "Gooi gezonde resten op de composthoop en zieke resten bij het afval.",
+      "en": "Put healthy remains on the compost heap and diseased ones in the bin.",
+      "fr": "Mettez les restes sains au compost et les restes malades à la poubelle.",
+      "de": "Gesunde Reste kommen auf den Kompost, kranke in den Müll."
+     }
+    },
+    {
+     "when": ["bed"],
+     "text": {
+      "nl": "Zet op deze plek volgend jaar een plant uit een andere familie.",
+      "en": "Next year, grow a plant from another family in this spot.",
+      "fr": "L'an prochain, cultivez ici une plante d'une autre famille.",
+      "de": "Setze hier nächstes Jahr eine Pflanze aus einer anderen Familie."
+     }
+    }
+   ]
+  }
+ },
+ "weekly": {
+  "seedlings": {
+   "icon": "mdi:sprout",
+   "title": {
+    "nl": "Plantjes verzorgen",
+    "en": "Look after the seedlings",
+    "fr": "Soigner les plantules",
+    "de": "Pflänzchen pflegen"
+   },
+   "text": {
+    "nl": "Houd de aarde licht vochtig en geef water van onderaf, in het schoteltje. Zet ze zo licht mogelijk en draai het potje elke paar dagen.",
+    "en": "Keep the soil lightly moist and water from below, in the saucer. Give them as much light as possible and turn the pot every few days.",
+    "fr": "Gardez la terre légèrement humide et arrosez par le dessous, dans la soucoupe. Donnez un maximum de lumière et tournez le pot tous les quelques jours.",
+    "de": "Halte die Erde leicht feucht und gieße von unten, in den Untersetzer. Stell sie so hell wie möglich und drehe den Topf alle paar Tage."
+   }
+  },
+  "sprouts": {
+   "icon": "mdi:water",
+   "title": {
+    "nl": "Elke dag spoelen",
+    "en": "Rinse every day",
+    "fr": "Rincer chaque jour",
+    "de": "Täglich spülen"
+   },
+   "text": {
+    "nl": "Spoel de kiemen twee keer per dag met schoon water en laat ze goed uitlekken.",
+    "en": "Rinse the sprouts twice a day with clean water and let them drain well.",
+    "fr": "Rincez les germes deux fois par jour à l'eau propre et égouttez-les bien.",
+    "de": "Spüle die Sprossen zweimal am Tag mit sauberem Wasser und lass sie gut abtropfen."
+   }
+  },
+  "water": {
+   "icon": "mdi:watering-can",
+   "title": {
+    "nl": "Water geven",
+    "en": "Water",
+    "fr": "Arroser",
+    "de": "Gießen"
+   },
+   "text": {
+    "nl": "Voel met je vinger: is de grond 3 cm diep droog, geef dan water. Doe dat 's ochtends, onderaan bij de plant.",
+    "en": "Feel with your finger: if the soil is dry 3 cm down, water. Do it in the morning, at the base of the plant.",
+    "fr": "Touchez la terre : si elle est sèche à 3 cm de profondeur, arrosez. Faites-le le matin, au pied de la plante.",
+    "de": "Fühl mit dem Finger: Ist die Erde 3 cm tief trocken, dann gieße. Am besten morgens, unten an der Pflanze."
+   },
+   "amount": {
+    "nl": "Samen met de regen is ongeveer {litres} liter per m² per week genoeg.",
+    "en": "Together with the rain, about {litres} litres per m² per week is enough.",
+    "fr": "Pluie comprise, environ {litres} litres par m² par semaine suffisent.",
+    "de": "Zusammen mit dem Regen reichen etwa {litres} Liter pro m² pro Woche."
+   },
+   "covered": {
+    "nl": "Hier komt geen regen bij. Reken op ongeveer {litres} liter per m² per week.",
+    "en": "No rain gets in here. Count on about {litres} litres per m² per week.",
+    "fr": "La pluie n'arrive pas ici. Comptez environ {litres} litres par m² par semaine.",
+    "de": "Hier kommt kein Regen hin. Rechne mit etwa {litres} Litern pro m² pro Woche."
+   },
+   "pot": {
+    "nl": "Een pot droogt snel uit: kijk bij warm weer elke dag.",
+    "en": "A pot dries out quickly: check it every day in warm weather.",
+    "fr": "Un pot sèche vite : vérifiez chaque jour par temps chaud.",
+    "de": "Ein Topf trocknet schnell aus: Schau bei warmem Wetter jeden Tag nach."
+   }
+  },
+  "fertilize": {
+   "icon": "mdi:sack",
+   "title": {
+    "nl": "Bemesten",
+    "en": "Feed",
+    "fr": "Fertiliser",
+    "de": "Düngen"
+   },
+   "text": {
+    "nl": "Geef organische mest op vochtige grond en houd de hoeveelheid op de verpakking aan. Te veel is niet beter.",
+    "en": "Give organic fertiliser on moist soil and follow the amount on the pack. More is not better.",
+    "fr": "Donnez un engrais organique sur sol humide et respectez la dose indiquée. Plus n'est pas mieux.",
+    "de": "Gib organischen Dünger auf feuchte Erde und halte dich an die Menge auf der Packung. Mehr ist nicht besser."
+   }
+  },
+  "weed": {
+   "icon": "mdi:grass",
+   "title": {
+    "nl": "Wieden",
+    "en": "Weed",
+    "fr": "Désherber",
+    "de": "Jäten"
+   },
+   "text": {
+    "nl": "Trek klein onkruid weg voordat het bloeit. Een paar minuten per week is genoeg.",
+    "en": "Pull out small weeds before they flower. A few minutes a week is enough.",
+    "fr": "Arrachez les petites mauvaises herbes avant la floraison. Quelques minutes par semaine suffisent.",
+    "de": "Zieh kleines Unkraut heraus, bevor es blüht. Ein paar Minuten pro Woche reichen."
+   }
+  }
+ },
+ "seed": {
+  "tomato": [1, 6, 12],
+  "cucumber": [2, 5, 10],
+  "gherkin": [2, 5, 10],
+  "courgette": [2, 5, 10],
+  "pattypan": [2, 5, 10],
+  "round_courgette": [2, 5, 10],
+  "pumpkin": [2, 6, 12],
+  "butternut": [2, 6, 12],
+  "hokkaido": [2, 6, 12],
+  "spaghetti_squash": [2, 6, 12],
+  "melon": [2, 6, 12],
+  "watermelon": [2, 6, 12],
+  "bell_pepper": [1, 10, 21],
+  "chili_pepper": [1, 10, 21],
+  "eggplant": [1, 10, 21],
+  "lettuce": [0.5, 5, 12],
+  "endive": [0.5, 5, 12],
+  "iceberg_lettuce": [0.5, 5, 12],
+  "romaine": [0.5, 5, 12],
+  "frisee": [0.5, 5, 12],
+  "butterhead": [0.5, 5, 12],
+  "oak_leaf": [0.5, 5, 12],
+  "batavia": [0.5, 5, 12],
+  "escarole": [0.5, 5, 12],
+  "radicchio": [1, 6, 12],
+  "sugarloaf": [1, 6, 12],
+  "spinach": [2, 7, 14],
+  "rocket": [0.5, 4, 8],
+  "lambs_lettuce": [1, 10, 20],
+  "chives": [1, 10, 20],
+  "coriander": [1, 10, 20],
+  "spring_onion": [1, 10, 20],
+  "swiss_chard": [2, 8, 16],
+  "beetroot": [2, 8, 16],
+  "chioggia_beet": [2, 8, 16],
+  "kale": [1, 5, 10],
+  "brussels_sprouts": [1, 5, 10],
+  "broccoli": [1, 5, 10],
+  "cauliflower": [1, 5, 10],
+  "cabbage": [1, 5, 10],
+  "kohlrabi": [1, 5, 10],
+  "red_cabbage": [1, 5, 10],
+  "savoy_cabbage": [1, 5, 10],
+  "chinese_cabbage": [1, 5, 10],
+  "pointed_cabbage": [1, 5, 10],
+  "cavolo_nero": [1, 5, 10],
+  "romanesco": [1, 5, 10],
+  "turnip": [1, 5, 10],
+  "swede": [1, 5, 10],
+  "radish": [1, 4, 8],
+  "pak_choi": [1, 4, 8],
+  "turnip_greens": [1, 4, 8],
+  "mizuna": [1, 4, 8],
+  "mustard": [1, 4, 8],
+  "tatsoi": [1, 4, 8],
+  "komatsuna": [1, 4, 8],
+  "carrot": [1, 12, 21],
+  "parsnip": [1, 18, 30],
+  "parsley": [1, 18, 30],
+  "hamburg_parsley": [1, 18, 30],
+  "flat_parsley": [1, 18, 30],
+  "celeriac": [0, 14, 25],
+  "celery": [0, 14, 25],
+  "leaf_celery": [0, 14, 25],
+  "thyme": [0, 14, 25],
+  "lemon_balm": [0, 14, 25],
+  "leek": [1, 12, 20],
+  "onion_seed": [1, 12, 20],
+  "sage": [1, 12, 20],
+  "lovage": [1, 12, 20],
+  "garlic_chives": [1, 12, 20],
+  "artichoke": [1, 12, 20],
+  "pea": [4, 8, 15],
+  "snow_pea": [4, 8, 15],
+  "marrowfat_pea": [4, 8, 15],
+  "sugar_snap": [4, 8, 15],
+  "broad_bean": [5, 10, 20],
+  "green_bean": [3, 7, 14],
+  "sweet_corn": [3, 7, 14],
+  "borlotti": [3, 7, 14],
+  "dry_bean": [3, 7, 14],
+  "yardlong_bean": [3, 7, 14],
+  "runner_bean": [4, 7, 14],
+  "basil": [0.5, 6, 12],
+  "dill": [0.5, 10, 20],
+  "chervil": [0.5, 10, 20],
+  "ground_cherry": [0.5, 10, 20],
+  "summer_purslane": [0, 7, 12],
+  "winter_purslane": [0.5, 8, 15],
+  "salsify": [2, 10, 20],
+  "nasturtium": [2, 10, 20],
+  "cress": [0, 2, 5],
+  "alfalfa": [0, 2, 4],
+  "fennel": [1, 8, 15],
+  "sorrel": [1, 8, 15],
+  "chicory": [1, 7, 14],
+  "borage": [1, 7, 14],
+  "calendula": [1, 7, 14],
+  "phacelia": [1, 7, 14],
+  "oregano": [0, 10, 20],
+  "marjoram": [0, 10, 20],
+  "savory": [0, 10, 20],
+  "shiso": [0, 10, 20],
+  "lemongrass": [0, 10, 20],
+  "chamomile": [0, 8, 14],
+  "watercress": [0, 8, 14],
+  "lavender": [0, 21, 40],
+  "daikon": [2, 4, 9],
+  "black_radish": [2, 4, 9],
+  "nz_spinach": [2, 14, 28],
+  "salad_burnet": [1, 10, 18],
+  "hyssop": [0.5, 12, 21],
+  "oca": [3, 14, 28]
+ },
+ "big_seed": ["borlotti", "bottle_gourd", "broad_bean", "butternut", "chayote", "courgette", "cucamelon", "cucumber", "cushaw", "dry_bean", "edamame", "gherkin", "green_bean", "hokkaido", "kiwano", "lima_bean", "loofah", "lupin", "melon", "nasturtium", "nz_spinach", "pattypan", "peanut", "popcorn", "pumpkin", "round_courgette", "runner_bean", "spaghetti_squash", "sunflower", "sweet_corn", "watermelon", "winter_melon", "yardlong_bean"],
+ "plant_depth": {
+  "garlic": "4-5",
+  "elephant_garlic": "6-8",
+  "potato": "10",
+  "jerusalem_artichoke": "10",
+  "wild_garlic": "5",
+  "oca": "5",
+  "saffron_crocus": "10"
+ },
+ "special": {
+  "set_out": {
+   "onion": {
+    "nl": "Duw de uitjes in losse grond tot alleen het puntje nog te zien is.",
+    "en": "Push the sets into loose soil until only the tip shows.",
+    "fr": "Enfoncez les bulbilles dans une terre meuble en laissant juste dépasser la pointe.",
+    "de": "Drücke die Steckzwiebeln in lockere Erde, bis nur noch die Spitze herausschaut."
+   },
+   "shallot": {
+    "nl": "Duw de uitjes in losse grond tot alleen het puntje nog te zien is.",
+    "en": "Push the sets into loose soil until only the tip shows.",
+    "fr": "Enfoncez les bulbilles dans une terre meuble en laissant juste dépasser la pointe.",
+    "de": "Drücke die Steckzwiebeln in lockere Erde, bis nur noch die Spitze herausschaut."
+   },
+   "red_onion": {
+    "nl": "Duw de uitjes in losse grond tot alleen het puntje nog te zien is.",
+    "en": "Push the sets into loose soil until only the tip shows.",
+    "fr": "Enfoncez les bulbilles dans une terre meuble en laissant juste dépasser la pointe.",
+    "de": "Drücke die Steckzwiebeln in lockere Erde, bis nur noch die Spitze herausschaut."
+   },
+   "garlic": {
+    "nl": "Breek de bol in losse teentjes en laat het velletje eromheen zitten. De punt wijst omhoog.",
+    "en": "Break the bulb into cloves and leave the skin on. The pointed end faces up.",
+    "fr": "Séparez les gousses en gardant leur peau. La pointe se place vers le haut.",
+    "de": "Teile die Knolle in einzelne Zehen und lass die Haut dran. Die Spitze zeigt nach oben."
+   },
+   "elephant_garlic": {
+    "nl": "Breek de bol in losse teentjes en laat het velletje eromheen zitten. De punt wijst omhoog.",
+    "en": "Break the bulb into cloves and leave the skin on. The pointed end faces up.",
+    "fr": "Séparez les gousses en gardant leur peau. La pointe se place vers le haut.",
+    "de": "Teile die Knolle in einzelne Zehen und lass die Haut dran. Die Spitze zeigt nach oben."
+   },
+   "potato": {
+    "nl": "Leg ze met de scheuten omhoog en breek de scheuten niet af.",
+    "en": "Lay them with the shoots facing up and don't break the shoots.",
+    "fr": "Posez-les germes vers le haut, sans casser les germes.",
+    "de": "Lege sie mit den Trieben nach oben und brich die Triebe nicht ab."
+   }
+  },
+  "plant_out": {
+   "tomato": {
+    "nl": "Zet de plant dieper dan in de pot, tot aan de onderste blaadjes. Uit de stengel groeien dan extra wortels.",
+    "en": "Plant it deeper than in the pot, up to the lowest leaves. Extra roots will grow from the stem.",
+    "fr": "Plantez plus profond que dans le pot, jusqu'aux premières feuilles. Des racines pousseront sur la tige.",
+    "de": "Setze die Pflanze tiefer als im Topf, bis zu den untersten Blättern. Aus dem Stängel wachsen dann zusätzliche Wurzeln."
+   },
+   "leek": {
+    "nl": "Prik gaten van 15 cm diep, laat in elk gat een plantje zakken en giet er water in. Dichtgooien hoeft niet.",
+    "en": "Make holes 15 cm deep, drop a seedling in each and fill the hole with water. There is no need to fill it with soil.",
+    "fr": "Faites des trous de 15 cm, glissez un plant dans chacun et remplissez d'eau. Inutile de reboucher.",
+    "de": "Stich 15 cm tiefe Löcher, lass je ein Pflänzchen hineingleiten und gieße Wasser hinein. Zuschütten ist nicht nötig."
+   },
+   "strawberry": {
+    "nl": "Zorg dat het hart van de plant net boven de grond blijft, anders gaat het rotten.",
+    "en": "Keep the heart of the plant just above the soil, or it will rot.",
+    "fr": "Gardez le cœur de la plante juste au-dessus du sol, sinon il pourrit.",
+    "de": "Das Herz der Pflanze muss knapp über der Erde bleiben, sonst fault es."
+   },
+   "alpine_strawberry": {
+    "nl": "Zorg dat het hart van de plant net boven de grond blijft, anders gaat het rotten.",
+    "en": "Keep the heart of the plant just above the soil, or it will rot.",
+    "fr": "Gardez le cœur de la plante juste au-dessus du sol, sinon il pourrit.",
+    "de": "Das Herz der Pflanze muss knapp über der Erde bleiben, sonst fault es."
+   },
+   "musk_strawberry": {
+    "nl": "Zorg dat het hart van de plant net boven de grond blijft, anders gaat het rotten.",
+    "en": "Keep the heart of the plant just above the soil, or it will rot.",
+    "fr": "Gardez le cœur de la plante juste au-dessus du sol, sinon il pourrit.",
+    "de": "Das Herz der Pflanze muss knapp über der Erde bleiben, sonst fault es."
+   },
+   "virginia_strawberry": {
+    "nl": "Zorg dat het hart van de plant net boven de grond blijft, anders gaat het rotten.",
+    "en": "Keep the heart of the plant just above the soil, or it will rot.",
+    "fr": "Gardez le cœur de la plante juste au-dessus du sol, sinon il pourrit.",
+    "de": "Das Herz der Pflanze muss knapp über der Erde bleiben, sonst fault es."
+   },
+   "lettuce": {
+    "nl": "Plant niet te diep: het hart moet vrij blijven, anders gaat het rotten.",
+    "en": "Don't plant too deep: the heart must stay clear of the soil, or it will rot.",
+    "fr": "Ne plantez pas trop profond : le cœur doit rester dégagé, sinon il pourrit.",
+    "de": "Nicht zu tief pflanzen: Das Herz muss frei bleiben, sonst fault es."
+   },
+   "iceberg_lettuce": {
+    "nl": "Plant niet te diep: het hart moet vrij blijven, anders gaat het rotten.",
+    "en": "Don't plant too deep: the heart must stay clear of the soil, or it will rot.",
+    "fr": "Ne plantez pas trop profond : le cœur doit rester dégagé, sinon il pourrit.",
+    "de": "Nicht zu tief pflanzen: Das Herz muss frei bleiben, sonst fault es."
+   },
+   "romaine": {
+    "nl": "Plant niet te diep: het hart moet vrij blijven, anders gaat het rotten.",
+    "en": "Don't plant too deep: the heart must stay clear of the soil, or it will rot.",
+    "fr": "Ne plantez pas trop profond : le cœur doit rester dégagé, sinon il pourrit.",
+    "de": "Nicht zu tief pflanzen: Das Herz muss frei bleiben, sonst fault es."
+   },
+   "frisee": {
+    "nl": "Plant niet te diep: het hart moet vrij blijven, anders gaat het rotten.",
+    "en": "Don't plant too deep: the heart must stay clear of the soil, or it will rot.",
+    "fr": "Ne plantez pas trop profond : le cœur doit rester dégagé, sinon il pourrit.",
+    "de": "Nicht zu tief pflanzen: Das Herz muss frei bleiben, sonst fault es."
+   },
+   "endive": {
+    "nl": "Plant niet te diep: het hart moet vrij blijven, anders gaat het rotten.",
+    "en": "Don't plant too deep: the heart must stay clear of the soil, or it will rot.",
+    "fr": "Ne plantez pas trop profond : le cœur doit rester dégagé, sinon il pourrit.",
+    "de": "Nicht zu tief pflanzen: Das Herz muss frei bleiben, sonst fault es."
+   },
+   "butterhead": {
+    "nl": "Plant niet te diep: het hart moet vrij blijven, anders gaat het rotten.",
+    "en": "Don't plant too deep: the heart must stay clear of the soil, or it will rot.",
+    "fr": "Ne plantez pas trop profond : le cœur doit rester dégagé, sinon il pourrit.",
+    "de": "Nicht zu tief pflanzen: Das Herz muss frei bleiben, sonst fault es."
+   },
+   "batavia": {
+    "nl": "Plant niet te diep: het hart moet vrij blijven, anders gaat het rotten.",
+    "en": "Don't plant too deep: the heart must stay clear of the soil, or it will rot.",
+    "fr": "Ne plantez pas trop profond : le cœur doit rester dégagé, sinon il pourrit.",
+    "de": "Nicht zu tief pflanzen: Das Herz muss frei bleiben, sonst fault es."
+   },
+   "oak_leaf": {
+    "nl": "Plant niet te diep: het hart moet vrij blijven, anders gaat het rotten.",
+    "en": "Don't plant too deep: the heart must stay clear of the soil, or it will rot.",
+    "fr": "Ne plantez pas trop profond : le cœur doit rester dégagé, sinon il pourrit.",
+    "de": "Nicht zu tief pflanzen: Das Herz muss frei bleiben, sonst fault es."
+   },
+   "celeriac": {
+    "nl": "Plant niet te diep: het hart moet vrij blijven, anders gaat het rotten.",
+    "en": "Don't plant too deep: the heart must stay clear of the soil, or it will rot.",
+    "fr": "Ne plantez pas trop profond : le cœur doit rester dégagé, sinon il pourrit.",
+    "de": "Nicht zu tief pflanzen: Das Herz muss frei bleiben, sonst fault es."
+   },
+   "asparagus": {
+    "nl": "Graaf een geul van 20 cm diep, spreid de wortels uit en dek ze af met 5 cm aarde. Vul de geul in de zomer langzaam op.",
+    "en": "Dig a trench 20 cm deep, spread out the roots and cover them with 5 cm of soil. Fill the trench slowly during summer.",
+    "fr": "Creusez une tranchée de 20 cm, étalez les racines et couvrez de 5 cm de terre. Comblez peu à peu pendant l'été.",
+    "de": "Grabe einen 20 cm tiefen Graben, breite die Wurzeln aus und decke sie mit 5 cm Erde ab. Fülle den Graben im Sommer langsam auf."
+   },
+   "mint": {
+    "nl": "Zet munt liever in een pot, want in de volle grond woekert hij.",
+    "en": "Mint is better off in a pot, because it spreads everywhere in open ground.",
+    "fr": "Plantez plutôt la menthe en pot, car elle envahit la pleine terre.",
+    "de": "Pflanze Minze lieber in einen Topf, denn im Beet wuchert sie."
+   },
+   "peppermint": {
+    "nl": "Zet munt liever in een pot, want in de volle grond woekert hij.",
+    "en": "Mint is better off in a pot, because it spreads everywhere in open ground.",
+    "fr": "Plantez plutôt la menthe en pot, car elle envahit la pleine terre.",
+    "de": "Pflanze Minze lieber in einen Topf, denn im Beet wuchert sie."
+   },
+   "spearmint": {
+    "nl": "Zet munt liever in een pot, want in de volle grond woekert hij.",
+    "en": "Mint is better off in a pot, because it spreads everywhere in open ground.",
+    "fr": "Plantez plutôt la menthe en pot, car elle envahit la pleine terre.",
+    "de": "Pflanze Minze lieber in einen Topf, denn im Beet wuchert sie."
+   },
+   "moroccan_mint": {
+    "nl": "Zet munt liever in een pot, want in de volle grond woekert hij.",
+    "en": "Mint is better off in a pot, because it spreads everywhere in open ground.",
+    "fr": "Plantez plutôt la menthe en pot, car elle envahit la pleine terre.",
+    "de": "Pflanze Minze lieber in einen Topf, denn im Beet wuchert sie."
+   },
+   "apple_mint": {
+    "nl": "Zet munt liever in een pot, want in de volle grond woekert hij.",
+    "en": "Mint is better off in a pot, because it spreads everywhere in open ground.",
+    "fr": "Plantez plutôt la menthe en pot, car elle envahit la pleine terre.",
+    "de": "Pflanze Minze lieber in einen Topf, denn im Beet wuchert sie."
+   },
+   "chocolate_mint": {
+    "nl": "Zet munt liever in een pot, want in de volle grond woekert hij.",
+    "en": "Mint is better off in a pot, because it spreads everywhere in open ground.",
+    "fr": "Plantez plutôt la menthe en pot, car elle envahit la pleine terre.",
+    "de": "Pflanze Minze lieber in einen Topf, denn im Beet wuchert sie."
+   }
+  },
+  "sow_outdoors": {
+   "carrot": {
+    "nl": "Zaai meteen op de plek zelf: verplanten geeft kromme wortels.",
+    "en": "Sow where they are to grow: transplanting gives crooked roots.",
+    "fr": "Semez directement en place : le repiquage donne des racines tordues.",
+    "de": "Säe direkt an Ort und Stelle: Umpflanzen ergibt krumme Wurzeln."
+   },
+   "parsnip": {
+    "nl": "Zaai meteen op de plek zelf: verplanten geeft kromme wortels.",
+    "en": "Sow where they are to grow: transplanting gives crooked roots.",
+    "fr": "Semez directement en place : le repiquage donne des racines tordues.",
+    "de": "Säe direkt an Ort und Stelle: Umpflanzen ergibt krumme Wurzeln."
+   },
+   "hamburg_parsley": {
+    "nl": "Zaai meteen op de plek zelf: verplanten geeft kromme wortels.",
+    "en": "Sow where they are to grow: transplanting gives crooked roots.",
+    "fr": "Semez directement en place : le repiquage donne des racines tordues.",
+    "de": "Säe direkt an Ort und Stelle: Umpflanzen ergibt krumme Wurzeln."
+   },
+   "sweet_corn": {
+    "nl": "Zaai in een blok van minstens 4 rijen, niet in één lange rij. Dan bestuiven de planten elkaar.",
+    "en": "Sow in a block of at least 4 rows, not in one long row, so the plants pollinate each other.",
+    "fr": "Semez en bloc d'au moins 4 rangs, pas sur un seul long rang, pour une bonne pollinisation.",
+    "de": "Säe in einem Block von mindestens 4 Reihen, nicht in einer langen Reihe. Dann bestäuben sich die Pflanzen gegenseitig."
+   },
+   "popcorn": {
+    "nl": "Zaai in een blok van minstens 4 rijen, niet in één lange rij. Dan bestuiven de planten elkaar.",
+    "en": "Sow in a block of at least 4 rows, not in one long row, so the plants pollinate each other.",
+    "fr": "Semez en bloc d'au moins 4 rangs, pas sur un seul long rang, pour une bonne pollinisation.",
+    "de": "Säe in einem Block von mindestens 4 Reihen, nicht in einer langen Reihe. Dann bestäuben sich die Pflanzen gegenseitig."
+   }
+  },
+  "sow_indoors": {
+   "alfalfa": {
+    "nl": "Week de zaden eerst een nacht in water. Leg ze daarna dun op vochtig keukenpapier of in een kiempot. Aarde is niet nodig.",
+    "en": "Soak the seeds in water overnight first. Then spread them thinly on damp kitchen paper or in a sprouting jar. No soil needed.",
+    "fr": "Faites d'abord tremper les graines une nuit. Étalez-les ensuite sur du papier absorbant humide ou dans un germoir. Pas besoin de terre.",
+    "de": "Weiche die Samen erst über Nacht in Wasser ein. Verteile sie dann dünn auf feuchtem Küchenpapier oder im Keimglas. Erde ist nicht nötig."
+   },
+   "oca": {
+    "nl": "Leg elk knolletje in een eigen pot met potgrond, met de ogen omhoog.",
+    "en": "Put each tuber in its own pot of compost, with the eyes facing up.",
+    "fr": "Mettez chaque tubercule dans un pot de terreau, les yeux vers le haut.",
+    "de": "Lege jede Knolle in einen eigenen Topf mit Erde, die Augen nach oben."
+   }
+  }
+ },
+ "only_special": {
+  "sow_indoors": ["alfalfa", "oca"]
+ },
+ "own_depth": ["alpine_strawberry", "asparagus", "batavia", "butterhead", "celeriac", "endive", "frisee", "iceberg_lettuce", "leek", "lettuce", "musk_strawberry", "oak_leaf", "romaine", "strawberry", "tomato", "virginia_strawberry"],
+ "signs": {
+  "default": {
+   "nl": "Oogst als de plant er groot en gezond uitziet. Proef gerust: smaakt het goed, dan is het rijp.",
+   "en": "Harvest when the plant looks full-grown and healthy. Have a taste: if it is good, it is ready.",
+   "fr": "Récoltez quand la plante est bien développée. Goûtez : si c'est bon, c'est mûr.",
+   "de": "Ernte, wenn die Pflanze groß und gesund aussieht. Probier ruhig: Schmeckt es gut, ist es reif."
+  },
+  "tomato": {
+   "nl": "Rijp als de vrucht helemaal op kleur is en licht meegeeft als je knijpt. Draai hem los bij het knikje in het steeltje.",
+   "en": "Ripe when the fruit is fully coloured and gives a little when you squeeze it. Snap it off at the bend in the stalk.",
+   "fr": "Mûre quand elle est bien colorée et cède un peu sous le doigt. Détachez-la au niveau du coude du pédoncule.",
+   "de": "Reif, wenn die Frucht voll ausgefärbt ist und auf Druck leicht nachgibt. Knicke sie an der Verdickung im Stiel ab."
+  },
+  "ground_cherry": {
+   "nl": "Rijp als de lampionnetjes droog en lichtbruin zijn. Vaak vallen ze vanzelf op de grond.",
+   "en": "Ripe when the husks are dry and light brown. They often fall to the ground by themselves.",
+   "fr": "Mûrs quand les lanternes sont sèches et brun clair. Ils tombent souvent d'eux-mêmes.",
+   "de": "Reif, wenn die Hüllen trocken und hellbraun sind. Oft fallen sie von selbst herunter."
+  },
+  "cucumber": {
+   "nl": "Oogst ze jong en stevig, voordat ze geel worden. Pluk elke paar dagen, dan komen er steeds nieuwe.",
+   "en": "Pick them young and firm, before they turn yellow. Pick every few days and new ones keep coming.",
+   "fr": "Récoltez-les jeunes et fermes, avant qu'ils jaunissent. Cueillez tous les quelques jours pour en avoir toujours.",
+   "de": "Ernte sie jung und fest, bevor sie gelb werden. Pflücke alle paar Tage, dann kommen immer neue nach."
+  },
+  "courgette": {
+   "nl": "Snijd ze af als ze 15 tot 20 cm lang zijn. Kijk elke twee dagen: ze groeien heel snel.",
+   "en": "Cut them when they are 15 to 20 cm long. Check every two days: they grow very fast.",
+   "fr": "Coupez-les à 15-20 cm de long. Vérifiez tous les deux jours : elles poussent très vite.",
+   "de": "Schneide sie mit 15 bis 20 cm Länge ab. Schau alle zwei Tage nach: Sie wachsen sehr schnell."
+  },
+  "patty": {
+   "nl": "Snijd ze af als ze zo groot als een tennisbal zijn. Kijk elke twee dagen: ze groeien heel snel.",
+   "en": "Cut them when they are the size of a tennis ball. Check every two days: they grow very fast.",
+   "fr": "Coupez-les à la taille d'une balle de tennis. Vérifiez tous les deux jours : elles poussent très vite.",
+   "de": "Schneide sie in Tennisballgröße ab. Schau alle zwei Tage nach: Sie wachsen sehr schnell."
+  },
+  "pumpkin": {
+   "nl": "Rijp als het steeltje hard en kurkachtig is en je nagel niet door de schil komt. Oogst voor de eerste vorst en laat een stuk steel zitten.",
+   "en": "Ripe when the stalk is hard and corky and your nail can't dent the skin. Harvest before the first frost and leave a piece of stalk on.",
+   "fr": "Mûre quand le pédoncule est dur et liégeux et que l'ongle ne marque plus la peau. Récoltez avant les gelées avec un bout de pédoncule.",
+   "de": "Reif, wenn der Stiel hart und korkig ist und der Fingernagel die Schale nicht ritzt. Vor dem ersten Frost ernten und ein Stück Stiel dranlassen."
+  },
+  "pepper": {
+   "nl": "Je kunt ze groen oogsten, maar op kleur zijn ze zoeter of pittiger. Knip ze los met een stukje steel.",
+   "en": "You can pick them green, but once coloured they are sweeter or hotter. Snip them off with a bit of stalk.",
+   "fr": "Vous pouvez les cueillir verts, mais colorés, ils sont plus doux ou plus piquants. Coupez-les avec un bout de queue.",
+   "de": "Du kannst sie grün ernten, aber ausgefärbt sind sie süßer oder schärfer. Schneide sie mit einem Stück Stiel ab."
+  },
+  "eggplant": {
+   "nl": "Oogst als de schil strak en glanzend is. Wordt hij dof, dan is hij te oud. Knip het steeltje door.",
+   "en": "Harvest when the skin is tight and shiny. Once it turns dull it is too old. Cut the stalk.",
+   "fr": "Récoltez quand la peau est tendue et brillante. Terne, elle est trop vieille. Coupez le pédoncule.",
+   "de": "Ernte, wenn die Schale straff und glänzend ist. Wird sie matt, ist sie zu alt. Schneide den Stiel durch."
+  },
+  "head": {
+   "nl": "Oogst als de krop goed gevuld is. Snijd hem vlak boven de grond af. Schiet er een stengel uit het midden, oogst dan meteen.",
+   "en": "Harvest when the head is well filled. Cut it just above the ground. If a stem shoots up in the middle, harvest at once.",
+   "fr": "Récoltez quand la pomme est bien garnie. Coupez au ras du sol. Si une tige monte au centre, récoltez aussitôt.",
+   "de": "Ernte, wenn der Kopf gut gefüllt ist. Schneide ihn knapp über der Erde ab. Schießt in der Mitte ein Stängel hoch, ernte sofort."
+  },
+  "leaves": {
+   "nl": "Pluk de buitenste blaadjes als ze een vinger lang zijn. Laat het hart staan, dan groeit de plant door.",
+   "en": "Pick the outer leaves when they are finger-length. Leave the heart and the plant keeps growing.",
+   "fr": "Cueillez les feuilles extérieures quand elles ont la longueur d'un doigt. Laissez le cœur : la plante repousse.",
+   "de": "Pflücke die äußeren Blätter, wenn sie fingerlang sind. Lass das Herz stehen, dann wächst die Pflanze weiter."
+  },
+  "kale": {
+   "nl": "Pluk van onder naar boven een paar bladeren per plant en laat de top staan. Na een nacht vorst smaakt het zoeter.",
+   "en": "Pick a few leaves per plant from the bottom up and leave the top. After a frosty night they taste sweeter.",
+   "fr": "Cueillez quelques feuilles par plant, de bas en haut, en laissant la tête. Après une nuit de gel, elles sont plus douces.",
+   "de": "Pflücke pro Pflanze ein paar Blätter von unten nach oben und lass die Spitze stehen. Nach einer Frostnacht schmecken sie süßer."
+  },
+  "sprouts": {
+   "nl": "Pluk de spruiten van onder naar boven zodra ze stevig zijn en zo groot als een walnoot.",
+   "en": "Pick the sprouts from the bottom up once they are firm and the size of a walnut.",
+   "fr": "Cueillez les choux de bas en haut quand ils sont fermes et gros comme une noix.",
+   "de": "Pflücke die Röschen von unten nach oben, sobald sie fest und walnussgroß sind."
+  },
+  "floret": {
+   "nl": "Oogst als de knop stevig en gesloten is, voordat er bloemetjes opengaan. Snijd hem af met een stuk stengel.",
+   "en": "Harvest when the head is firm and closed, before the flowers open. Cut it with a piece of stem.",
+   "fr": "Récoltez quand la tête est ferme et serrée, avant l'ouverture des fleurs. Coupez avec un morceau de tige.",
+   "de": "Ernte, wenn der Kopf fest und geschlossen ist, bevor Blüten aufgehen. Schneide ihn mit einem Stück Stängel ab."
+  },
+  "cabbage": {
+   "nl": "Oogst als de kool stevig aanvoelt wanneer je erin knijpt. Snijd hem onderaan af.",
+   "en": "Harvest when the cabbage feels firm when you squeeze it. Cut it off at the base.",
+   "fr": "Récoltez quand le chou est ferme sous la main. Coupez-le à la base.",
+   "de": "Ernte, wenn sich der Kohl beim Drücken fest anfühlt. Schneide ihn unten ab."
+  },
+  "kohlrabi": {
+   "nl": "Oogst als de knol zo groot als een tennisbal is. Grotere knollen worden houtig.",
+   "en": "Harvest when the bulb is the size of a tennis ball. Bigger ones turn woody.",
+   "fr": "Récoltez à la taille d'une balle de tennis. Plus gros, il devient fibreux.",
+   "de": "Ernte die Knolle in Tennisballgröße. Größere werden holzig."
+  },
+  "root": {
+   "nl": "Kijk of de bovenkant van de knol boven de grond uitkomt en dik genoeg is. Oogst op tijd: te oude knollen worden houtig.",
+   "en": "See if the top of the root shows above the soil and is thick enough. Harvest in time: old roots turn woody.",
+   "fr": "Regardez si le haut de la racine dépasse et est assez gros. Récoltez à temps : trop vieille, elle devient fibreuse.",
+   "de": "Schau, ob die Knolle oben aus der Erde schaut und dick genug ist. Ernte rechtzeitig: Alte Knollen werden holzig."
+  },
+  "carrot": {
+   "nl": "Trek er één uit om te kijken of ze dik genoeg zijn. Maak de grond eerst los met een riek, dan breken ze niet.",
+   "en": "Pull one to see if they are thick enough. Loosen the soil with a fork first, so they don't break.",
+   "fr": "Arrachez-en une pour vérifier la grosseur. Ameublissez d'abord la terre à la fourche pour ne pas les casser.",
+   "de": "Zieh eine heraus und schau, ob sie dick genug ist. Lockere die Erde vorher mit der Gabel, dann brechen sie nicht."
+  },
+  "winter_root": {
+   "nl": "Rooi ze voorzichtig met een riek als het blad begint af te sterven. De meeste kunnen in de grond blijven tot je ze nodig hebt.",
+   "en": "Lift them carefully with a fork when the leaves start to die back. Most can stay in the ground until you need them.",
+   "fr": "Déterrez-les avec précaution à la fourche quand le feuillage commence à sécher. La plupart peuvent rester en terre jusqu'à l'utilisation.",
+   "de": "Hebe sie vorsichtig mit der Gabel heraus, wenn das Laub abzusterben beginnt. Die meisten können in der Erde bleiben, bis du sie brauchst."
+  },
+  "tuber": {
+   "nl": "Oogst als het loof dood is, voor de grond bevriest. Graaf ruim om de plant heen, dan raak je geen knollen.",
+   "en": "Harvest when the foliage has died, before the ground freezes. Dig wide around the plant so you don't hit the tubers.",
+   "fr": "Récoltez quand le feuillage est mort, avant que le sol gèle. Creusez large autour du pied pour ne pas abîmer les tubercules.",
+   "de": "Ernte, wenn das Laub abgestorben ist, bevor der Boden gefriert. Grabe weit um die Pflanze herum, dann triffst du keine Knollen."
+  },
+  "leek": {
+   "nl": "Oogst als de prei minstens 2 cm dik is. Steek hem los met een schep en trek hem dan eruit.",
+   "en": "Harvest when the leek is at least 2 cm thick. Loosen it with a spade and then pull it out.",
+   "fr": "Récoltez quand le poireau fait au moins 2 cm de diamètre. Décollez-le à la bêche puis tirez.",
+   "de": "Ernte, wenn der Lauch mindestens 2 cm dick ist. Lockere ihn mit dem Spaten und zieh ihn dann heraus."
+  },
+  "onion": {
+   "nl": "Oogst als het loof geel wordt en omvalt. Laat ze daarna 2 weken drogen op een luchtige, droge plek.",
+   "en": "Harvest when the leaves turn yellow and fall over. Then let them dry for 2 weeks in an airy, dry place.",
+   "fr": "Récoltez quand le feuillage jaunit et se couche. Laissez ensuite sécher 2 semaines dans un endroit sec et aéré.",
+   "de": "Ernte, wenn das Laub gelb wird und umknickt. Lass sie danach 2 Wochen an einem luftigen, trockenen Platz trocknen."
+  },
+  "garlic": {
+   "nl": "Oogst als de onderste helft van het blad geel is. Trek niet, maar steek de bollen los. Laat ze daarna 2 weken drogen.",
+   "en": "Harvest when the lower half of the leaves is yellow. Don't pull, but loosen the bulbs with a fork. Then dry them for 2 weeks.",
+   "fr": "Récoltez quand la moitié inférieure des feuilles est jaune. Ne tirez pas, soulevez les têtes à la fourche. Puis séchez 2 semaines.",
+   "de": "Ernte, wenn die untere Hälfte der Blätter gelb ist. Nicht ziehen, sondern mit der Gabel lockern. Danach 2 Wochen trocknen."
+  },
+  "spring_onion": {
+   "nl": "Oogst zodra de steeltjes zo dik als een potlood zijn.",
+   "en": "Harvest as soon as the stems are as thick as a pencil.",
+   "fr": "Récoltez dès que les tiges ont l'épaisseur d'un crayon.",
+   "de": "Ernte, sobald die Stängel bleistiftdick sind."
+  },
+  "potato": {
+   "nl": "Nieuwe aardappelen kun je rooien rond de bloei. Voor bewaren wacht je tot het loof dood is, en dan nog 2 weken. Eet geen groene aardappelen.",
+   "en": "You can lift new potatoes around flowering time. For storing, wait until the foliage has died, plus 2 weeks. Don't eat green potatoes.",
+   "fr": "Les pommes de terre nouvelles se récoltent vers la floraison. Pour les conserver, attendez que le feuillage soit mort, plus 2 semaines. Ne mangez pas celles qui sont vertes.",
+   "de": "Frühe Kartoffeln kannst du um die Blüte herum ernten. Zum Lagern wartest du, bis das Laub tot ist, und dann noch 2 Wochen. Iss keine grünen Kartoffeln."
+  },
+  "pea": {
+   "nl": "Oogst als de peulen dik en vol zijn maar nog glanzen. Pluk elke 2 à 3 dagen, dan komen er meer.",
+   "en": "Harvest when the pods are plump and full but still shiny. Pick every 2 to 3 days to get more.",
+   "fr": "Récoltez quand les cosses sont pleines mais encore brillantes. Cueillez tous les 2 à 3 jours pour en avoir plus.",
+   "de": "Ernte, wenn die Hülsen prall, aber noch glänzend sind. Pflücke alle 2 bis 3 Tage, dann kommen mehr."
+  },
+  "pod": {
+   "nl": "Oogst de peulen als ze plat zijn en de erwtjes nog klein. Pluk elke 2 à 3 dagen.",
+   "en": "Pick the pods while they are flat and the peas still small. Pick every 2 to 3 days.",
+   "fr": "Cueillez les cosses encore plates, avec des pois tout petits. Passez tous les 2 à 3 jours.",
+   "de": "Ernte die Schoten, solange sie flach und die Erbsen noch klein sind. Pflücke alle 2 bis 3 Tage."
+  },
+  "sugar_snap": {
+   "nl": "Oogst als de peulen dik en knapperig zijn. Je eet ze met peul en al. Pluk elke 2 à 3 dagen.",
+   "en": "Harvest when the pods are plump and crisp. You eat them pod and all. Pick every 2 to 3 days.",
+   "fr": "Récoltez quand les cosses sont charnues et croquantes. Elles se mangent entières. Cueillez tous les 2 à 3 jours.",
+   "de": "Ernte, wenn die Schoten dick und knackig sind. Man isst sie ganz. Pflücke alle 2 bis 3 Tage."
+  },
+  "broad_bean": {
+   "nl": "Voel aan de peul: oogst als je de bonen er duidelijk in voelt zitten.",
+   "en": "Feel the pod: harvest when you can clearly feel the beans inside.",
+   "fr": "Palpez la cosse : récoltez quand vous sentez bien les fèves.",
+   "de": "Fühl an der Hülse: Ernte, wenn du die Bohnen deutlich spürst."
+  },
+  "bean": {
+   "nl": "Pluk ze jong, voordat je de bonen door de peul heen ziet bollen. Pluk elke 2 à 3 dagen. Kook ze altijd: rauw zijn ze giftig.",
+   "en": "Pick them young, before the beans bulge through the pod. Pick every 2 to 3 days. Always cook them: raw they are poisonous.",
+   "fr": "Cueillez-les jeunes, avant que les grains gonflent la cosse. Passez tous les 2 à 3 jours. Cuisez-les toujours : crus, ils sont toxiques.",
+   "de": "Pflücke sie jung, bevor sich die Bohnen durch die Hülse abzeichnen. Alle 2 bis 3 Tage. Immer kochen: Roh sind sie giftig."
+  },
+  "corn": {
+   "nl": "Rijp als de draden bruin en droog zijn. Prik met je nagel in een korrel: komt er melkachtig vocht uit, dan is hij klaar.",
+   "en": "Ripe when the silks are brown and dry. Press a kernel with your nail: if milky juice comes out, it is ready.",
+   "fr": "Mûr quand les soies sont brunes et sèches. Piquez un grain avec l'ongle : s'il en sort un jus laiteux, c'est prêt.",
+   "de": "Reif, wenn die Fäden braun und trocken sind. Ritze ein Korn mit dem Nagel an: Kommt milchiger Saft, ist er reif."
+  },
+  "strawberry": {
+   "nl": "Pluk ze als ze helemaal rood zijn, met het kroontje eraan. Na het plukken rijpen ze niet meer na.",
+   "en": "Pick them when they are red all over, with the green cap on. They don't ripen after picking.",
+   "fr": "Cueillez-les bien rouges, avec leur collerette. Elles ne mûrissent plus après la cueillette.",
+   "de": "Pflücke sie ganz rot, mit dem grünen Kelch. Nach dem Pflücken reifen sie nicht nach."
+  },
+  "rhubarb": {
+   "nl": "Oogst pas vanaf het tweede jaar. Draai de stelen los en laat minstens de helft staan. Eet het blad niet: dat is giftig.",
+   "en": "Only harvest from the second year. Twist the stalks off and leave at least half. Don't eat the leaves: they are poisonous.",
+   "fr": "Ne récoltez qu'à partir de la deuxième année. Détachez les tiges en tournant et laissez-en au moins la moitié. Ne mangez pas les feuilles : elles sont toxiques.",
+   "de": "Ernte erst ab dem zweiten Jahr. Drehe die Stiele ab und lass mindestens die Hälfte stehen. Iss die Blätter nicht: Sie sind giftig."
+  },
+  "asparagus": {
+   "nl": "Heb geduld: oogst pas vanaf het derde jaar. Steek de stengels als ze 15 tot 20 cm boven de grond staan.",
+   "en": "Be patient: only harvest from the third year. Cut the spears when they are 15 to 20 cm above the ground.",
+   "fr": "Patience : ne récoltez qu'à partir de la troisième année. Coupez les pointes quand elles sortent de 15 à 20 cm.",
+   "de": "Hab Geduld: Ernte erst ab dem dritten Jahr. Stich die Stangen, wenn sie 15 bis 20 cm aus der Erde ragen."
+  },
+  "herb": {
+   "nl": "Knip steeds een paar takjes af en laat minstens twee derde van de plant staan. Net voor de bloei is de smaak het sterkst.",
+   "en": "Snip a few sprigs at a time and leave at least two thirds of the plant. The flavour is strongest just before flowering.",
+   "fr": "Coupez quelques brins à la fois et laissez au moins les deux tiers de la plante. L'arôme est le plus fort juste avant la floraison.",
+   "de": "Schneide immer nur ein paar Zweige ab und lass mindestens zwei Drittel der Pflanze stehen. Kurz vor der Blüte ist das Aroma am stärksten."
+  },
+  "wild_garlic": {
+   "nl": "Pluk per plant 1 of 2 bladeren, voor de bloei. Wrijf erover: ruikt het niet naar knoflook, eet het dan niet, want er bestaan giftige dubbelgangers.",
+   "en": "Pick 1 or 2 leaves per plant, before flowering. Rub them: if they don't smell of garlic, don't eat them, as there are poisonous lookalikes.",
+   "fr": "Cueillez 1 ou 2 feuilles par plante, avant la floraison. Froissez-les : sans odeur d'ail, ne les mangez pas, il existe des sosies toxiques.",
+   "de": "Pflücke pro Pflanze 1 bis 2 Blätter, vor der Blüte. Zerreibe sie: Riechen sie nicht nach Knoblauch, iss sie nicht, es gibt giftige Doppelgänger."
+  },
+  "melon": {
+   "nl": "Rijp als hij zoet ruikt en er een scheurtje bij het steeltje komt.",
+   "en": "Ripe when it smells sweet and a crack appears at the stalk.",
+   "fr": "Mûr quand il sent bon et qu'une fissure apparaît au pédoncule.",
+   "de": "Reif, wenn sie süß duftet und am Stiel ein Riss entsteht."
+  },
+  "watermelon": {
+   "nl": "Rijp als de plek waar hij op de grond ligt geel is en het rankje bij het steeltje droog is. Hij klinkt dan hol als je klopt.",
+   "en": "Ripe when the spot it lies on is yellow and the tendril at the stalk is dry. It then sounds hollow when you knock.",
+   "fr": "Mûre quand la tache au sol est jaune et que la vrille près du pédoncule est sèche. Elle sonne alors creux.",
+   "de": "Reif, wenn die Auflagestelle gelb und die Ranke am Stiel trocken ist. Beim Klopfen klingt sie dann hohl."
+  },
+  "celery": {
+   "nl": "Snijd steeds de buitenste stengels af, of oogst de hele plant als hij groot genoeg is.",
+   "en": "Cut the outer stalks as you need them, or harvest the whole plant when it is big enough.",
+   "fr": "Coupez les côtes extérieures au besoin, ou récoltez le pied entier quand il est assez gros.",
+   "de": "Schneide nach Bedarf die äußeren Stangen ab oder ernte die ganze Pflanze, wenn sie groß genug ist."
+  },
+  "fennel": {
+   "nl": "Oogst als de knol zo groot als een tennisbal is, voordat hij gaat bloeien. Snijd hem vlak boven de wortel af.",
+   "en": "Harvest when the bulb is the size of a tennis ball, before it flowers. Cut it just above the root.",
+   "fr": "Récoltez quand le bulbe a la taille d'une balle de tennis, avant la floraison. Coupez juste au-dessus de la racine.",
+   "de": "Ernte die Knolle in Tennisballgröße, bevor sie blüht. Schneide sie knapp über der Wurzel ab."
+  },
+  "chicory": {
+   "nl": "Na 3 tot 4 weken in het donker staan er witte kroppen op de wortels. Breek ze af als ze 15 cm lang zijn.",
+   "en": "After 3 to 4 weeks in the dark there are white heads on the roots. Snap them off when they are 15 cm long.",
+   "fr": "Après 3 à 4 semaines dans le noir, des chicons blancs poussent sur les racines. Cassez-les à 15 cm de long.",
+   "de": "Nach 3 bis 4 Wochen im Dunkeln sitzen weiße Sprosse auf den Wurzeln. Brich sie ab, wenn sie 15 cm lang sind."
+  },
+  "flower": {
+   "nl": "Pluk de bloemen op een droge ochtend, als ze net open zijn. Vaak plukken geeft meer bloemen.",
+   "en": "Pick the flowers on a dry morning, when they have just opened. Picking often gives more flowers.",
+   "fr": "Cueillez les fleurs par une matinée sèche, à peine ouvertes. Plus vous cueillez, plus elles fleurissent.",
+   "de": "Pflücke die Blüten an einem trockenen Morgen, wenn sie gerade offen sind. Häufiges Pflücken bringt mehr Blüten."
+  },
+  "artichoke": {
+   "nl": "Snijd de knop af als hij dik is en de schubben nog dicht zitten. Gaat hij paars bloeien, dan ben je te laat.",
+   "en": "Cut the bud when it is plump and the scales are still closed. Once it shows purple flowers you are too late.",
+   "fr": "Coupez le bouton quand il est gros et que les écailles sont encore serrées. S'il fleurit en violet, c'est trop tard.",
+   "de": "Schneide die Knospe ab, wenn sie dick ist und die Schuppen noch geschlossen sind. Blüht sie lila, ist es zu spät."
+  },
+  "cress": {
+   "nl": "Knip de plantjes vlak boven de grond af als ze zo'n 5 cm hoog zijn. Zaai elke week een beetje, dan heb je steeds verse.",
+   "en": "Snip the plants just above the soil when they are about 5 cm tall. Sow a little every week for a steady supply.",
+   "fr": "Coupez les plantules au ras du sol à 5 cm de haut environ. Semez-en un peu chaque semaine.",
+   "de": "Schneide die Pflänzchen knapp über der Erde ab, wenn sie etwa 5 cm hoch sind. Säe jede Woche ein wenig nach."
+  },
+  "alfalfa": {
+   "nl": "Klaar als de kiemen 3 tot 5 cm lang zijn. Spoel ze goed, laat ze uitlekken en bewaar ze in de koelkast.",
+   "en": "Ready when the sprouts are 3 to 5 cm long. Rinse well, drain and keep them in the fridge.",
+   "fr": "Prêt quand les germes font 3 à 5 cm. Rincez bien, égouttez et gardez au réfrigérateur.",
+   "de": "Fertig, wenn die Sprossen 3 bis 5 cm lang sind. Gut spülen, abtropfen lassen und im Kühlschrank aufbewahren."
+  },
+  "fruit": {
+   "nl": "Rijp als de vrucht helemaal op kleur is en bijna vanzelf loslaat als je hem optilt. Een jonge boom of struik geeft de eerste jaren nog weinig.",
+   "en": "Ripe when the fruit is fully coloured and comes away almost by itself when you lift it. A young tree or bush gives little in its first years.",
+   "fr": "Mûr quand le fruit est bien coloré et se détache presque seul quand on le soulève. Un jeune arbre ou arbuste produit peu les premières années.",
+   "de": "Reif, wenn die Frucht voll ausgefärbt ist und sich beim Anheben fast von selbst löst. Ein junger Baum oder Strauch trägt in den ersten Jahren noch wenig."
+  },
+  "grain": {
+   "nl": "Oogst als de zaden hard en droog zijn. Knip de halmen of zaadhoofden af op een droge dag en laat ze nadrogen.",
+   "en": "Harvest when the seeds are hard and dry. Cut the stalks or seed heads on a dry day and let them dry further.",
+   "fr": "Récoltez quand les graines sont dures et sèches. Coupez les tiges ou les têtes par temps sec et laissez sécher.",
+   "de": "Ernte, wenn die Samen hart und trocken sind. Schneide Halme oder Samenstände an einem trockenen Tag ab und lass sie nachtrocknen."
+  },
+  "dry_bean": {
+   "nl": "Laat de peulen aan de plant tot ze droog zijn en ritselen. Week de bonen voor het eten en kook ze goed gaar.",
+   "en": "Leave the pods on the plant until they are dry and rattle. Soak the beans before eating and cook them well.",
+   "fr": "Laissez les cosses sur la plante jusqu'à ce qu'elles soient sèches et bruissent. Faites tremper puis bien cuire.",
+   "de": "Lass die Hülsen an der Pflanze, bis sie trocken sind und rascheln. Vor dem Essen einweichen und gut durchkochen."
+  }
+ },
+ "sign_of": {
+  "tomato": "tomato",
+  "ground_cherry": "ground_cherry",
+  "tomatillo": "ground_cherry",
+  "cucumber": "cucumber",
+  "gherkin": "cucumber",
+  "cucamelon": "cucumber",
+  "courgette": "courgette",
+  "pattypan": "patty",
+  "round_courgette": "patty",
+  "pumpkin": "pumpkin",
+  "butternut": "pumpkin",
+  "hokkaido": "pumpkin",
+  "spaghetti_squash": "pumpkin",
+  "cushaw": "pumpkin",
+  "bell_pepper": "pepper",
+  "chili_pepper": "pepper",
+  "habanero": "pepper",
+  "aji": "pepper",
+  "rocoto": "pepper",
+  "tabasco_pepper": "pepper",
+  "eggplant": "eggplant",
+  "lettuce": "head",
+  "iceberg_lettuce": "head",
+  "romaine": "head",
+  "endive": "head",
+  "frisee": "head",
+  "radicchio": "head",
+  "chinese_cabbage": "head",
+  "pak_choi": "head",
+  "butterhead": "head",
+  "batavia": "head",
+  "escarole": "head",
+  "sugarloaf": "head",
+  "spinach": "leaves",
+  "rocket": "leaves",
+  "lambs_lettuce": "leaves",
+  "swiss_chard": "leaves",
+  "summer_purslane": "leaves",
+  "winter_purslane": "leaves",
+  "mizuna": "leaves",
+  "turnip_greens": "leaves",
+  "sorrel": "leaves",
+  "nz_spinach": "leaves",
+  "watercress": "leaves",
+  "leaf_celery": "leaves",
+  "salad_burnet": "leaves",
+  "oak_leaf": "leaves",
+  "tatsoi": "leaves",
+  "komatsuna": "leaves",
+  "wild_rocket": "leaves",
+  "mibuna": "leaves",
+  "mustard_greens": "leaves",
+  "orach": "leaves",
+  "blood_sorrel": "leaves",
+  "french_sorrel": "leaves",
+  "malabar_spinach": "leaves",
+  "kale": "kale",
+  "cavolo_nero": "kale",
+  "brussels_sprouts": "sprouts",
+  "kalettes": "sprouts",
+  "broccoli": "floret",
+  "cauliflower": "floret",
+  "romanesco": "floret",
+  "sprouting_broccoli": "floret",
+  "broccolini": "floret",
+  "cabbage": "cabbage",
+  "red_cabbage": "cabbage",
+  "savoy_cabbage": "cabbage",
+  "pointed_cabbage": "cabbage",
+  "kohlrabi": "kohlrabi",
+  "radish": "root",
+  "turnip": "root",
+  "beetroot": "root",
+  "daikon": "root",
+  "chioggia_beet": "root",
+  "black_radish": "root",
+  "carrot": "carrot",
+  "hamburg_parsley": "carrot",
+  "parsnip": "winter_root",
+  "salsify": "winter_root",
+  "celeriac": "winter_root",
+  "horseradish": "winter_root",
+  "swede": "winter_root",
+  "white_salsify": "winter_root",
+  "skirret": "winter_root",
+  "burdock": "winter_root",
+  "jerusalem_artichoke": "tuber",
+  "oca": "tuber",
+  "yacon": "tuber",
+  "crosne": "tuber",
+  "mashua": "tuber",
+  "ulluco": "tuber",
+  "sweet_potato": "tuber",
+  "leek": "leek",
+  "onion": "onion",
+  "shallot": "onion",
+  "red_onion": "onion",
+  "onion_seed": "onion",
+  "garlic": "garlic",
+  "elephant_garlic": "garlic",
+  "spring_onion": "spring_onion",
+  "welsh_onion": "spring_onion",
+  "potato": "potato",
+  "pea": "pea",
+  "marrowfat_pea": "pea",
+  "snow_pea": "pod",
+  "sugar_snap": "sugar_snap",
+  "broad_bean": "broad_bean",
+  "green_bean": "bean",
+  "runner_bean": "bean",
+  "yardlong_bean": "bean",
+  "dry_bean": "dry_bean",
+  "borlotti": "dry_bean",
+  "chickpea": "dry_bean",
+  "lentil": "dry_bean",
+  "lima_bean": "dry_bean",
+  "tepary_bean": "dry_bean",
+  "cowpea": "dry_bean",
+  "grass_pea": "dry_bean",
+  "lablab": "dry_bean",
+  "sweet_corn": "corn",
+  "strawberry": "strawberry",
+  "alpine_strawberry": "strawberry",
+  "musk_strawberry": "strawberry",
+  "virginia_strawberry": "strawberry",
+  "beach_strawberry": "strawberry",
+  "rhubarb": "rhubarb",
+  "asparagus": "asparagus",
+  "wild_garlic": "wild_garlic",
+  "melon": "melon",
+  "watermelon": "watermelon",
+  "celery": "celery",
+  "fennel": "fennel",
+  "chicory": "chicory",
+  "borage": "flower",
+  "nasturtium": "flower",
+  "chamomile": "flower",
+  "lavender": "flower",
+  "calendula": "flower",
+  "artichoke": "artichoke",
+  "cress": "cress",
+  "alfalfa": "alfalfa",
+  "popcorn": "grain"
+ }
+}
