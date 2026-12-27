@@ -54,6 +54,7 @@ from .const import (
 from .coordinator import convert_value, to_float
 from .locations import COVERED, too_cold
 from .texts import day_text
+from .who import as_caller
 
 if TYPE_CHECKING:
     from .data import MoestuinData
@@ -583,7 +584,7 @@ def async_register_checkups(hass: HomeAssistant, loaded: Callable[[], MoestuinDa
         return {"advice": advice}
 
     hass.services.async_register(
-        DOMAIN, SERVICE_ANSWER_CHECKUP, answer_checkup, schema=ANSWER_SCHEMA,
+        DOMAIN, SERVICE_ANSWER_CHECKUP, as_caller(hass, answer_checkup), schema=ANSWER_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
 

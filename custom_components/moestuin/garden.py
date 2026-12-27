@@ -39,6 +39,7 @@ from .crops import Crop, CropDatabase, Variety
 from .locations import OPEN, place_months
 from .seeds import Seed
 from .texts import month_ranges, text
+from .who import LOGGED_BY
 
 STORAGE_VERSION = 1
 STORAGE_KEY = f"{DOMAIN}.garden"
@@ -60,7 +61,7 @@ class GardenPlant:
     details: dict[str, Any] = field(default_factory=dict)
     photo_url: str | None = None
     photo_page: str | None = None
-    # Planting diary: [{"id", "date", "action", "note"}], see LOG_ACTIONS.
+    # Planting diary: [{"id", "date", "action", "note", "by"}], see LOG_ACTIONS.
     log: list[dict[str, Any]] = field(default_factory=list)
     kind: str | None = None  # seed, plant, bulb, tuber, green_manure
     family: str | None = None
@@ -123,6 +124,8 @@ class GardenPlant:
             entry["photo"] = photo
         if job:
             entry["job"] = job
+        if by := LOGGED_BY.get():
+            entry["by"] = by
         self.log.append(entry)
         self.log.sort(key=lambda item: item["date"])
         if action not in (LOG_FERTILIZE, LOG_WATER, LOG_PROBLEM, LOG_PHOTO, LOG_CHECKUP, ACTION_HARVEST, *CARE_ACTIONS) and (self.planted_on is None or day.isoformat() < self.planted_on):
