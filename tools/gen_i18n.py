@@ -1,11 +1,11 @@
-"""Build data/i18n/fr.json and de.json: the French and German texts of all data files.
+"""Build data/i18n/<language>.json: the French, German and Italian texts of all data files.
 
 The data files hold every text in Dutch and English. For the other languages the
 integration looks up the English text in these files (see i18n.py), so a new language
 does not touch the data itself.
 Run after changing data or translations: python3 tools/gen_i18n.py
 
-tools/i18n/*.txt has one text per line: English¦French¦German. aliases.txt has other names
+tools/i18n/*.txt has one text per line: English¦French¦German¦Italian. aliases.txt has other names
 to find a plant by. Texts that are made from a pattern are translated below and, for the
 varieties, in i18n_varieties.py.
 Without a translation, a text is shown in English; the script lists what is missing.
@@ -25,7 +25,7 @@ import i18n_varieties
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "i18n"
 DATA = HERE.parent / "custom_components" / "moestuin" / "data"
-LANGUAGES = ("fr", "de")
+LANGUAGES = ("fr", "de", "it")
 FILES = ("crops", "crop_tips", "expert_tips", "varieties", "tips", "pests", "microgreens", "guide", "guide_varieties", "example_gardens")
 
 # Sentences that many texts in crops.txt start with.
@@ -34,11 +34,13 @@ SHARED = {
         "Pinch out side shoots weekly and tie the stem to a cane or string.",
         "Supprimez les gourmands chaque semaine et attachez la tige à un tuteur ou une ficelle.",
         "Wöchentlich ausgeizen und den Stängel an Stab oder Schnur anbinden.",
+        "Togli le femminelle ogni settimana e lega il fusto a un tutore o a uno spago.",
     ),
     "chit": (
         "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall.",
         "Faites d'abord germer les plants 4 à 6 semaines dans un endroit clair et frais. Buttez quand le feuillage atteint 15 à 20 cm.",
         "Pflanzkartoffeln erst 4 bis 6 Wochen an einem hellen, kühlen Ort vorkeimen. Anhäufeln, wenn das Laub 15 bis 20 cm hoch ist.",
+        "Prima fai pregermogliare le patate da seme per 4-6 settimane in un posto luminoso e fresco. Rincalza quando il fogliame è alto 15-20 cm.",
     ),
 }
 
@@ -56,16 +58,22 @@ PATTERNS = [
         + f". Beim ersten echten Blatt in eigene Töpfe pikieren und mit {m['sp']} cm Abstand auspflanzen, {m['row']} cm zwischen den Reihen."
         + (f" Du kannst auch draußen säen: dann auf {m['sp']} cm vereinzeln" + (", denn ein Kopf braucht Platz" if m["head"] else "") + "."
            if m["out"] else ""),
+        lambda m: "Semina in casa in un vassoio o in vasetti" + (f", a non più di {m['deep']} cm di profondità" if m["deep"] else "")
+        + f". Ripicchetta in vasetti singoli alla prima foglia vera e trapianta a {m['sp']} cm sulla fila, {m['row']} cm tra le file."
+        + (f" Puoi anche seminare all'aperto: allora dirada a {m['sp']} cm" + (", perché un cespo ha bisogno di spazio" if m["head"] else "") + "."
+           if m["out"] else ""),
     ),
     (
         r"Sow thinly outdoors in rows (?P<row>\d+) cm apart\. Thin to (?P<sp>\d+) cm in the row once seedlings have 2 to 3 true leaves\.",
         lambda m: f"Semez clair dehors en lignes espacées de {m['row']} cm. Éclaircissez à {m['sp']} cm sur la ligne quand les plants ont 2 à 3 vraies feuilles.",
         lambda m: f"Draußen dünn in Reihen mit {m['row']} cm Abstand säen. Auf {m['sp']} cm in der Reihe vereinzeln, sobald die Pflänzchen 2 bis 3 echte Blätter haben.",
+        lambda m: f"Semina rado all'aperto in file distanti {m['row']} cm. Dirada a {m['sp']} cm sulla fila quando le piantine hanno 2-3 foglie vere.",
     ),
     (
         r"Plant, (?:don't|do not) sow: (?P<sp>\d+) cm apart in the row, (?P<row>\d+) cm between rows\. No thinning(?: needed)?\.",
         lambda m: f"À planter, pas à semer : {m['sp']} cm sur la ligne, {m['row']} cm entre les lignes. Pas d'éclaircissage.",
         lambda m: f"Stecken, nicht säen: {m['sp']} cm Abstand in der Reihe, {m['row']} cm zwischen den Reihen. Kein Vereinzeln.",
+        lambda m: f"Si pianta, non si semina: {m['sp']} cm sulla fila, {m['row']} cm tra le file. Non serve diradare.",
     ),
     (
         r"Usually bought as a young plant: no (?:sowing or )?thinning(?: needed)?\. Plant (?P<sp>\d+) cm apart, (?P<row>\d+) cm between rows\."
@@ -74,11 +82,14 @@ PATTERNS = [
         + (" Vous pouvez aussi semer vous-même, mais c'est plus long." if m["own"] else ""),
         lambda m: f"Meist als Jungpflanze gekauft: kein Vereinzeln nötig. Mit {m['sp']} cm Abstand pflanzen, {m['row']} cm zwischen den Reihen."
         + (" Selbst säen geht auch, dauert aber länger." if m["own"] else ""),
+        lambda m: f"Di solito si compra come piantina: non serve diradare. Pianta a {m['sp']} cm, {m['row']} cm tra le file."
+        + (" Puoi anche seminare da te, ma ci vuole più tempo." if m["own"] else ""),
     ),
     (
         r"Sow densely on a damp base or broadcast in the garden; no thinning needed\.",
         lambda m: "Semez serré sur un support humide ou à la volée au jardin ; pas besoin d'éclaircir.",
         lambda m: "Dicht auf feuchte Unterlage oder breitwürfig im Garten säen; kein Vereinzeln nötig.",
+        lambda m: "Semina fitto su una base umida o a spaglio nell'orto; non serve diradare.",
     ),
     (
         r"Sow thinly indoors \((?P<deep>[\d.]+) cm deep\)\. Prick out into individual pots once the first true leaf shows; "
@@ -87,18 +98,21 @@ PATTERNS = [
         f"plantez dehors à {m['low']}-{m['high']} cm de haut.",
         lambda m: f"Drinnen dünn säen ({m['deep'].replace('.', ',')} cm tief). In eigene Töpfe pikieren, sobald das erste echte Blatt da ist; "
         f"mit {m['low']} bis {m['high']} cm Höhe auspflanzen.",
+        lambda m: f"Semina rado in casa (a {m['deep'].replace('.', ',')} cm di profondità). Ripicchetta in vasetti singoli appena spunta la prima foglia vera; "
+        f"trapianta quando le piantine sono alte {m['low']}-{m['high']} cm.",
     ),
     (
         r"Sow thinly indoors \(1 cm deep\)\. Prick out into individual pots once the first true leaf shows; plant out after mid-May\.",
         lambda m: "Semez clair à l'intérieur (1 cm de profondeur). Repiquez en pots individuels dès la première vraie feuille ; plantez dehors après la mi-mai.",
         lambda m: "Drinnen dünn säen (1 cm tief). In eigene Töpfe pikieren, sobald das erste echte Blatt da ist; nach Mitte Mai auspflanzen.",
+        lambda m: "Semina rado in casa (a 1 cm di profondità). Ripicchetta in vasetti singoli appena spunta la prima foglia vera; trapianta dopo metà maggio.",
     ),
 ]
 # Names of varieties start with the crop, sometimes in a shorter form than in crops.json.
 SHORT_NAMES = {
-    "Tabasco pepper": ("Piment tabasco", "Tabasco-Chili"), "Sunroot": ("Hélianthi", "Helianthi"), "Onion": ("Oignon", "Zwiebel"),
-    "Lupin": ("Lupin", "Lupine"), "Mustard": ("Moutarde", "Senf"), "Phacelia": ("Phacélie", "Phacelia"),
-    "White mustard": ("Moutarde blanche", "Gelbsenf"),
+    "Tabasco pepper": ("Piment tabasco", "Tabasco-Chili", "Peperoncino tabasco"), "Sunroot": ("Hélianthi", "Helianthi", "Elianto tuberoso"), "Onion": ("Oignon", "Zwiebel", "Cipolla"),
+    "Lupin": ("Lupin", "Lupine", "Lupino"), "Mustard": ("Moutarde", "Senf", "Senape"), "Phacelia": ("Phacélie", "Phacelia", "Facelia"),
+    "White mustard": ("Moutarde blanche", "Gelbsenf", "Senape bianca"),
 }
 
 
@@ -107,8 +121,8 @@ def lines(name: str) -> Iterator[list[str]]:
     for line in (SRC / f"{name}.txt").read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
             parts = line.split("¦")
-            if len(parts) != 3:
-                raise ValueError(f"{name}.txt: expected 3 parts: {line}")
+            if len(parts) != len(LANGUAGES) + 1:
+                raise ValueError(f"{name}.txt: expected {len(LANGUAGES) + 1} parts: {line}")
             yield parts
 
 
@@ -125,24 +139,24 @@ def english(data: Any) -> Iterator[str]:
             yield from english(value)
 
 
-def table() -> dict[str, tuple[str, str]]:
+def table() -> dict[str, tuple[str, ...]]:
     """Return the translations written by hand."""
-    out: dict[str, tuple[str, str]] = {}
+    out: dict[str, tuple[str, ...]] = {}
     for path in sorted(SRC.glob("*.txt")):
         if path.stem == "aliases":
             continue
         for parts in lines(path.stem):
             for key, shared in SHARED.items():
                 parts = [part.replace(f"{{{key}}}", shared[index]) for index, part in enumerate(parts)]
-            source, french, german = parts
-            if out.get(source, (french, german)) != (french, german):
+            source, *translations = parts
+            if out.get(source, tuple(translations)) != tuple(translations):
                 raise ValueError(f"Two translations for: {source}")
-            out[source] = (french, german)
+            out[source] = tuple(translations)
     return out
 
 
-def translate(text: str, known: dict[str, tuple[str, str]]) -> tuple[str, str] | None:
-    """Return the French and German text, or None."""
+def translate(text: str, known: dict[str, tuple[str, ...]]) -> tuple[str, ...] | None:
+    """Return the text in the other languages, or None."""
     if text in known:
         return known[text]
     for pattern, *forms in PATTERNS:
@@ -154,7 +168,7 @@ def translate(text: str, known: dict[str, tuple[str, str]]) -> tuple[str, str] |
     return i18n_varieties.translate(text) or joined(text, known)
 
 
-def joined(text: str, known: dict[str, tuple[str, str]]) -> tuple[str, str] | None:
+def joined(text: str, known: dict[str, tuple[str, ...]]) -> tuple[str, ...] | None:
     """Translate a text of several sentences, of which some are the same for many plants."""
     if text in known:
         return known[text]
@@ -177,7 +191,7 @@ def main() -> int:
             missing.append(text)
             continue
         for language, value in zip(LANGUAGES, found, strict=True):
-            if value != text:  # the same in both languages: nothing to look up
+            if value != text:  # the same as in English: nothing to look up
                 out[language]["texts"][text] = value
     print(f"{len(texts)} texts, {len(missing)} without a translation", *missing[:20], sep="\n")
     for crop_id, *aliases in lines("aliases"):

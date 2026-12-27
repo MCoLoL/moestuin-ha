@@ -54,6 +54,18 @@ const TEXTS = {
     in_garden: "steht in deinem Garten", can_now: "kann jetzt nach draußen", from: (m) => `draußen im ${m}`, add: "Hinzufügen", added: "Hinzugefügt", add_failed: "Hinzufügen hat nicht geklappt. Bitte versuche es noch einmal.",
     count: (n) => `${n} Mal aufpassen`,
   },
+  it: {
+    title: "A che cosa fare attenzione, mese per mese", intro: "Parassiti e malattie che colpiscono le tue piante. Tocca un mese.",
+    loading: "Caricamento…", failed: "Non è stato possibile caricare parassiti e malattie.", retry: "Riprova",
+    empty: "Nei prossimi dodici mesi non ci sono ancora piante nel tuo orto. Aggiungine o crea un piano annuale per vedere a che cosa fare attenzione.",
+    quiet: "Questo mese nessun parassita o malattia nota per le tue piante. Bene!",
+    now: "Ora", active: "Attenzione adesso", active_other: "Attenzione questo mese", upcoming: "In arrivo: previeni ora", upcoming_other: "Il mese dopo: previeni ora",
+    kinds: { pest: "parassita", disease: "malattia", disorder: "problema di crescita" },
+    on: "Su", symptoms: "Come riconoscerlo", prevent: "Come prevenirlo", remedies: "Se ce l'hai", helpers: "Piante che aiutano",
+    tested: "Provato", tradition: "Tradizione degli ortolani", tradition_hint: "Gli ortolani lo fanno da sempre, ma l'effetto non è ben dimostrato.",
+    in_garden: "nel tuo orto", can_now: "ora può stare all'aperto", from: (m) => `all'aperto a ${m}`, add: "Aggiungi", added: "Aggiunta", add_failed: "Aggiunta non riuscita. Riprova.",
+    count: (n) => `${n} da tenere d'occhio`,
+  },
 };
 
 const MAX_NAMES = 4;

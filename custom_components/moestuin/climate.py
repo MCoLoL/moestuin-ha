@@ -561,24 +561,28 @@ FROST_DATES: Final[dict[str, dict[str, tuple[str, str]]]] = {
         "en": (r"\b(?:only )?after mid-May\b", "from early June"),
         "fr": (r"\baprès la mi-mai\b", "à partir du début juin"),
         "de": (r"\b(?:erst )?nach Mitte Mai\b", "ab Anfang Juni"),
+        "it": (r"\bdopo metà maggio\b", "da inizio giugno"),
     },
     WARM: {
         "nl": (r"\b(?:pas )?na half mei\b", "vanaf half maart"),
         "en": (r"\b(?:only )?after mid-May\b", "from mid-March"),
         "fr": (r"\baprès la mi-mai\b", "à partir de la mi-mars"),
         "de": (r"\b(?:erst )?nach Mitte Mai\b", "ab Mitte März"),
+        "it": (r"\bdopo metà maggio\b", "da metà marzo"),
     },
     TROPICAL: {
         "nl": (r"\b(?:pas )?na half mei\b", "in de plantmaanden"),
         "en": (r"\b(?:only )?after mid-May\b", "in the planting months"),
         "fr": (r"\baprès la mi-mai\b", "pendant les mois de plantation"),
         "de": (r"\b(?:erst )?nach Mitte Mai\b", "in den Pflanzmonaten"),
+        "it": (r"\bdopo metà maggio\b", "nei mesi di impianto"),
     },
     MILD: {
         "nl": (r"\b(?:pas )?na half mei\b", "vanaf half april"),
         "en": (r"\b(?:only )?after mid-May\b", "from mid-April"),
         "fr": (r"\baprès la mi-mai\b", "à partir de la mi-avril"),
         "de": (r"\b(?:erst )?nach Mitte Mai\b", "ab Mitte April"),
+        "it": (r"\bdopo metà maggio\b", "da metà aprile"),
     },
 }
 
@@ -595,6 +599,8 @@ SEASON_WORDS: Final[dict[str, str]] = {
     r"|hivers?|hivernal\w*|hiverne\w*|printemps|étés?|automne|jour le plus long|solstice",
     "de": r"Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember"
     r"|\w*[Ww]inter\w*|Frühjahr|Frühling|\w*[Ss]ommer\w*|Herbst|längsten Tag",
+    "it": r"gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre"
+    r"|invern\w*|primaver\w*|estat\w*|estiv\w*|autunn\w*|giorno più lungo|solstizio",
 }
 
 # Plants that need real cold in winter, and plants for which the summer in the far north is short.
@@ -617,12 +623,14 @@ NOTES: Final[dict[str, dict[str, str]]] = {
         "en": "This plant needs a cold winter and usually does poorly in this warm climate.",
         "fr": "Cette plante a besoin d'un hiver froid et réussit rarement sous ce climat chaud.",
         "de": "Diese Pflanze braucht einen kalten Winter und gedeiht in diesem warmen Klima meist schlecht.",
+        "it": "Questa pianta ha bisogno di un inverno freddo e in questo clima caldo di solito cresce male.",
     },
     "short": {
         "nl": "De zomer is hier kort: kies een vroeg ras en gebruik een kas of de warmste plek van de tuin.",
         "en": "Summer is short here: choose an early variety and use a greenhouse or the warmest spot in the garden.",
         "fr": "L'été est court ici : choisissez une variété précoce et utilisez une serre ou l'endroit le plus chaud du jardin.",
         "de": "Der Sommer ist hier kurz: Wähle eine frühe Sorte und nutze ein Gewächshaus oder den wärmsten Platz im Garten.",
+        "it": "Qui l'estate è breve: scegli una varietà precoce e usa una serra o il punto più caldo dell'orto.",
     },
 }
 

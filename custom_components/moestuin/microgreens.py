@@ -85,6 +85,14 @@ TEXTS = {
         "notify_light": "Deine Microgreens können heute ins Licht: {names}.",
         "notify_harvest": "Deine Microgreens sind erntereif: {names}.",
     },
+    "it": {
+        "sown": "Germogli seminati: {name}",
+        "light": "Metti i germogli alla luce: {name}",
+        "harvest": "Raccogli i germogli: {name}",
+        "harvested": "Germogli raccolti: {name}",
+        "notify_light": "Oggi i tuoi germogli possono andare alla luce: {names}.",
+        "notify_harvest": "I tuoi germogli sono pronti da raccogliere: {names}.",
+    },
 }
 
 

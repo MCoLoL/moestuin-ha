@@ -48,7 +48,7 @@ def test_data() -> None:
         assert all(helper["proof"] in ("tested", "tradition") for helper in item["helpers"])
 
 
-@pytest.mark.parametrize("language", ["fr", "de"])
+@pytest.mark.parametrize("language", ["fr", "de", "it"])
 def test_translated(language: str) -> None:
     """Prevention and helping plants are translated."""
     pests = Pests.load(language=language)

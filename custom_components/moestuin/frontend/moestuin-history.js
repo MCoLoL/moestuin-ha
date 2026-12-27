@@ -82,6 +82,25 @@ const TEXTS = {
     place: "Standort", change: "Standort ändern",
     source: "Berechnet für deine Gegend aus Messungen und Wettermodellen. Ein Regenmesser in deinem Garten kann etwas anderes anzeigen.", credit: "Wetterdaten von",
   },
+  it: {
+    intro: "Quanto ha fatto caldo e quanto ha piovuto dove si trova il tuo orto.",
+    loading: "Scarico il meteo degli anni passati. La prima volta ci vuole un momento…",
+    failed: "Non è stato possibile scaricare lo storico meteo. Controlla la connessione a internet.", retry: "Riprova",
+    stale: "Non è stato possibile scaricare gli ultimi giorni. Vedi i dati scaricati in precedenza.",
+    recent: "Ultimi 30 giorni", year: "Per anno", years: "Tutti gli anni",
+    previous: "Precedente", next: "Successivo", whole_year: (y) => `Tutto il ${y}`,
+    temperature: "Temperatura", temperature_help: "dalla notte media al giorno medio", temperature_day: "dalla minima alla massima", rain: "Pioggia",
+    average: (n) => `media di ${n} anni`, usually_number: (n) => `in media ${n}`, day: "di giorno", night: "di notte",
+    high: "Media di giorno", low: "Media di notte", dry: "Giorni asciutti",
+    more: (v) => `${v} più della media`, less: (v) => `${v} meno della media`, same: "circa nella media",
+    warmer: (v) => `${v} più caldo della media`, colder: (v) => `${v} più freddo della media`,
+    warmest: "Giorno più caldo", coldest: "Notte più fredda", wettest: "Giorno più piovoso", frost: "Notti con gelo",
+    last_frost: "Ultima gelata di primavera", first_frost: "Prima gelata d'autunno", usual: (d) => `di solito circa il ${d}`,
+    tap_day: "Tocca un giorno per vedere i suoi dati.", tap_month: "Tocca un mese per vedere i suoi giorni.", tap_year: "Tocca un anno per vedere i suoi mesi.",
+    so_far: "finora", table: "Mostra come tabella", period: "Periodo", unknown: "Non ci sono dati per questo periodo.",
+    place: "Posizione", change: "Cambia posizione",
+    source: "Calcolato per la tua zona da misure e modelli meteo. Un pluviometro nel tuo orto può dare valori diversi.", credit: "Dati meteo di",
+  },
 };
 
 const SETTINGS_URL = "/config/integrations/integration/moestuin";

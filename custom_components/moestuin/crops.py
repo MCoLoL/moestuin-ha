@@ -175,7 +175,7 @@ class CropDatabase:
     def load(cls, path: Path = DATA_FILE, zone: str = TEMPERATE, language: str | None = None) -> CropDatabase:
         """Load the database from disk, for a climate zone. Blocking: run it in the executor.
 
-        Dutch and English are always there; `language` adds French or German.
+        Dutch and English are always there; `language` adds one of the others.
         """
         translations = Translations.load(language) if language else None
         raw = load_data(path, translations)

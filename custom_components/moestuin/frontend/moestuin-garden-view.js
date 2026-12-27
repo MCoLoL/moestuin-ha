@@ -57,6 +57,17 @@ const TEXT = {
     planned: (d) => `ab ${d}`, grows: "wächst", ripe: "ernten", bloom: "blüht", over: "vorbei",
     early: "Anfang", half: "Mitte", late: "Ende",
   },
+  it: {
+    top: "Dall'alto", angle: "In prospettiva", view: "Vista", all: "Tutto l'orto", move: "Sposta aiuole", undo: "Annulla",
+    play: "Mostra la stagione", stop: "Ferma", today: "Oggi", moment: "Momento dell'anno", drawing: "Disegno del tuo orto",
+    pick: "Tocca un'aiuola per ingrandirla.", drag: "Trascina un'aiuola in un altro posto.", hint: "Trascina il riquadro per spostarlo, o tira il punto giallo per cambiarne le misure.",
+    empty: "Qui non c'è ancora niente.", taken: "Lì cresce già qualcosa. Il riquadro è tornato al suo posto.", noroom: "Non c'è abbastanza spazio.", full: "Non ci sta più in questa aiuola.",
+    wider: "Più largo", narrower: "Più stretto", longer: "Più lungo", shorter: "Più corto", done: "Fatto",
+    plants: (n, r) => `${n} ${n === 1 ? "pianta" : "piante"} in ${r} ${r === 1 ? "fila" : "file"}`, spacing: (a, b) => `${a} cm tra le piante, file a ${b} cm`,
+    good: (l) => `Cresce bene accanto a ${l}.`, bad: (l) => `Meglio non accanto a ${l}.`, and: "e",
+    planned: (d) => `da ${d}`, grows: "in crescita", ripe: "raccolto", bloom: "in fiore", over: "finito",
+    early: "inizio", half: "metà", late: "fine",
+  },
 };
 
 const PALETTE = {

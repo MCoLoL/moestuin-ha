@@ -55,6 +55,18 @@ const TEXTS = {
     health: "Du weißt nicht, was los ist? Mach ein Foto unter Gesundheit, dann schaut die KI es sich an.",
     done: "Fertig", failed: "Speichern hat nicht geklappt. Bitte versuche es noch einmal.", photo_failed: "Das Foto konnte nicht gespeichert werden. Bitte versuche es noch einmal.",
   },
+  it: {
+    title: "Come va il tuo orto?",
+    weather: "Maltempo", tap: "Tocca le piante danneggiate.",
+    all_good: "Sembra tutto a posto", save: (n) => `Salva i danni a ${n} ${n === 1 ? "pianta" : "piante"}`,
+    later: "Più tardi", more: (n) => `${n === 1 ? "Ancora" : "Altre"} ${n} ${n === 1 ? "domanda" : "domande"}`,
+    saved: "Salvato", great: "Ottimo! È nel tuo diario dell'orto.", safe: "Bene, nessun danno.",
+    photo: "Aggiungi foto", photo_of: (name) => `Foto di ${name}`, uploading: "Caricamento della foto…", photo_saved: "Foto aggiunta",
+    photo_hint: "Aggiungi una foto, così in seguito vedrai quanto è cresciuta la pianta.",
+    previous: (date) => `Foto precedente: ${date}`,
+    health: "Non sai che cosa c'è che non va? Scatta una foto in Salute delle piante e l'IA darà un'occhiata.",
+    done: "Fatto", failed: "Salvataggio non riuscito. Riprova.", photo_failed: "Non è stato possibile salvare la foto. Riprova.",
+  },
 };
 
 const WEATHER_STYLE = {

@@ -70,6 +70,22 @@ const TEXTS = {
     every: (d) => (d % 7 === 0 ? (d === 7 ? "jede Woche" : `alle ${d / 7} Wochen`) : `alle ${d} Tage`), and: "und",
     places: { greenhouse: "Gewächshaus", cold_frame: "Frühbeet", pot: "Topf" },
   },
+  it: {
+    intro: "Tutto quello che c'è da fare nel tuo orto, per le tue piante e il tuo clima. Tocca un mese.",
+    loading: "Caricamento del calendario…", failed: "Non è stato possibile caricare il calendario.", retry: "Riprova",
+    action_failed: "Salvataggio non riuscito. Riprova.",
+    empty: "Nel tuo orto non ci sono ancora piante. Aggiungine o crea un piano annuale per vedere che cosa fare e quando.",
+    quiet: "Un mese tranquillo, non devi fare niente.", quiet_filter: "Questo mese niente da fare di questo tipo.",
+    next: (m) => `Prossimi lavori: ${m}`,
+    now: "Ora", all: "Tutto", previous: "Mese precedente", following: "Mese successivo", overview: "Panoramica di dodici mesi",
+    short: { sow: "Semina", plant: "Trapianto", thin: "Diradare", cuttings: "Talee", water: "Acqua", feed: "Concime", care: "Lavori", harvest: "Raccolto" },
+    categories: { sow: "Semina", plant: "Trapianto", thin: "Diradare e ripicchettare", cuttings: "Talee e divisione", water: "Acqua", feed: "Concimazione", care: "Altri lavori", harvest: "Raccolto" },
+    done: "Fatto", is_done: "Fatto", due: "Da fare ora", planned: "piano annuale",
+    count: (n) => `${n} ${n === 1 ? "lavoro" : "lavori"}`,
+    spacing: (cm) => `a ${cm} cm`, litres: (l) => `circa ${l} litri per m² a settimana`,
+    every: (d) => (d % 7 === 0 ? (d === 7 ? "ogni settimana" : `ogni ${d / 7} settimane`) : `ogni ${d} giorni`), and: "e",
+    places: { greenhouse: "serra", cold_frame: "cassone freddo", pot: "vaso" },
+  },
 };
 
 const CATEGORY_STYLE = {

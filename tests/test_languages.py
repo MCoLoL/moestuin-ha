@@ -1,4 +1,4 @@
-"""Tests for French and German, next to Dutch and English."""
+"""Tests for French, German and Italian, next to Dutch and English."""
 
 from datetime import date, datetime
 import importlib.util
@@ -24,7 +24,7 @@ from custom_components.moestuin.weekly import weekly_message
 
 ROOT = Path(__file__).parent.parent
 COMPONENT = ROOT / "custom_components" / "moestuin"
-ADDED = ["fr", "de"]
+ADDED = ["fr", "de", "it"]
 DATABASES = {language: CropDatabase.load(language=language) for language in ADDED}
 
 
@@ -99,6 +99,9 @@ def test_find_in_own_language() -> None:
     assert german.find("Karotte").id == german.find("Möhre").id == "carrot"
     assert german.find("Vogerlsalat").id == "lambs_lettuce"
     assert german.find_variety("Tomate 'Ochsenherz'").id == german.find_variety("Oxheart").id
+    italian = DATABASES["it"]
+    assert italian.find("Pomodori").id == "tomato"
+    assert italian.find("Bietole").id == "swiss_chard"
     for language, db in DATABASES.items():
         for crop in db.all_crops:
             assert db.find(crop.name(language)) is crop, (language, crop.id)
@@ -130,16 +133,17 @@ def test_guide(language: str) -> None:
     [
         ("fr", "à partir du début juin", "à partir de la mi-avril"),
         ("de", "ab Anfang Juni", "ab Mitte April"),
+        ("it", "da inizio giugno", "da metà aprile"),
     ],
 )
 def test_frost_dates(language: str, cool: str, mild: str) -> None:
-    """The frost date in the advice follows the climate in French and German too."""
+    """The frost date in the advice follows the climate in every language."""
     count = 0
     for zone, wanted in ((COOL, cool), (MILD, mild)):
         db = CropDatabase.load(zone=zone, language=language)
         for item in (*db.crops, *db.varieties):
             for tip in item.tips.values():
-                assert "mi-mai" not in tip[language] and "Mitte Mai" not in tip[language], item.id
+                assert "mi-mai" not in tip[language] and "Mitte Mai" not in tip[language] and "metà maggio" not in tip[language], item.id
                 count += wanted in tip[language]
     assert count > 4
 
@@ -147,7 +151,7 @@ def test_frost_dates(language: str, cool: str, mild: str) -> None:
 @pytest.mark.parametrize("language", ADDED)
 def test_day(language: str) -> None:
     """Dates are written as people in the country do."""
-    assert texts.day_text(date(2027, 5, 3), language) == {"fr": "3 mai", "de": "3. Mai"}[language]
+    assert texts.day_text(date(2027, 5, 3), language) == {"fr": "3 mai", "de": "3. Mai", "it": "3 maggio"}[language]
 
 
 @pytest.mark.parametrize("language", ADDED)
@@ -158,7 +162,7 @@ async def test_garden(hass, aioclient_mock, entry, language: str) -> None:
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
     data = entry.runtime_data
-    name = {"fr": "Carotte", "de": "Möhre"}[language]
+    name = {"fr": "Carotte", "de": "Möhre", "it": "Carota"}[language]
     response = await hass.services.async_call(
         "moestuin", "add_plant", {"crop": name}, blocking=True, return_response=True
     )
@@ -168,7 +172,7 @@ async def test_garden(hass, aioclient_mock, entry, language: str) -> None:
     assert plant.tips(language)["care"] == data.crops.get("carrot").tips["care"][language]
     assert texts.TEXTS[language]["label.sun"] in plant.describe(language, "open")
     message = weekly_message(data, datetime(2027, 5, 15, 8))
-    assert {"fr": "À semer", "de": "säen"}[language] in message
+    assert {"fr": "À semer", "de": "säen", "it": "seminare"}[language] in message
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs Node.js")

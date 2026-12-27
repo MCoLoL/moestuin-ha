@@ -29,6 +29,8 @@ TITLES = {
            "Repères en mois entiers. Tenez toujours compte de la météo et des dernières gelées chez vous."),
     "de": ("Aussaat-, Pflanz- und Erntekalender nach Region", "Pflanze",
            "Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost in deinem Garten."),
+    "it": ("Calendario di semina, trapianto e raccolto per zona", "Coltura",
+           "Indicazioni in mesi interi. Guarda sempre il meteo e l'ultima gelata nel tuo orto."),
 }
 
 

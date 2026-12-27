@@ -132,7 +132,7 @@ You need Home Assistant 2026.11 or newer, with a GitHub account connected in the
 
    Or go to **Settings → Marketplace**, select *Add from link* and paste `https://github.com/dominiquedecaluwe2328/moestuin-ha`.
 2. Select **Harvestino** in the list, install it and restart Home Assistant. Then go to **Settings → Devices & services → Add integration → Harvestino**.
-3. Choose your language (Dutch, English, French or German) and check your garden location. You can change the location later in the settings.
+3. Choose your language (Dutch, English, French, German or Italian) and check your garden location. You can change the location later in the settings.
 
 ### Talk to your garden
 

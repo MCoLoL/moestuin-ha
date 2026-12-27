@@ -104,6 +104,7 @@ class MoestuinPanel extends HTMLElement {
       en: { garden: "My garden", activities: "Activities", examples: "Example gardens", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history" },
       fr: { garden: "Mon potager", activities: "Activités", examples: "Potagers modèles", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo" },
       de: { garden: "Mein Garten", activities: "Aktivitäten", examples: "Beispielgärten", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick" },
+      it: { garden: "Il mio orto", activities: "Attività", examples: "Orti di esempio", microgreens: "Germogli", guide: "Enciclopedia", weather: "Storico meteo" },
     };
     const words = names[lang] || names.en;
     this.shadowRoot.innerHTML = `

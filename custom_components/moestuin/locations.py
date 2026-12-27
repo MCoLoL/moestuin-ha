@@ -107,6 +107,22 @@ TEXTS: Final[dict[str, dict[str, str]]] = {
         "month.greenhouse": "In deinem Gewächshaus kannst du schon säen oder pflanzen: {crops}.",
         "month.cold_frame": "In deinem Frühbeet kannst du schon säen oder pflanzen: {crops}.",
     },
+    "it": {
+        "name.greenhouse": "Serra",
+        "name.cold_frame": "Cassone freddo",
+        "name.pot": "Vaso",
+        "in.greenhouse": "in serra",
+        "in.cold_frame": "nel cassone freddo",
+        "for.greenhouse": "per la serra",
+        "for.cold_frame": "per il cassone freddo",
+        "frost": "Possibile gelata ({temp}°C, {day}).",
+        "cold": "Notte fredda in arrivo ({temp}°C, {day}), senza gelo.",
+        "advice.greenhouse": "In serra: metti il tessuto non tessuto sopra {crops} e di notte tieni chiuso.",
+        "advice.cold_frame": "Nel cassone freddo: tieni chiuso il coperchio e coprilo con una coperta o pluriball per {crops}.",
+        "advice.pot": "In vaso: porta dentro {crops}, oppure avvicinali al muro di casa con pluriball intorno al vaso.",
+        "month.greenhouse": "Nella tua serra puoi già seminare o piantare: {crops}.",
+        "month.cold_frame": "Nel tuo cassone freddo puoi già seminare o piantare: {crops}.",
+    },
 }
 
 

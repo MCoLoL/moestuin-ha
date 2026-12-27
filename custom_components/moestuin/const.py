@@ -29,7 +29,7 @@ CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 CONF_NOTIFY_MICROGREENS: Final = "notify_microgreens"
 CONF_NOTIFY_CHECKUPS: Final = "notify_checkups"
 
-LANGUAGES: Final = ["nl", "en", "fr", "de"]
+LANGUAGES: Final = ["nl", "en", "fr", "de", "it"]
 DEFAULT_LANGUAGE: Final = "nl"
 DEFAULT_NOTIFY_TIME: Final = "08:00:00"
 

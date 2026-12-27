@@ -1,41 +1,41 @@
-# Other names people use, so a plant is found by them as well. Crop id¦French¦German, separated by ;
-tomato¦Tomates¦Tomaten;Paradeiser
-cucumber¦Concombres¦Salatgurke;Schlangengurke;Gurken
-courgette¦Courgettes¦Courgette;Zucchetti
-pumpkin¦Citrouille;Courge¦Speisekürbis
-bell_pepper¦Poivrons¦Gemüsepaprika
-chili_pepper¦Piments¦Peperoni;Chilischote
-eggplant¦Aubergines¦Melanzani;Melanzane
-lettuce¦Salade;Laitues¦Blattsalat;Gartensalat
-lambs_lettuce¦Doucette¦Rapunzel;Vogerlsalat;Nüsslisalat;Ackersalat
-kale¦Kale;Chou kale¦Braunkohl;Federkohl
-brussels_sprouts¦Choux de Bruxelles¦Kohlsprossen;Sprossenkohl
-cauliflower¦Choux-fleurs¦Karfiol
-cabbage¦Chou;Chou cabus¦Weißkraut;Kabis
-radish¦Radis rose¦Radies
-carrot¦Carottes¦Möhren;Karotte;Karotten;Mohrrübe;Rüebli
-beetroot¦Betterave rouge¦Rote Rübe;Rande;Rote Beete
-celeriac¦Céleri rave¦Sellerie;Zeller
-leek¦Poireaux¦Porree
-onion¦Oignon;Oignons¦Zwiebel;Zwiebeln;Steckzwiebeln
-potato¦Pommes de terre;Patate¦Kartoffeln;Erdapfel;Erdäpfel
-pea¦Petits pois;Pois¦Erbsen
-snow_pea¦Pois gourmand;Pois gourmands¦Zuckerschote;Kefe
-broad_bean¦Fèves¦Ackerbohne;Puffbohne;Saubohne
-green_bean¦Haricot nain;Haricots verts¦Buschbohnen;Bohne;Grüne Bohne;Fisole
-runner_bean¦Haricot grimpant¦Stangenbohnen;Feuerbohne;Käferbohne
-sweet_corn¦Maïs¦Mais;Süßmais;Kukuruz
-strawberry¦Fraises;Fraisier¦Erdbeeren
-swiss_chard¦Bette;Poirée¦Krautstiel
-chicory¦Endive;Endives;Chicon;Witloof¦Chicoree
-rocket¦Rucola¦Rauke;Salatrauke
-red_cabbage¦¦Blaukraut;Rotkraut
-savoy_cabbage¦Chou frisé de Milan¦Wirz
-fennel¦Fenouil¦Fenchel
-ground_cherry¦Coqueret du Pérou¦Andenbeere;Kapstachelbeere
-parsley¦Persil frisé¦Peterli;Petersil
-winter_purslane¦Claytone de Cuba¦Postelein;Tellerkraut
-jerusalem_artichoke¦Topinambours¦Erdartischocke;Rosskartoffel
-horseradish¦¦Kren
-spring_onion¦Cébette¦Lauchzwiebel;Jungzwiebel
-savory¦Sarriette¦
+# Other names people use, so a plant is found by them as well. Crop id¦French¦German¦Italian, separated by ;
+tomato¦Tomates¦Tomaten;Paradeiser¦Pomodori
+cucumber¦Concombres¦Salatgurke;Schlangengurke;Gurken¦Cetrioli
+courgette¦Courgettes¦Courgette;Zucchetti¦Zucchine;Zucchino
+pumpkin¦Citrouille;Courge¦Speisekürbis¦Zucche
+bell_pepper¦Poivrons¦Gemüsepaprika¦Peperoni
+chili_pepper¦Piments¦Peperoni;Chilischote¦Peperoncini;Peperoncino piccante
+eggplant¦Aubergines¦Melanzani;Melanzane¦Melanzane
+lettuce¦Salade;Laitues¦Blattsalat;Gartensalat¦Insalata;Lattughe
+lambs_lettuce¦Doucette¦Rapunzel;Vogerlsalat;Nüsslisalat;Ackersalat¦Songino;Soncino;Valeriana;Gallinella
+kale¦Kale;Chou kale¦Braunkohl;Federkohl¦Kale
+brussels_sprouts¦Choux de Bruxelles¦Kohlsprossen;Sprossenkohl¦Cavolini;Cavoletti di Bruxelles;Cavolini di Bruxelles
+cauliflower¦Choux-fleurs¦Karfiol¦Cavolfiori
+cabbage¦Chou;Chou cabus¦Weißkraut;Kabis¦Cavolo;Cavolo bianco;Cappuccio
+radish¦Radis rose¦Radies¦Ravanelli
+carrot¦Carottes¦Möhren;Karotte;Karotten;Mohrrübe;Rüebli¦Carote
+beetroot¦Betterave rouge¦Rote Rübe;Rande;Rote Beete¦Barbabietole;Rapa rossa;Barbabietola rossa
+celeriac¦Céleri rave¦Sellerie;Zeller¦Sedano di Verona
+leek¦Poireaux¦Porree¦Porri
+onion¦Oignon;Oignons¦Zwiebel;Zwiebeln;Steckzwiebeln¦Cipolla;Cipolle
+potato¦Pommes de terre;Patate¦Kartoffeln;Erdapfel;Erdäpfel¦Patate
+pea¦Petits pois;Pois¦Erbsen¦Piselli
+snow_pea¦Pois gourmand;Pois gourmands¦Zuckerschote;Kefe¦Taccole;Piattoni;Pisello mangiatutto
+broad_bean¦Fèves¦Ackerbohne;Puffbohne;Saubohne¦Fave
+green_bean¦Haricot nain;Haricots verts¦Buschbohnen;Bohne;Grüne Bohne;Fisole¦Fagiolino;Fagiolini;Cornetti;Fagiolino nano
+runner_bean¦Haricot grimpant¦Stangenbohnen;Feuerbohne;Käferbohne¦Fagiolo rampicante;Fagiolini rampicanti
+sweet_corn¦Maïs¦Mais;Süßmais;Kukuruz¦Mais;Granoturco
+strawberry¦Fraises;Fraisier¦Erdbeeren¦Fragole
+swiss_chard¦Bette;Poirée¦Krautstiel¦Bietole;Bieta;Coste;Erbette
+chicory¦Endive;Endives;Chicon;Witloof¦Chicoree¦Insalata belga;Indivia belga
+rocket¦Rucola¦Rauke;Salatrauke¦Ruchetta
+red_cabbage¦¦Blaukraut;Rotkraut¦Cavolo cappuccio rosso
+savoy_cabbage¦Chou frisé de Milan¦Wirz¦Cavolo verza;Verze
+fennel¦Fenouil¦Fenchel¦Finocchi
+ground_cherry¦Coqueret du Pérou¦Andenbeere;Kapstachelbeere¦Alchechengi peruviano;Uciuva
+parsley¦Persil frisé¦Peterli;Petersil¦Prezzemolo riccio
+winter_purslane¦Claytone de Cuba¦Postelein;Tellerkraut¦Claytonia;Porcellana invernale
+jerusalem_artichoke¦Topinambours¦Erdartischocke;Rosskartoffel¦Topinambour;Carciofo di Gerusalemme
+horseradish¦¦Kren¦Barbaforte;Cren
+spring_onion¦Cébette¦Lauchzwiebel;Jungzwiebel¦Cipollotti;Cipolla fresca
+savory¦Sarriette¦¦Santoreggia

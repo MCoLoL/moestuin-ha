@@ -136,6 +136,7 @@ def test_microgreen_pictures_exist() -> None:
         ("en-GB", ["My garden", "Activities", "Example gardens", "Microgreens", "Plant guide", "Weather history"]),
         ("fr", ["Mon potager", "Activités", "Potagers modèles", "Micropousses", "Encyclopédie", "Historique météo"]),
         ("de", ["Mein Garten", "Aktivitäten", "Beispielgärten", "Microgreens", "Lexikon", "Wetterrückblick"]),
+        ("it", ["Il mio orto", "Attività", "Orti di esempio", "Germogli", "Enciclopedia", "Storico meteo"]),
         ("es", ["My garden", "Activities", "Example gardens", "Microgreens", "Plant guide", "Weather history"]),
     ],
 )

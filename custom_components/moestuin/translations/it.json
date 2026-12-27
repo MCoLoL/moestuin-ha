@@ -1,0 +1,964 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Harvestino è già configurato."
+    },
+    "step": {
+      "user": {
+        "title": "Configura il tuo orto",
+        "description": "Scegli la lingua, la posizione dell'orto e la fonte meteo. Notifiche e IA si possono impostare anche dopo.",
+        "data": {
+          "language": "Lingua",
+          "location": "Posizione dell'orto",
+          "climate": "Clima",
+          "weather_entity": "Fonte meteo",
+          "ai_task_entity": "IA per i dati delle piante",
+          "notify_service": "Invia le notifiche a",
+          "notify_weekly": "Riepilogo del fine settimana il sabato mattina",
+          "notify_frost": "Avvisa in caso di gelo notturno",
+          "notify_water": "Avvisa in caso di tempo asciutto",
+          "notify_monthly": "Riepilogo mensile il giorno 1 (senza riepilogo del fine settimana)",
+          "notify_fertilize": "Avvisa quando è ora di concimare",
+          "notify_microgreens": "Avvisa quando i germogli vanno alla luce o sono pronti",
+          "notify_checkups": "Chiedi come vanno le piante, anche dopo il maltempo",
+          "notify_time": "Ora delle notifiche",
+          "sidebar": "Mostra Harvestino nella barra laterale",
+          "shop_links": "Mostra i link ai negozi di semi"
+        },
+        "data_description": {
+          "language": "Lingua per i nomi delle colture, i consigli e le notifiche.",
+          "location": "Di norma è la posizione di casa impostata in Home Assistant.",
+          "climate": "Stabilisce quando puoi seminare, piantare e raccogliere. Automatico guarda la posizione e l'altitudine del tuo orto.",
+          "weather_entity": "Il meteo del tuo posto, per esempio di Met.no.",
+          "ai_task_entity": "Completa i dati delle piante che non sono nell'elenco incluso. Lascia vuoto per usare l'IA predefinita di Home Assistant.",
+          "notify_service": "Per esempio l'app Home Assistant sul telefono. Lascia vuoto per disattivare le notifiche.",
+          "sidebar": "Aggiunge Harvestino al menu di Home Assistant.",
+          "shop_links": "Mostra accanto alle colture un link per comprare i semi. Chi sviluppa Harvestino può ricevere una piccola commissione da questi link, senza costi in più per te.",
+          "notify_weekly": "Un solo messaggio con quello che puoi fare nel fine settimana, in base al meteo. Sostituisce i messaggi separati per annaffiatura, concimazione e riepilogo mensile. Negli altri giorni vengono segnalati solo il gelo vero e la siccità con il caldo.",
+          "notify_time": "Vale anche per il riepilogo del sabato. Scegli un'ora del mattino.",
+          "notify_checkups": "Il sabato fa domande su germinazione, attecchimento e crescita. Dopo pioggia forte, vento forte, grandine, gran caldo o gelo, Harvestino chiede il mattino dopo se ci sono danni."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impostazioni dell'orto",
+        "data": {
+          "language": "Lingua",
+          "location": "Posizione dell'orto",
+          "climate": "Clima",
+          "weather_entity": "Fonte meteo",
+          "ai_task_entity": "IA per i dati delle piante",
+          "notify_service": "Invia le notifiche a",
+          "notify_weekly": "Riepilogo del fine settimana il sabato mattina",
+          "notify_frost": "Avvisa in caso di gelo notturno",
+          "notify_water": "Avvisa in caso di tempo asciutto",
+          "notify_monthly": "Riepilogo mensile il giorno 1 (senza riepilogo del fine settimana)",
+          "notify_fertilize": "Avvisa quando è ora di concimare",
+          "notify_microgreens": "Avvisa quando i germogli vanno alla luce o sono pronti",
+          "notify_checkups": "Chiedi come vanno le piante, anche dopo il maltempo",
+          "notify_time": "Ora delle notifiche",
+          "sidebar": "Mostra Harvestino nella barra laterale",
+          "shop_links": "Mostra i link ai negozi di semi",
+          "share_new_plants": "Condividi le piante nuove per l'elenco delle colture"
+        },
+        "data_description": {
+          "language": "Lingua per i nomi delle colture, i consigli e le notifiche.",
+          "location": "Usata per il clima e per lo storico meteo.",
+          "climate": "Stabilisce quando puoi seminare, piantare e raccogliere. Automatico guarda la posizione e l'altitudine del tuo orto.",
+          "weather_entity": "Il meteo del tuo posto, per esempio di Met.no.",
+          "ai_task_entity": "Completa i dati delle piante che non sono nell'elenco incluso. Lascia vuoto per usare l'IA predefinita di Home Assistant.",
+          "notify_service": "Per esempio l'app Home Assistant sul telefono. Lascia vuoto per disattivare le notifiche.",
+          "sidebar": "Aggiunge Harvestino al menu di Home Assistant.",
+          "shop_links": "Mostra accanto alle colture un link per comprare i semi. Chi sviluppa Harvestino può ricevere una piccola commissione da questi link, senza costi in più per te.",
+          "share_new_plants": "Invia agli autori di Harvestino il nome e i dati di coltivazione completati dall'IA delle piante che non sono nell'elenco, così possono aggiungerle in una versione futura. Non viene inviato niente su di te o sul tuo orto.",
+          "notify_weekly": "Un solo messaggio con quello che puoi fare nel fine settimana, in base al meteo. Sostituisce i messaggi separati per annaffiatura, concimazione e riepilogo mensile. Negli altri giorni vengono segnalati solo il gelo vero e la siccità con il caldo.",
+          "notify_time": "Vale anche per il riepilogo del sabato. Scegli un'ora del mattino.",
+          "notify_checkups": "Il sabato fa domande su germinazione, attecchimento e crescita. Dopo pioggia forte, vento forte, grandine, gran caldo o gelo, Harvestino chiede il mattino dopo se ci sono danni."
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "nl": "Nederlands",
+        "en": "English",
+        "fr": "Français",
+        "de": "Deutsch",
+        "it": "Italiano"
+      }
+    },
+    "climate": {
+      "options": {
+        "auto": "Automatico, dalla tua posizione",
+        "temperate": "Europa occidentale, oceanico (Paesi Bassi, Belgio, Inghilterra, Irlanda, gran parte della Francia; costa nord-ovest degli USA)",
+        "continental": "Europa centrale, continentale (est e sud della Germania, Polonia, Austria; nord-est e Midwest degli USA, sud di Ontario e Québec)",
+        "cool": "Nord Europa, fresco (Scozia, Danimarca, sud di Norvegia e Svezia, zone in quota; Canada atlantico)",
+        "nordic": "Estremo nord, estate breve (nord della Scandinavia, Finlandia, Islanda; praterie canadesi, Alaska)",
+        "mild": "Sud Europa, mite (sud della Francia, Italia, costa spagnola; interno del sud-est degli USA, California centrale)",
+        "warm": "Estremo sud, quasi senza gelo (Andalusia, Algarve, Sicilia, Creta; costa del Golfo, gran parte della Florida, California del sud)",
+        "tropical": "Senza gelo, tropicale (sud della Florida, Hawaii)"
+      }
+    },
+    "crop": {
+      "options": {
+        "tomato": "Pomodoro",
+        "cucumber": "Cetriolo",
+        "courgette": "Zucchina",
+        "pumpkin": "Zucca",
+        "bell_pepper": "Peperone",
+        "chili_pepper": "Peperoncino",
+        "eggplant": "Melanzana",
+        "lettuce": "Lattuga",
+        "endive": "Indivia",
+        "spinach": "Spinacio",
+        "rocket": "Rucola",
+        "lambs_lettuce": "Valerianella",
+        "swiss_chard": "Bietola",
+        "kale": "Cavolo riccio",
+        "brussels_sprouts": "Cavolini di Bruxelles",
+        "broccoli": "Broccolo",
+        "cauliflower": "Cavolfiore",
+        "cabbage": "Cavolo cappuccio",
+        "kohlrabi": "Cavolo rapa",
+        "radish": "Ravanello",
+        "carrot": "Carota",
+        "beetroot": "Barbabietola",
+        "parsnip": "Pastinaca",
+        "celeriac": "Sedano rapa",
+        "leek": "Porro",
+        "onion": "Cipolla (bulbilli)",
+        "shallot": "Scalogno",
+        "garlic": "Aglio",
+        "potato": "Patata",
+        "pea": "Pisello",
+        "snow_pea": "Taccola",
+        "broad_bean": "Fava",
+        "green_bean": "Fagiolino",
+        "runner_bean": "Fagiolo rampicante",
+        "sweet_corn": "Mais dolce",
+        "strawberry": "Fragola",
+        "rhubarb": "Rabarbaro",
+        "asparagus": "Asparago",
+        "basil": "Basilico",
+        "parsley": "Prezzemolo",
+        "chives": "Erba cipollina",
+        "dill": "Aneto",
+        "coriander": "Coriandolo",
+        "thyme": "Timo",
+        "gherkin": "Cetriolino",
+        "melon": "Melone",
+        "ground_cherry": "Alchechengi",
+        "summer_purslane": "Portulaca estiva",
+        "winter_purslane": "Portulaca invernale",
+        "turnip": "Rapa",
+        "salsify": "Scorzonera",
+        "celery": "Sedano",
+        "leaf_celery": "Sedano da foglia",
+        "cress": "Crescione inglese",
+        "alfalfa": "Germogli di erba medica",
+        "fennel": "Finocchio",
+        "chicory": "Cicoria belga",
+        "red_cabbage": "Cavolo rosso",
+        "savoy_cabbage": "Verza",
+        "chinese_cabbage": "Cavolo cinese",
+        "onion_seed": "Cipolla (da seme)",
+        "spring_onion": "Cipollotto",
+        "chervil": "Cerfoglio",
+        "oregano": "Origano",
+        "sage": "Salvia",
+        "rosemary": "Rosmarino",
+        "mint": "Menta",
+        "mustard": "Senape bianca (sovescio)",
+        "phacelia": "Facelia (sovescio)",
+        "lovage": "Levistico",
+        "tarragon": "Dragoncello",
+        "lemon_balm": "Melissa",
+        "savory": "Santoreggia",
+        "marjoram": "Maggiorana",
+        "bay_laurel": "Alloro",
+        "sorrel": "Acetosa",
+        "borage": "Borragine",
+        "nasturtium": "Nasturzio",
+        "chamomile": "Camomilla",
+        "lemongrass": "Citronella",
+        "lavender": "Lavanda",
+        "garlic_chives": "Aglio cinese",
+        "stevia": "Stevia",
+        "calendula": "Calendula",
+        "artichoke": "Carciofo",
+        "jerusalem_artichoke": "Topinambur",
+        "romanesco": "Broccolo romanesco",
+        "pak_choi": "Pak choi",
+        "pointed_cabbage": "Cavolo cuore di bue",
+        "cavolo_nero": "Cavolo nero",
+        "turnip_greens": "Foglie di rapa",
+        "romaine": "Lattuga romana",
+        "daikon": "Daikon",
+        "hamburg_parsley": "Prezzemolo da radice",
+        "marrowfat_pea": "Pisello da secco",
+        "watermelon": "Anguria",
+        "mizuna": "Mizuna",
+        "horseradish": "Rafano",
+        "oca": "Oca",
+        "radicchio": "Radicchio",
+        "nz_spinach": "Spinacio della Nuova Zelanda",
+        "red_onion": "Cipolla rossa",
+        "salad_burnet": "Pimpinella",
+        "hyssop": "Issopo",
+        "watercress": "Crescione d'acqua",
+        "shiso": "Shiso",
+        "lemon_verbena": "Erba luigia",
+        "curry_plant": "Elicriso",
+        "wild_garlic": "Aglio orsino"
+      }
+    },
+    "log_action": {
+      "options": {
+        "sow_indoors": "Semina in casa",
+        "sow_outdoors": "Semina all'aperto",
+        "plant_out": "Trapianto",
+        "set_out": "Messa a dimora",
+        "fertilize": "Concimazione",
+        "water": "Annaffiatura",
+        "problem": "Problema notato",
+        "photo": "Foto",
+        "prick_out": "Ripicchettamento",
+        "thin": "Diradamento",
+        "cuttings": "Talee",
+        "care": "Cura",
+        "harvest": "Raccolto"
+      }
+    },
+    "verdict": {
+      "options": {
+        "repeat": "Di nuovo",
+        "maybe": "Forse",
+        "avoid": "Mai più"
+      }
+    },
+    "unit": {
+      "options": {
+        "kg": "kg",
+        "g": "grammi",
+        "pieces": "pezzi",
+        "bunches": "mazzi"
+      }
+    },
+    "bed_location": {
+      "options": {
+        "open": "Piena terra",
+        "greenhouse": "Serra",
+        "cold_frame": "Cassone freddo",
+        "pot": "Vaso"
+      }
+    },
+    "wizard_place": {
+      "options": {
+        "garden": "Orto",
+        "raised": "Cassoni rialzati",
+        "balcony": "Balcone o terrazzo"
+      }
+    },
+    "wizard_size": {
+      "options": {
+        "small": "Piccolo",
+        "medium": "Medio",
+        "large": "Grande"
+      }
+    },
+    "wizard_soil": {
+      "options": {
+        "sand": "Sabbia",
+        "clay": "Argilla",
+        "loam": "Medio impasto",
+        "peat": "Torba",
+        "unknown": "Non lo so"
+      }
+    },
+    "wizard_sun": {
+      "options": {
+        "full_sun": "Pieno sole",
+        "partial_shade": "Mezz'ombra",
+        "shade": "Ombra"
+      }
+    },
+    "wizard_experience": {
+      "options": {
+        "beginner": "Principiante",
+        "experienced": "Esperto"
+      }
+    },
+    "wizard_foods": {
+      "options": {
+        "salad": "Insalate",
+        "fruiting": "Ortaggi da frutto",
+        "roots": "Radici e patate",
+        "legumes": "Fagioli e piselli",
+        "cabbages": "Cavoli",
+        "leafy": "Verdure a foglia",
+        "onions": "Cipolle, porri e aglio",
+        "herbs": "Erbe aromatiche",
+        "fruit": "Frutta"
+      }
+    },
+    "microgreen": {
+      "options": {
+        "cress": "Crescione inglese",
+        "radish": "Ravanello",
+        "daikon": "Daikon",
+        "broccoli": "Broccolo",
+        "red_cabbage": "Cavolo rosso",
+        "kohlrabi": "Cavolo rapa viola",
+        "mustard": "Senape",
+        "rocket": "Rucola",
+        "mizuna": "Mizuna",
+        "pea": "Germogli di pisello",
+        "sunflower": "Girasole",
+        "alfalfa": "Erba medica (alfalfa)",
+        "red_clover": "Trifoglio rosso",
+        "fenugreek": "Fieno greco",
+        "lentil": "Lenticchie",
+        "mung_bean": "Germogli di soia (fagiolo mungo)",
+        "wheatgrass": "Erba di grano",
+        "buckwheat": "Grano saraceno",
+        "amaranth": "Amaranto rosso",
+        "beetroot": "Barbabietola",
+        "basil": "Basilico",
+        "coriander": "Coriandolo",
+        "shiso": "Shiso rosso",
+        "leek": "Porro",
+        "popcorn": "Germogli di mais da popcorn"
+      }
+    },
+    "example_garden": {
+      "options": {
+        "first_garden": "Il mio primo orto",
+        "square_metre": "Un cassone, undici colture",
+        "family": "Orto di famiglia con rotazione",
+        "balcony": "Balcone soleggiato",
+        "half_shade": "Orto a mezz'ombra",
+        "pizza": "Orto della pizza",
+        "children": "Orto degli spuntini per bambini",
+        "herbs": "Cassone di erbe vicino alla cucina",
+        "greenhouse": "Serra piena di colture estive",
+        "winter": "Raccolto d'inverno",
+        "easy_care": "Orto con poca manutenzione",
+        "bees": "Orto pieno di api e fiori"
+      }
+    },
+    "checkup_question": {
+      "options": {
+        "sprouted": "Sta spuntando?",
+        "settled": "Ha attecchito?",
+        "growing": "Come cresce?",
+        "recovered": "Si è ripresa?",
+        "weather": "Danni da maltempo"
+      }
+    },
+    "checkup_answer": {
+      "options": {
+        "good": "Bene",
+        "partly": "Così così",
+        "bad": "Male",
+        "later": "Chiedi più tardi"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "crop_database": {
+        "name": "Elenco delle colture"
+      },
+      "garden": {
+        "name": "Il mio orto"
+      },
+      "weather_today": {
+        "name": "Meteo di oggi"
+      },
+      "this_month_sow_indoors": {
+        "name": "Da seminare in casa questo mese"
+      },
+      "this_month_sow_outdoors": {
+        "name": "Da seminare all'aperto questo mese"
+      },
+      "this_month_plant_out": {
+        "name": "Da piantare questo mese"
+      },
+      "this_month_harvest": {
+        "name": "Da raccogliere questo mese"
+      },
+      "seeds": {
+        "name": "Scorta di semi"
+      },
+      "pests": {
+        "name": "Parassiti e malattie del mese"
+      },
+      "tip": {
+        "name": "Consiglio del giorno"
+      },
+      "year_plan": {
+        "name": "Piano annuale"
+      },
+      "microgreens": {
+        "name": "Germogli"
+      }
+    },
+    "binary_sensor": {
+      "frost_warning": {
+        "name": "Gelo notturno"
+      },
+      "water_warning": {
+        "name": "Serve annaffiare"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Calendario di semina e raccolto"
+      },
+      "planting_diary": {
+        "name": "Diario dell'orto"
+      },
+      "activities": {
+        "name": "Calendario delle attività"
+      }
+    },
+    "todo": {
+      "my_garden": {
+        "name": "Il mio orto"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Harvestino non è configurato."
+    },
+    "entry_not_found": {
+      "message": "Questa voce non è nel diario dell'orto."
+    },
+    "bed_not_found": {
+      "message": "Questa aiuola non è nella pianta del tuo orto."
+    },
+    "seed_needs_crop": {
+      "message": "Indica per quale coltura sono i semi."
+    },
+    "ai_failed": {
+      "message": "L'IA non ha potuto controllare la foto: {error}"
+    },
+    "plant_not_found": {
+      "message": "Questa pianta non è nel tuo orto."
+    },
+    "garden_not_empty": {
+      "message": "Il tuo orto è già impostato. La procedura guidata funziona solo con un orto vuoto."
+    },
+    "example_not_found": {
+      "message": "Questo orto di esempio non esiste."
+    },
+    "plan_year_past": {
+      "message": "Scegli quest'anno o un anno successivo."
+    },
+    "plan_unknown_crop": {
+      "message": "{crop} non è nell'elenco delle colture o non può far parte di un piano annuale."
+    },
+    "plan_block_not_found": {
+      "message": "Questo lavoro non è più nel tuo piano annuale."
+    },
+    "microgreen_unknown": {
+      "message": "{crop} non è nell'elenco dei germogli."
+    },
+    "tray_not_found": {
+      "message": "Questo vassoio non esiste più."
+    },
+    "microgreens_future": {
+      "message": "Scegli oggi o un giorno precedente."
+    },
+    "microgreens_too_early": {
+      "message": "Non puoi raccogliere prima di seminare."
+    },
+    "checkup_closed": {
+      "message": "A questa domanda hai già risposto."
+    },
+    "checkup_needs_plants": {
+      "message": "Scegli di quale pianta si tratta."
+    }
+  },
+  "services": {
+    "add_plant": {
+      "name": "Aggiungi pianta",
+      "description": "Aggiunge una pianta al tuo orto. Se non è nell'elenco, l'IA completa i dati.",
+      "fields": {
+        "crop": {
+          "name": "Coltura",
+          "description": "Scegli dall'elenco o scrivi un nome."
+        },
+        "planted_on": {
+          "name": "Piantata o seminata il",
+          "description": "La data in cui l'hai seminata o piantata."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Per esempio la varietà o il posto nell'orto."
+        },
+        "action": {
+          "name": "Che cosa hai fatto",
+          "description": "Aggiunto al diario dell'orto alla data qui sopra."
+        },
+        "bed": {
+          "name": "Aiuola",
+          "description": "Nome o id dell'aiuola nella pianta del tuo orto."
+        }
+      }
+    },
+    "log_action": {
+      "name": "Aggiungi al diario dell'orto",
+      "description": "Registra quando hai seminato, piantato, messo a dimora, concimato o raccolto una pianta. Le piante che non sono ancora nel tuo orto vengono aggiunte.",
+      "fields": {
+        "plant": {
+          "name": "Pianta",
+          "description": "Nome della pianta nel tuo orto, per esempio Pomodoro."
+        },
+        "action": {
+          "name": "Che cosa hai fatto",
+          "description": "Aggiunto al diario dell'orto alla data qui sopra."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Lascia vuoto per oggi."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Per esempio quale concime o quanto."
+        },
+        "bed": {
+          "name": "Aiuola",
+          "description": "Nome o id dell'aiuola nella pianta del tuo orto."
+        },
+        "amount": {
+          "name": "Quantità",
+          "description": "Per il raccolto: quanto hai raccolto."
+        },
+        "unit": {
+          "name": "Unità",
+          "description": "Chili, grammi, pezzi o mazzi."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Una foto da Contenuti multimediali (media-source://...). Diventa la foto della pianta."
+        },
+        "job": {
+          "name": "Lavoro",
+          "description": "Quale lavoro era, per esempio earth_up. Lo compila il calendario delle attività."
+        }
+      }
+    },
+    "remove_log_entry": {
+      "name": "Togli dal diario dell'orto",
+      "description": "Toglie una voce dal diario dell'orto.",
+      "fields": {
+        "plant": {
+          "name": "Pianta",
+          "description": "Nome della pianta nel tuo orto, per esempio Pomodoro."
+        },
+        "entry_id": {
+          "name": "Voce",
+          "description": "L'id della voce nel diario dell'orto."
+        }
+      }
+    },
+    "save_bed": {
+      "name": "Salva aiuola",
+      "description": "Aggiunge un'aiuola alla pianta dell'orto o la modifica. Misure in centimetri.",
+      "fields": {
+        "bed_id": {
+          "name": "Id dell'aiuola",
+          "description": "Lascia vuoto per creare una nuova aiuola."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Per esempio Aiuola 1 o Serra."
+        },
+        "location": {
+          "name": "Posto",
+          "description": "Piena terra, serra, cassone freddo o vaso. Adatta calendario, annaffiatura e avvisi di gelo."
+        },
+        "x": {
+          "name": "Da sinistra",
+          "description": "Distanza dal lato sinistro dell'orto in cm."
+        },
+        "y": {
+          "name": "Dall'alto",
+          "description": "Distanza dal lato alto dell'orto in cm."
+        },
+        "width": {
+          "name": "Larghezza",
+          "description": "In centimetri."
+        },
+        "length": {
+          "name": "Lunghezza",
+          "description": "In centimetri."
+        },
+        "moisture_entity": {
+          "name": "Sensore di umidità del terreno",
+          "description": "Facoltativo: un sensore che misura l'umidità di questa aiuola (in %)."
+        },
+        "moisture_min": {
+          "name": "Asciutto sotto",
+          "description": "Sotto questa percentuale l'aiuola ha bisogno d'acqua (di norma 30%)."
+        },
+        "valve_entity": {
+          "name": "Valvola smart",
+          "description": "Facoltativo: una valvola o un interruttore che annaffia questa aiuola."
+        },
+        "water_minutes": {
+          "name": "Minuti di annaffiatura",
+          "description": "Per quanto resta aperta la valvola (di norma 15 minuti)."
+        }
+      }
+    },
+    "water_bed": {
+      "name": "Annaffia aiuola",
+      "description": "Registra che un'aiuola ha ricevuto acqua. Se l'aiuola ha una valvola smart, la apre e la richiude dopo i minuti indicati.",
+      "fields": {
+        "bed": {
+          "name": "Aiuola",
+          "description": "Nome o id dell'aiuola nella pianta del tuo orto."
+        },
+        "minutes": {
+          "name": "Minuti",
+          "description": "Per quanto resta aperta la valvola. Lascia vuoto per usare l'impostazione dell'aiuola."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Lascia vuoto per oggi. Con una data la valvola non si apre."
+        }
+      }
+    },
+    "delete_bed": {
+      "name": "Elimina aiuola",
+      "description": "Toglie un'aiuola dalla pianta dell'orto. Le sue piante restano nel tuo orto.",
+      "fields": {
+        "bed_id": {
+          "name": "Id dell'aiuola",
+          "description": "Nome o id dell'aiuola nella pianta del tuo orto."
+        }
+      }
+    },
+    "review_plant": {
+      "name": "Dai un voto alla pianta",
+      "description": "A fine stagione: come è andata questa pianta, e la vuoi di nuovo l'anno prossimo?",
+      "fields": {
+        "plant": {
+          "name": "Pianta",
+          "description": "Nome della pianta nel tuo orto, per esempio Pomodoro."
+        },
+        "rating": {
+          "name": "Stelle",
+          "description": "Da 1 a 5 stelle."
+        },
+        "verdict": {
+          "name": "L'anno prossimo",
+          "description": "Di nuovo, forse o mai più."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Che cosa è andato bene o male? Per esempio: semina troppo fitta."
+        }
+      }
+    },
+    "identify_problem": {
+      "name": "Riconosci problema",
+      "description": "Fa guardare all'IA di Home Assistant una foto della pianta: quale parassita o malattia, con rimedi naturali.",
+      "fields": {
+        "photo": {
+          "name": "Foto",
+          "description": "Foto da Contenuti multimediali (media-source://...)."
+        },
+        "plant": {
+          "name": "Pianta",
+          "description": "Nome della pianta nel tuo orto, per esempio Pomodoro."
+        },
+        "log": {
+          "name": "Aggiungi al diario dell'orto",
+          "description": "Aggiunge il problema con la foto al diario dell'orto."
+        }
+      }
+    },
+    "save_seed": {
+      "name": "Salva semi",
+      "description": "Aggiunge semi alla tua scorta o li modifica.",
+      "fields": {
+        "seed_id": {
+          "name": "Id dei semi",
+          "description": "Lascia vuoto per aggiungere semi nuovi."
+        },
+        "crop": {
+          "name": "Coltura",
+          "description": "Coltura, per esempio Carota."
+        },
+        "variety": {
+          "name": "Varietà",
+          "description": "Per esempio Nantes."
+        },
+        "year": {
+          "name": "Anno",
+          "description": "Anno in cui li hai comprati o raccolti."
+        },
+        "use_by": {
+          "name": "Buoni fino al",
+          "description": "Ultimo anno buono. Lascia vuoto per calcolarlo dalla famiglia della pianta."
+        },
+        "amount": {
+          "name": "Quantità",
+          "description": "Per esempio 1 bustina o 50 semi."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Per esempio la varietà o il posto nell'orto."
+        }
+      }
+    },
+    "delete_seed": {
+      "name": "Elimina semi",
+      "description": "Toglie semi dalla tua scorta (finiti o buttati).",
+      "fields": {
+        "seed_id": {
+          "name": "Id dei semi",
+          "description": "Id dei semi"
+        }
+      }
+    },
+    "set_plan": {
+      "name": "Imposta le misure dell'orto",
+      "description": "Quanto è grande il tuo orto, in centimetri.",
+      "fields": {
+        "width": {
+          "name": "Larghezza",
+          "description": "In centimetri."
+        },
+        "length": {
+          "name": "Lunghezza",
+          "description": "In centimetri."
+        }
+      }
+    },
+    "move_plant": {
+      "name": "Sposta pianta",
+      "description": "Mette una pianta in un'aiuola. Lascia vuota l'aiuola per toglierla da dov'è.",
+      "fields": {
+        "plant": {
+          "name": "Pianta",
+          "description": "Nome della pianta nel tuo orto, per esempio Pomodoro."
+        },
+        "bed": {
+          "name": "Aiuola",
+          "description": "Nome o id dell'aiuola nella pianta del tuo orto."
+        }
+      }
+    },
+    "arrange_bed": {
+      "name": "Disponi aiuola",
+      "description": "Dà a ogni pianta il suo posto nell'aiuola, per il disegno dell'orto.",
+      "fields": {
+        "bed": {
+          "name": "Aiuola",
+          "description": "Nome o id dell'aiuola nella pianta del tuo orto."
+        },
+        "plants": {
+          "name": "Piante",
+          "description": "Elenco con nome o id di ogni pianta e un'area: x, y, larghezza e lunghezza in cm dall'angolo in alto a sinistra dell'aiuola. Senza area il disegno sceglie un posto."
+        }
+      }
+    },
+    "setup_garden": {
+      "name": "Imposta l'orto",
+      "description": "Crea aiuole con colture adatte da poche risposte (la procedura guidata). Funziona solo finché l'orto è vuoto.",
+      "fields": {
+        "place": {
+          "name": "Posto",
+          "description": "Dove vuoi coltivare."
+        },
+        "size": {
+          "name": "Dimensioni",
+          "description": "Quanto spazio hai."
+        },
+        "soil": {
+          "name": "Terreno",
+          "description": "Conta solo in piena terra."
+        },
+        "sun": {
+          "name": "Sole",
+          "description": "Quanto sole riceve il posto."
+        },
+        "experience": {
+          "name": "Esperienza",
+          "description": "Chi comincia riceve colture facili."
+        },
+        "foods": {
+          "name": "Che cosa ti piace mangiare?",
+          "description": "Lascia vuoto per avere un po' di tutto."
+        },
+        "leave_out": {
+          "name": "Escludi",
+          "description": "Colture della proposta che non vuoi."
+        },
+        "preview": {
+          "name": "Solo proposta",
+          "description": "Mostra la proposta senza salvare niente."
+        }
+      }
+    },
+    "use_example_garden": {
+      "name": "Usa un orto di esempio",
+      "description": "Mette nel tuo orto le aiuole e le piante di un orto di esempio. Quello che c'è già resta.",
+      "fields": {
+        "garden": {
+          "name": "Orto di esempio",
+          "description": "Quale orto usare."
+        },
+        "leave_out": {
+          "name": "Escludi",
+          "description": "Colture che non vuoi."
+        }
+      }
+    },
+    "make_year_plan": {
+      "name": "Crea piano annuale",
+      "description": "Calcola quante piante ti servono e le distribuisce nelle aiuole, con rotazione e buoni vicini.",
+      "fields": {
+        "crops": {
+          "name": "Colture",
+          "description": "Che cosa vuoi mangiare? Un elenco di colture, se vuoi con la quantità: little (poco), normal (normale) o lots (molto)."
+        },
+        "persons": {
+          "name": "Numero di persone",
+          "description": "Per quante persone coltivi."
+        },
+        "year": {
+          "name": "Anno",
+          "description": "Lascia vuoto per la prossima stagione."
+        }
+      }
+    },
+    "delete_year_plan": {
+      "name": "Elimina piano annuale",
+      "description": "Elimina il piano di un anno. Le piante nel tuo orto restano.",
+      "fields": {
+        "year": {
+          "name": "Anno",
+          "description": "L'anno del piano."
+        }
+      }
+    },
+    "move_plan_block": {
+      "name": "Sposta coltura prevista",
+      "description": "Mette una coltura del piano annuale in un'altra aiuola.",
+      "fields": {
+        "block_id": {
+          "name": "Id",
+          "description": "L'id della parte del piano."
+        },
+        "bed": {
+          "name": "Aiuola",
+          "description": "Nome o id dell'aiuola nella pianta del tuo orto."
+        }
+      }
+    },
+    "complete_plan_task": {
+      "name": "Completa lavoro del piano annuale",
+      "description": "Registra nel diario dell'orto un lavoro del piano annuale e aggiunge la pianta a Il mio orto.",
+      "fields": {
+        "block_id": {
+          "name": "Id",
+          "description": "L'id della parte del piano."
+        },
+        "action": {
+          "name": "Che cosa hai fatto",
+          "description": "Semina, trapianto o messa a dimora."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Lascia vuoto per oggi."
+        }
+      }
+    },
+    "start_microgreens": {
+      "name": "Semina germogli",
+      "description": "Avvia un vassoio di germogli. Harvestino tiene il conto di quando va alla luce e di quando puoi raccogliere.",
+      "fields": {
+        "crop": {
+          "name": "Tipo",
+          "description": "Quale germoglio semini."
+        },
+        "date": {
+          "name": "Seminato il",
+          "description": "Di norma oggi."
+        }
+      }
+    },
+    "harvest_microgreens": {
+      "name": "Raccogli germogli",
+      "description": "Registra che hai raccolto un vassoio.",
+      "fields": {
+        "tray": {
+          "name": "Vassoio",
+          "description": "L'id del vassoio o il nome del germoglio."
+        },
+        "date": {
+          "name": "Raccolto il",
+          "description": "Di norma oggi."
+        },
+        "amount": {
+          "name": "Quantità",
+          "description": "In grammi."
+        }
+      }
+    },
+    "delete_microgreens": {
+      "name": "Elimina vassoio",
+      "description": "Toglie un vassoio, per esempio se è andato male.",
+      "fields": {
+        "tray": {
+          "name": "Vassoio",
+          "description": "L'id del vassoio o il nome del germoglio."
+        }
+      }
+    },
+    "answer_checkup": {
+      "name": "Rispondi al controllo",
+      "description": "Risponde a una domanda su come sta una pianta o sui danni dopo il maltempo.",
+      "fields": {
+        "question": {
+          "name": "Domanda",
+          "description": "Germinazione, attecchimento, crescita, ripresa o danni da maltempo."
+        },
+        "answer": {
+          "name": "Risposta",
+          "description": "Bene, così così, male o chiedi più tardi."
+        },
+        "plant": {
+          "name": "Pianta",
+          "description": "Nome della pianta. Non serve per la domanda sul maltempo."
+        },
+        "damaged": {
+          "name": "Piante danneggiate",
+          "description": "Per la domanda sul maltempo: quali piante sono danneggiate."
+        },
+        "until": {
+          "name": "Fino al giorno compreso",
+          "description": "Per la domanda sul maltempo: l'ultimo giorno a cui si riferisce la risposta."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Che cosa hai visto, per esempio: foglie strappate sul lato ovest."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Una foto dai contenuti multimediali di Home Assistant."
+        }
+      }
+    }
+  }
+}
