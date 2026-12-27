@@ -141,10 +141,7 @@ const I18N = {
     health_log: "In logboek zetten",
     health_logged: "Staat in je logboek.",
     watch_title: "Let op deze maand",
-    watch_none: "Geen bekende plagen of ziektes voor je planten deze maand. Mooi!",
-    watch_on: (p) => `Bij: ${p}`,
-    kinds: { pest: "plaag", disease: "ziekte", disorder: "groeiprobleem" },
-    symptoms: "Wat zie je",
+    prevent_next: "Volgende keer voorkomen",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
     cheer_sow: (n) => `Deze maand kun je ${n} gewassen zaaien. Tijd om aan de slag te gaan!`,
     cheer_harvest: (n) => `${n} gewassen zijn nu klaar om te oogsten. Smakelijk!`,
@@ -320,10 +317,7 @@ const I18N = {
     health_log: "Add to diary",
     health_logged: "Added to your diary.",
     watch_title: "Watch out this month",
-    watch_none: "No known pests or diseases for your plants this month. Nice!",
-    watch_on: (p) => `On: ${p}`,
-    kinds: { pest: "pest", disease: "disease", disorder: "growing problem" },
-    symptoms: "What you see",
+    prevent_next: "Prevent it next time",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
     cheer_sow: (n) => `You can sow ${n} crops this month. Time to get going!`,
     cheer_harvest: (n) => `${n} crops are ready to harvest now. Enjoy!`,
@@ -499,10 +493,7 @@ const I18N = {
     health_log: "Ajouter au journal",
     health_logged: "Ajouté à votre journal.",
     watch_title: "À surveiller ce mois-ci",
-    watch_none: "Aucun ravageur ni maladie connu pour vos plantes ce mois-ci. Parfait !",
-    watch_on: (p) => `Sur : ${p}`,
-    kinds: { pest: "ravageur", disease: "maladie", disorder: "trouble de croissance" },
-    symptoms: "Ce que vous voyez",
+    prevent_next: "Prévenir la prochaine fois",
     greet: { morning: "Bonjour !", afternoon: "Bon après-midi !", evening: "Bonsoir !", night: "Bonne nuit !" },
     cheer_sow: (n) => `Vous pouvez semer ${n} cultures ce mois-ci. Au travail !`,
     cheer_harvest: (n) => `${n} cultures sont à récolter maintenant. Bon appétit !`,
@@ -678,10 +669,7 @@ const I18N = {
     health_log: "Ins Tagebuch",
     health_logged: "Im Tagebuch eingetragen.",
     watch_title: "Darauf diesen Monat achten",
-    watch_none: "Diesen Monat keine bekannten Schädlinge oder Krankheiten für deine Pflanzen. Schön!",
-    watch_on: (p) => `An: ${p}`,
-    kinds: { pest: "Schädling", disease: "Krankheit", disorder: "Wachstumsstörung" },
-    symptoms: "Was du siehst",
+    prevent_next: "Nächstes Mal vorbeugen",
     greet: { morning: "Guten Morgen!", afternoon: "Guten Tag!", evening: "Guten Abend!", night: "Gute Nacht!" },
     cheer_sow: (n) => `Diesen Monat kannst du ${n} Kulturen säen. Los geht's!`,
     cheer_harvest: (n) => `${n} Kulturen sind jetzt erntereif. Guten Appetit!`,
@@ -1199,6 +1187,11 @@ class MoestuinCard extends HTMLElement {
       this._updateHistory();
       return;
     }
+    // And for the pests and diseases per month.
+    if (this._tab === "health" && this._pests?.isConnected && this.shadowRoot.activeElement === this._pests) {
+      this._updatePests();
+      return;
+    }
     const t = this._t;
     const dark = Boolean(this._hass.themes?.darkMode);
     const found = this._state("garden") || this._state("crop_database");
@@ -1228,6 +1221,7 @@ class MoestuinCard extends HTMLElement {
     this._mountMicrogreens();
     this._mountActivities();
     this._mountHistory();
+    this._mountPests();
 
     // On a phone the tabs scroll sideways: keep the open one in view.
     const nav = this.shadowRoot.querySelector("nav");
@@ -1237,6 +1231,12 @@ class MoestuinCard extends HTMLElement {
     this.shadowRoot.querySelectorAll("button.tab").forEach((btn) =>
       btn.addEventListener("click", () => {
         this._tab = btn.dataset.tab;
+        this._render();
+      })
+    );
+    this.shadowRoot.querySelectorAll("[data-go]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        this._tab = btn.dataset.go;
         this._render();
       })
     );
@@ -1370,6 +1370,14 @@ class MoestuinCard extends HTMLElement {
     }
     if (!warnings.length) {
       warnings.push(`<div class="alert ok"><span class="a-icon">✅</span><div><b>${esc(t.no_warnings)}</b></div></div>`);
+    }
+    const pests = this._state("pests")?.attributes.active || [];
+    if (pests.length) {
+      const names = pests.slice(0, 3).map((x) => x.name).join(", ") + (pests.length > 3 ? ` +${pests.length - 3}` : "");
+      const inner = `<span class="a-icon">🐛</span><div><b>${esc(t.watch_title)}</b><div>${esc(names)}</div></div>`;
+      warnings.push(this._config.tabs.includes("health")
+        ? `<button class="alert pests" data-go="health">${inner}<span class="go" aria-hidden="true">›</span></button>`
+        : `<div class="alert pests">${inner}</div>`);
     }
     html += `<div class="alerts">${warnings.join("")}</div>`;
     html += this._harvestSoonHtml();
@@ -2296,7 +2304,6 @@ class MoestuinCard extends HTMLElement {
   _render_health() {
     const t = this._t;
     const plants = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested);
-    const active = this._state("pests")?.attributes.active || [];
     const r = this._hResult;
     const result = !r ? "" : r.match === "healthy"
       ? `<div class="nb-alert good">${esc(t.health_healthy)}</div>`
@@ -2305,15 +2312,9 @@ class MoestuinCard extends HTMLElement {
             <span class="due ${r.confidence === "high" ? "" : "soon"}">${esc(t.confidence[r.confidence] || r.confidence)}</span></div>
           ${r.explanation ? `<div>${esc(r.explanation)}</div>` : ""}
           ${r.remedies?.length ? `<div class="box-title small-title">🌿 ${esc(t.remedies)}</div><ul class="remedies">${r.remedies.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${r.known?.prevent?.length ? `<div class="box-title small-title">🛡️ ${esc(t.prevent_next)}</div><ul class="remedies">${r.known.prevent.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
           ${this._hPlant ? `<button class="pill" id="h-log"><ha-icon icon="mdi:notebook-plus"></ha-icon>${esc(t.health_log)}</button>` : ""}
         </div>`;
-    const watch = active.map((x) => `<details class="pest">
-        <summary><span class="h-emoji">${esc(x.emoji)}</span><b>${esc(x.name)}</b>
-          <span class="kind ${x.kind}">${esc(t.kinds[x.kind] || x.kind)}</span>
-          <span class="muted small">${esc(t.watch_on((x.plants || []).join(", ")))}</span></summary>
-        <div class="muted small"><b>${esc(t.symptoms)}:</b> ${esc(x.symptoms)}</div>
-        <ul class="remedies">${(x.remedies || []).map((y) => `<li>${esc(y)}</li>`).join("")}</ul>
-      </details>`).join("");
     return `<div class="agenda">
       <section class="box">
         <div class="box-title">🔎 ${esc(t.health_check)}</div>
@@ -2328,10 +2329,7 @@ class MoestuinCard extends HTMLElement {
         ${this._hMsg ? `<div class="log-msg">${esc(this._hMsg)}</div>` : ""}
         ${result}
       </section>
-      <section class="box">
-        <div class="box-title">🐛 ${esc(t.watch_title)}</div>
-        ${active.length ? `<div class="pest-list">${watch}</div>` : `<div class="muted small">${esc(t.watch_none)}</div>`}
-      </section>
+      <div id="pests-slot"></div>
     </div>`;
   }
 
@@ -2666,6 +2664,9 @@ const STYLES = `
   .a-icon { font-size: 1.3rem; }
   .alert.ok { background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
   .alert.cold { background: #dcecf8; color: #1f5a85; }
+  .alert.pests { background: #f3e6d6; color: #6b3f14; font-family: inherit; text-align: left; width: 100%; border: none; }
+  button.alert.pests { cursor: pointer; }
+  .alert .go { margin-left: auto; font-size: 1.4rem; line-height: 1; }
   .alert.dry { background: #fdeccd; color: #8a5a10; }
   .dark .alert.ok { color: var(--mt-green); }
   .dark .alert.cold { background: #233746; color: #a9d4f0; }
@@ -2915,14 +2916,6 @@ const STYLES = `
   .h-emoji { font-size: 1.4rem; }
   ul.remedies { margin: 4px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
   ul.remedies li::before { content: "✓ "; color: var(--mt-green); font-weight: 800; }
-  .pest-list { display: flex; flex-direction: column; gap: 8px; }
-  details.pest { background: var(--mt-bg); border-radius: 14px; padding: 8px 12px; }
-  details.pest summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; cursor: pointer; list-style: none; }
-  details.pest summary::-webkit-details-marker { display: none; }
-  details.pest[open] summary { margin-bottom: 6px; }
-  .kind { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #f9d9d2; color: #a3381f; }
-  .kind.disease { background: #ede1f5; color: #6a3a8a; }
-  .kind.disorder { background: #fdf0c8; color: #7a5a00; }
   #h-plant { flex: 1; min-width: 140px; }
 
   /* Seeds */
