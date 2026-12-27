@@ -129,11 +129,11 @@ def test_microgreen_pictures_exist() -> None:
 @pytest.mark.parametrize(
     ("language", "names"),
     [
-        ("nl", ["Mijn tuin", "Kiemgroenten", "Encyclopedie"]),
-        ("en-GB", ["My garden", "Microgreens", "Plant guide"]),
-        ("fr", ["Mon potager", "Micropousses", "Encyclopédie"]),
-        ("de", ["Mein Garten", "Microgreens", "Lexikon"]),
-        ("es", ["My garden", "Microgreens", "Plant guide"]),
+        ("nl", ["Mijn tuin", "Kiemgroenten", "Encyclopedie", "Community"]),
+        ("en-GB", ["My garden", "Microgreens", "Plant guide", "Community"]),
+        ("fr", ["Mon potager", "Micropousses", "Encyclopédie", "Communauté"]),
+        ("de", ["Mein Garten", "Microgreens", "Lexikon", "Community"]),
+        ("es", ["My garden", "Microgreens", "Plant guide", "Community"]),
     ],
 )
 def test_panel_buttons_have_names(language: str, names: list[str]) -> None:
@@ -150,7 +150,7 @@ def test_panel_buttons_have_names(language: str, names: list[str]) -> None:
       panel._hass = { locale: { language: process.argv[2] } };
       panel._wireViews = () => {};
       panel._build(true);
-      console.log(JSON.stringify([...html.matchAll(/data-view="[a-z]+">([^<]*)</g)].map((m) => m[1])));
+      console.log(JSON.stringify([...html.matchAll(/data-view="[a-z]+"(?: hidden)?>([^<]*)</g)].map((m) => m[1])));
     """
     result = subprocess.run(
         ["node", "--input-type=module", "-e", script, panel.as_uri(), language],

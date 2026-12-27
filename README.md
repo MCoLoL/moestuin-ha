@@ -40,7 +40,7 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Weer bij taken**: op het tabblad Vandaag staat de beste dag van de komende dagen om te zaaien en planten, te bemesten en water te geven (bijvoorbeeld een droge dag vlak voor een buitje).
 - Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.save_seed`, `moestuin.delete_seed`, `moestuin.water_bed`, `moestuin.identify_problem`, `moestuin.review_plant`, `moestuin.start_microgreens`, `moestuin.harvest_microgreens`, `moestuin.delete_microgreens` en `moestuin.setup_garden` voor automatiseringen.
 - **Tip van de dag**, met tips die passen bij de maand.
-- **Dashboardkaart** in natuurlijke kleuren met elf tabbladen: Vandaag, Deze maand, Mijn moestuin, Kiemgroenten, Encyclopedie, Plantagenda, Plattegrond, Jaarplan, Zaden, Gezondheid en Kalender. Werkt in licht en donker thema.
+- **Dashboardkaart** in natuurlijke kleuren met elf tabbladen: Vandaag, Deze maand, Mijn moestuin, Kiemgroenten, Encyclopedie, Plantagenda, Plattegrond, Jaarplan, Zaden, Gezondheid en Kalender. Is de community open, dan komt die er als twaalfde bij. Werkt in licht en donker thema.
 
 ## Dashboardkaart toevoegen
 
@@ -88,6 +88,8 @@ Met de optie **"Nieuwe planten delen voor de gewassenlijst"** (standaard uit) st
 
 Moestuin werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen.
 
+Alleen als je de community opent en daar inlogt, praat Moestuin met de server van Harvestino. Die krijgt dan je e-mailadres, je schermnaam, je streek als je die wilt tonen, en wat je zelf schrijft. Je tuin gaat niet mee. Iedereen in huis logt apart in, en uitloggen kan onderaan de community.
+
 ## Licentie
 
 Copyright (C) 2026 dominiquedecaluwe2328
@@ -128,7 +130,7 @@ Works with Assist, Home Assistant's voice assistant, without any setup. Say or t
 
 ### Seed shop links and privacy
 
-Moestuin can show a "Buy seeds" link next to crops. The maker of Moestuin may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Moestuin runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details.
+Moestuin can show a "Buy seeds" link next to crops. The maker of Moestuin may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Moestuin runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details. Only when you open the community and sign in there does it talk to the Harvestino server, which then gets your email address, your screen name, your region if you choose to show it, and what you write. Your garden is not sent.
 
 ### License
 

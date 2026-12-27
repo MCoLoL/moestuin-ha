@@ -3,10 +3,10 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.35.0";
+const PANEL_VERSION = "0.44.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
-const FULL_VIEWS = ["microgreens", "guide"];
+const FULL_VIEWS = ["microgreens", "guide", "community"];
 
 const loadCard = () =>
   customElements.get("moestuin-card")
@@ -85,6 +85,9 @@ class MoestuinPanel extends HTMLElement {
     }
     const id = Object.values(this._hass.entities || {}).find((e) => e.platform === "moestuin" && e.translation_key === "garden")?.entity_id;
     const show = this._wizard.visible(this._hass.states[id]);
+    // Only shown when there is a community to go to.
+    const community = this.shadowRoot.querySelector('[data-view="community"]');
+    if (community) community.hidden = !this._hass.states[id]?.attributes.community;
     const slot = this.shadowRoot.getElementById("wizard");
     if (show) {
       this._wizard.hass = this._hass;
@@ -100,10 +103,10 @@ class MoestuinPanel extends HTMLElement {
     const title = this._panel?.title || "Moestuin";
     const lang = (this._hass.locale?.language || this._hass.language || "nl").slice(0, 2);
     const names = {
-      nl: { garden: "Mijn tuin", microgreens: "Kiemgroenten", guide: "Encyclopedie" },
-      en: { garden: "My garden", microgreens: "Microgreens", guide: "Plant guide" },
-      fr: { garden: "Mon potager", microgreens: "Micropousses", guide: "Encyclopédie" },
-      de: { garden: "Mein Garten", microgreens: "Microgreens", guide: "Lexikon" },
+      nl: { garden: "Mijn tuin", microgreens: "Kiemgroenten", guide: "Encyclopedie", community: "Community" },
+      en: { garden: "My garden", microgreens: "Microgreens", guide: "Plant guide", community: "Community" },
+      fr: { garden: "Mon potager", microgreens: "Micropousses", guide: "Encyclopédie", community: "Communauté" },
+      de: { garden: "Mein Garten", microgreens: "Microgreens", guide: "Lexikon", community: "Community" },
     };
     const words = names[lang] || names.en;
     this.shadowRoot.innerHTML = `
@@ -133,6 +136,7 @@ class MoestuinPanel extends HTMLElement {
           <button role="tab" data-view="garden">${words.garden}</button>
           <button role="tab" data-view="microgreens">${words.microgreens}</button>
           <button role="tab" data-view="guide">${words.guide}</button>
+          <button role="tab" data-view="community" hidden>${words.community}</button>
         </div>` : ""}
       </div>
       <div class="content"><div id="wizard" hidden></div><div class="grid ${wide ? "wide" : ""}">

@@ -18,6 +18,7 @@ from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
 from .climate import garden_zone
+from .community import async_register_community
 from .const import (
     ATTR_ACTION,
     ATTR_LOG,
@@ -186,6 +187,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Register the Moestuin actions and the dashboard card."""
     await async_register_card(hass)
     async_register_guide(hass)
+    await async_register_community(hass)
 
     def loaded() -> MoestuinData:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)

@@ -40,6 +40,9 @@
     }
   },
   "options": {
+    "error": {
+      "bad_address": "This is not a web address. Start with http:// or https://."
+    },
     "step": {
       "init": {
         "title": "Garden settings",
@@ -58,7 +61,8 @@
           "notify_time": "Time for notifications",
           "sidebar": "Show Moestuin in the sidebar",
           "shop_links": "Show seed shop links",
-          "share_new_plants": "Share new plants for the crop list"
+          "share_new_plants": "Share new plants for the crop list",
+          "community_server": "Your own Harvestino server"
         },
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
@@ -70,7 +74,8 @@
           "shop_links": "Shows a link to buy seeds next to crops. The maker of Moestuin may receive a small commission through these links, at no extra cost to you.",
           "share_new_plants": "Sends the name and the AI-filled growing details of plants that are not in the list to the Moestuin makers, so they can be added in a later version. Nothing about you or your garden is sent.",
           "notify_weekly": "One message with what you can do that weekend, matched to the weather. Replaces the separate messages for watering, feeding and the monthly overview. Only real frost and drought in warm weather are also reported on other days.",
-          "notify_time": "Also used for the weekend overview on Saturday. Choose a time in the morning."
+          "notify_time": "Also used for the weekend overview on Saturday. Choose a time in the morning.",
+          "community_server": "Only needed if you run Harvestino at home yourself: its web address, for the community. Leave it empty otherwise."
         }
       }
     }

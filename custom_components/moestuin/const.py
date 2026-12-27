@@ -21,6 +21,10 @@ CONF_SHARE_PLANTS: Final = "share_new_plants"
 # Where shared new plants go (see docs/plant-inbox.md). Empty until the inbox is online;
 # the option to share is only shown when this is set.
 SHARE_URL: Final = "https://moestuin-inbox.moestuin-ha.workers.dev/"
+# The Harvestino server with the community. Empty until it is open to everybody; until then the
+# community only shows for those who fill in a server of their own.
+COMMUNITY_URL: Final = ""
+CONF_COMMUNITY_SERVER: Final = "community_server"
 CONF_SIDEBAR: Final = "sidebar"
 CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 CONF_NOTIFY_MICROGREENS: Final = "notify_microgreens"

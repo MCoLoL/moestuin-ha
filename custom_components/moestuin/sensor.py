@@ -12,6 +12,7 @@ from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
+from .community import garden_server
 from .const import ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ACTIONS
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
@@ -222,6 +223,7 @@ class GardenSensor(MoestuinEntity, SensorEntity):
                 for bed in garden.beds
             ],
             "plan": {"width": garden.plan_width, "length": garden.plan_length},
+            "community": garden_server(self.data) is not None,
             "reviews": garden.reviews(),
             "shop_name": self.data.shop.name if self.data.shop.active else None,
         }

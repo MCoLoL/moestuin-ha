@@ -40,6 +40,9 @@
     }
   },
   "options": {
+    "error": {
+      "bad_address": "Das ist keine Webadresse. Beginne mit http:// oder https://."
+    },
     "step": {
       "init": {
         "title": "Garteneinstellungen",
@@ -58,7 +61,8 @@
           "notify_time": "Uhrzeit der Benachrichtigungen",
           "sidebar": "Moestuin in der Seitenleiste anzeigen",
           "shop_links": "Links zu Saatgut-Shops anzeigen",
-          "share_new_plants": "Neue Pflanzen für die Liste teilen"
+          "share_new_plants": "Neue Pflanzen für die Liste teilen",
+          "community_server": "Eigener Harvestino-Server"
         },
         "data_description": {
           "language": "Sprache für Pflanzennamen, Tipps und Benachrichtigungen.",
@@ -70,7 +74,8 @@
           "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Moestuin eine kleine Provision erhalten, ohne Mehrkosten für dich.",
           "share_new_plants": "Sendet den Namen und die von der KI ergänzten Anbaudaten von Pflanzen, die nicht in der Liste stehen, an die Entwickler von Moestuin, damit sie später aufgenommen werden können. Über dich und deinen Garten wird nichts gesendet.",
           "notify_weekly": "Eine Nachricht mit allem, was du an diesem Wochenende tun kannst, passend zum Wetter. Ersetzt die einzelnen Nachrichten zum Gießen, Düngen und die Monatsübersicht. Nur echter Frost und Trockenheit bei warmem Wetter werden auch an anderen Tagen gemeldet.",
-          "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen."
+          "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen.",
+          "community_server": "Nur nötig, wenn du Harvestino selbst zu Hause betreibst: die Webadresse, für die Community. Sonst leer lassen."
         }
       }
     }

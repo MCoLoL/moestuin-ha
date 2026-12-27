@@ -40,6 +40,9 @@
     }
   },
   "options": {
+    "error": {
+      "bad_address": "Ce n'est pas une adresse web. Commencez par http:// ou https://."
+    },
     "step": {
       "init": {
         "title": "Réglages du potager",
@@ -58,7 +61,8 @@
           "notify_time": "Heure des notifications",
           "sidebar": "Afficher Moestuin dans la barre latérale",
           "shop_links": "Afficher les liens vers les semenciers",
-          "share_new_plants": "Partager les nouvelles plantes pour la liste"
+          "share_new_plants": "Partager les nouvelles plantes pour la liste",
+          "community_server": "Votre propre serveur Harvestino"
         },
         "data_description": {
           "language": "Langue des noms de plantes, des conseils et des notifications.",
@@ -70,7 +74,8 @@
           "shop_links": "Affiche un lien pour acheter des graines à côté des cultures. Le créateur de Moestuin peut recevoir une petite commission par ces liens, sans frais supplémentaires pour vous.",
           "share_new_plants": "Envoie le nom et les données de culture complétées par l'IA des plantes absentes de la liste aux créateurs de Moestuin, pour les ajouter dans une version future. Rien sur vous ni sur votre potager n'est envoyé.",
           "notify_weekly": "Un seul message avec ce que vous pouvez faire ce week-end, adapté à la météo. Remplace les messages séparés pour l'arrosage, la fertilisation et l'aperçu mensuel. Seuls un vrai gel et une sécheresse par temps chaud sont aussi signalés les autres jours.",
-          "notify_time": "Sert aussi pour l'aperçu du week-end le samedi. Choisissez une heure le matin."
+          "notify_time": "Sert aussi pour l'aperçu du week-end le samedi. Choisissez une heure le matin.",
+          "community_server": "Nécessaire seulement si vous hébergez Harvestino chez vous : son adresse web, pour la communauté. Sinon, laissez vide."
         }
       }
     }

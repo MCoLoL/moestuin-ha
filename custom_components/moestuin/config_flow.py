@@ -22,11 +22,16 @@ from homeassistant.helpers.selector import (
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
     TimeSelector,
 )
 
 from .climate import AUTO, CONF_CLIMATE, ZONES
+from .community import server_address
 from .const import (
+    CONF_COMMUNITY_SERVER,
     CONF_AI_TASK_ENTITY,
     CONF_LANGUAGE,
     CONF_LOCATION,
@@ -176,9 +181,14 @@ class MoestuinOptionsFlow(OptionsFlowWithReload):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Show the settings."""
-        if user_input is not None:
-            return self.async_create_entry(data=user_input)
+        errors: dict[str, str] = {}
         current = {**self.config_entry.data, **self.config_entry.options}
+        if user_input is not None:
+            server = user_input.get(CONF_COMMUNITY_SERVER)
+            if not server or server_address(server):
+                return self.async_create_entry(data=user_input)
+            errors[CONF_COMMUNITY_SERVER] = "bad_address"
+            current = user_input
         schema = vol.Schema(
             {
                 vol.Required(
@@ -186,6 +196,7 @@ class MoestuinOptionsFlow(OptionsFlowWithReload):
                 ): _language_selector(),
                 vol.Required(CONF_CLIMATE, default=current.get(CONF_CLIMATE, AUTO)): _climate_selector(),
                 **_settings_schema(self.hass, current),
+                _optional(CONF_COMMUNITY_SERVER, current): TextSelector(TextSelectorConfig(type=TextSelectorType.URL)),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
