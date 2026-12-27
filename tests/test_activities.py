@@ -18,7 +18,7 @@ from custom_components.moestuin.jobs import Jobs
 from custom_components.moestuin.year_plan import YearPlans, Yields
 
 DECEMBER = datetime(2026, 12, 25, 12, tzinfo=UTC)
-CALENDAR = "calendar.moestuin_activity_calendar"
+CALENDAR = "calendar.harvestino_activity_calendar"
 JOBS = Jobs.load()
 
 
@@ -212,7 +212,7 @@ async def test_year_plan_in_the_far_south(hass: HomeAssistant, fixed_today, entr
 
 
 async def test_own_plant_without_calendar(hass: HomeAssistant, entry) -> None:
-    """A plant Moestuin knows nothing about still needs water in the growing season."""
+    """A plant Harvestino knows nothing about still needs water in the growing season."""
     garden = entry.runtime_data.garden
     plant = GardenPlant(uid="x", name="Yacon van oma", source="manual")
     plant.add_log("plant_out", date(2027, 5, 1))

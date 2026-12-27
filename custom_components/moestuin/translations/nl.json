@@ -1,7 +1,7 @@
 {
   "config": {
     "abort": {
-      "single_instance_allowed": "Moestuin is al ingesteld."
+      "single_instance_allowed": "Harvestino is al ingesteld."
     },
     "step": {
       "user": {
@@ -22,7 +22,7 @@
           "notify_microgreens": "Melding als kiemgroenten in het licht mogen of klaar zijn",
           "notify_checkups": "Vragen hoe je planten het doen, ook na zwaar weer",
           "notify_time": "Tijdstip van meldingen",
-          "sidebar": "Moestuin in de zijbalk tonen",
+          "sidebar": "Harvestino in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen"
         },
         "data_description": {
@@ -32,11 +32,11 @@
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
-          "sidebar": "Voegt een Moestuin-app toe aan het menu van Home Assistant.",
-          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou.",
-          "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Moestuin ook op andere dagen.",
+          "sidebar": "Voegt een Harvestino-app toe aan het menu van Home Assistant.",
+          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Harvestino een kleine vergoeding krijgen, zonder extra kosten voor jou.",
+          "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Harvestino ook op andere dagen.",
           "notify_time": "Geldt ook voor het weekoverzicht op zaterdag. Kies een tijd in de ochtend.",
-          "notify_checkups": "Op zaterdag vragen over opkomen, aanslaan en groeien. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt Moestuin de volgende ochtend of er schade is."
+          "notify_checkups": "Op zaterdag vragen over opkomen, aanslaan en groeien. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt Harvestino de volgende ochtend of er schade is."
         }
       }
     }
@@ -44,7 +44,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Moestuin-instellingen",
+        "title": "Harvestino-instellingen",
         "data": {
           "language": "Taal",
           "location": "Locatie van de moestuin",
@@ -60,23 +60,23 @@
           "notify_microgreens": "Melding als kiemgroenten in het licht mogen of klaar zijn",
           "notify_checkups": "Vragen hoe je planten het doen, ook na zwaar weer",
           "notify_time": "Tijdstip van meldingen",
-          "sidebar": "Moestuin in de zijbalk tonen",
+          "sidebar": "Harvestino in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen",
           "share_new_plants": "Nieuwe planten delen voor de gewassenlijst"
         },
         "data_description": {
           "language": "Taal voor gewasnamen, tips en meldingen.",
-          "location": "Hiermee bepaalt Moestuin je klimaat en haalt het de weerhistorie op.",
+          "location": "Hiermee bepaalt Harvestino je klimaat en haalt het de weerhistorie op.",
           "climate": "Bepaalt wanneer je kunt zaaien, planten en oogsten. Automatisch kijkt naar de plek en hoogte van je tuin.",
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
-          "sidebar": "Voegt een Moestuin-app toe aan het menu van Home Assistant.",
-          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou.",
-          "share_new_plants": "Stuurt de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers van Moestuin, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou of je tuin verstuurd.",
-          "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Moestuin ook op andere dagen.",
+          "sidebar": "Voegt een Harvestino-app toe aan het menu van Home Assistant.",
+          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Harvestino een kleine vergoeding krijgen, zonder extra kosten voor jou.",
+          "share_new_plants": "Stuurt de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers van Harvestino, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou of je tuin verstuurd.",
+          "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Harvestino ook op andere dagen.",
           "notify_time": "Geldt ook voor het weekoverzicht op zaterdag. Kies een tijd in de ochtend.",
-          "notify_checkups": "Op zaterdag vragen over opkomen, aanslaan en groeien. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt Moestuin de volgende ochtend of er schade is."
+          "notify_checkups": "Op zaterdag vragen over opkomen, aanslaan en groeien. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt Harvestino de volgende ochtend of er schade is."
         }
       }
     }
@@ -417,7 +417,7 @@
   },
   "exceptions": {
     "not_loaded": {
-      "message": "Moestuin is niet ingesteld."
+      "message": "Harvestino is niet ingesteld."
     },
     "entry_not_found": {
       "message": "Deze regel staat niet in de plantagenda."
@@ -852,7 +852,7 @@
     },
     "start_microgreens": {
       "name": "Kiemgroenten zaaien",
-      "description": "Start een kweekschaal met kiemgroenten. Moestuin houdt bij wanneer hij in het licht mag en wanneer je kunt oogsten.",
+      "description": "Start een kweekschaal met kiemgroenten. Harvestino houdt bij wanneer hij in het licht mag en wanneer je kunt oogsten.",
       "fields": {
         "crop": {
           "name": "Soort",

@@ -1,5 +1,5 @@
 /*
- * Moestuin check-ups: short questions on the Today page about how the plants are doing.
+ * Harvestino check-ups: short questions on the Today page about how the plants are doing.
  * After sowing and planting, while they grow, and after severe weather. One tap answers a question;
  * then there is advice when things go wrong, and room for a photo.
  * Used by moestuin-card.js, which keeps one element alive so the answers survive a redraw.
@@ -111,7 +111,7 @@ class MoestuinCheckups extends HTMLElement {
       this._render();
     } catch (err) {
       // The rest of the page works without the questions.
-      console.error("Moestuin: could not load the check-ups", err);
+      console.error("Harvestino: could not load the check-ups", err);
     }
   }
 
@@ -236,7 +236,7 @@ class MoestuinCheckups extends HTMLElement {
       this._busy = false;
       await this._load();
     } catch (err) {
-      console.error("Moestuin: could not save the answer", err);
+      console.error("Harvestino: could not save the answer", err);
       this._error = TEXTS[this._lang].failed;
       this._busy = false;
       this._render();
@@ -271,7 +271,7 @@ class MoestuinCheckups extends HTMLElement {
       await this._context.hass.callService("moestuin", "log_action", { plant: uid, action: "photo", photo });
       result.photos[uid] = "done";
     } catch (err) {
-      console.error("Moestuin: could not add the photo", err);
+      console.error("Harvestino: could not add the photo", err);
       delete result.photos[uid];
       this._error = TEXTS[this._lang].photo_failed;
     }

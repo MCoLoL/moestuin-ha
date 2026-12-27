@@ -16,7 +16,7 @@ async def test_active_pests(hass: HomeAssistant, entry, freezer: FrozenDateTimeF
     freezer.move_to("2027-07-10 12:00:00+02:00")
     await hass.services.async_call(DOMAIN, "add_plant", {"crop": "Tomaat"}, blocking=True)
     await hass.async_block_till_done()
-    state = hass.states.get("sensor.moestuin_pests_and_diseases_this_month")
+    state = hass.states.get("sensor.harvestino_pests_and_diseases_this_month")
     ids = {p["id"] for p in state.attributes["active"]}
     assert {"blight", "aphids", "whitefly"} <= ids
     assert "clubroot" not in ids
@@ -49,5 +49,5 @@ async def test_identify_problem(hass: HomeAssistant, entry, freezer: FrozenDateT
     assert result["match"] == "powdery_mildew" and result["known"]["name"] == "Echte meeldauw"
     assert len(result["remedies"]) == 3  # one from AI + two more from the built-in list, no duplicates
     await hass.async_block_till_done()
-    plant = hass.states.get("sensor.moestuin_my_garden").attributes["plants"][0]
+    plant = hass.states.get("sensor.harvestino_my_garden").attributes["plants"][0]
     assert plant["log"][-1]["action"] == "problem" and plant["own_photo"] == PHOTO

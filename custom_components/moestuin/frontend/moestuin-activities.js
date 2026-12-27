@@ -1,5 +1,5 @@
 /*
- * Moestuin activity calendar: everything to do in your own garden in the coming twelve months.
+ * Harvestino activity calendar: everything to do in your own garden in the coming twelve months.
  * An overview of the year per kind of work, and the jobs of one month with the plants they are for.
  * Used by moestuin-card.js, which keeps one element alive so the chosen month survives a redraw.
  * The calendar itself is worked out in activities.py.
@@ -134,7 +134,7 @@ class MoestuinActivities extends HTMLElement {
       if (!data.months.some((m) => this._key(m) === this._selected)) this._selected = this._key(data.months[0]);
       this._render();
     } catch (err) {
-      console.error("Moestuin: could not load the activities", err);
+      console.error("Harvestino: could not load the activities", err);
       if (request !== this._request) return;
       this._frame(`<p>${esc(this._t.failed)}</p><button class="primary" id="retry">${esc(this._t.retry)}</button>`);
       this.shadowRoot.querySelector("#retry").addEventListener("click", () => this._load());
@@ -309,7 +309,7 @@ class MoestuinActivities extends HTMLElement {
         await hass.callService("moestuin", "log_action", data);
       }
     } catch (err) {
-      console.error("Moestuin: could not record the job", err);
+      console.error("Harvestino: could not record the job", err);
       this._error = true;
     }
     this._busy = false;

@@ -10,7 +10,7 @@ from homeassistant.util import dt as dt_util
 from custom_components.moestuin.const import DOMAIN
 from custom_components.moestuin.notifications import build_messages
 
-SEEDS = "sensor.moestuin_seed_stock"
+SEEDS = "sensor.harvestino_seed_stock"
 
 
 async def test_seed_stock(hass: HomeAssistant, entry, separate_messages, freezer: FrozenDateTimeFactory) -> None:

@@ -1,4 +1,4 @@
-"""Sensors for the Moestuin integration."""
+"""Sensors for the Harvestino integration."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ async def async_setup_entry(
     entry: MoestuinConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up the Moestuin sensors."""
+    """Set up the Harvestino sensors."""
     entities: list[SensorEntity] = [
         CropDatabaseSensor(entry),
         GardenSensor(entry),

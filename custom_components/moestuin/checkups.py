@@ -599,7 +599,7 @@ def async_register_checkups(hass: HomeAssistant, loaded: Callable[[], MoestuinDa
         try:
             data = loaded()
         except ServiceValidationError:
-            connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Moestuin is not loaded")
+            connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Harvestino is not loaded")
             return
         connection.send_result(msg["id"], checkups(data, dt_util.now().date(), msg["language"]))
 

@@ -491,4 +491,4 @@ def ws_activities(hass: HomeAssistant, connection: websocket_api.ActiveConnectio
             result = activities(hass, entry.runtime_data, dt_util.now().date(), msg["language"])
             connection.send_result(msg["id"], result)
             return
-    connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Moestuin is not loaded")
+    connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Harvestino is not loaded")

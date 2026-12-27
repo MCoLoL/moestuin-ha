@@ -18,7 +18,7 @@ from custom_components.moestuin.task_weather import best_days
 from custom_components.moestuin.water import bed_water_status
 
 CROPS = CropDatabase.load()
-GARDEN = "sensor.moestuin_my_garden"
+GARDEN = "sensor.harvestino_my_garden"
 
 
 async def test_review_plant(hass: HomeAssistant, entry, separate_messages, freezer: FrozenDateTimeFactory) -> None:
@@ -90,7 +90,7 @@ def test_best_days_none_when_too_cold_or_wet() -> None:
 async def test_weather_sensor_has_best_days(hass: HomeAssistant, entry) -> None:
     """The weather sensor carries the best days for the card, for what is in the garden."""
     def shown() -> list[str]:
-        return [t["task"] for t in hass.states.get("sensor.moestuin_weather_today").attributes["best_days"]]
+        return [t["task"] for t in hass.states.get("sensor.harvestino_weather_today").attributes["best_days"]]
 
     # Nothing in the garden yet: nothing to feed or water.
     assert shown() == ["sow"]

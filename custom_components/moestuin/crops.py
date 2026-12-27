@@ -1,4 +1,4 @@
-"""Built-in crop database for the Moestuin integration."""
+"""Built-in crop database for the Harvestino integration."""
 
 from __future__ import annotations
 

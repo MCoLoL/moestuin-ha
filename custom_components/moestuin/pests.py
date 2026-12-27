@@ -200,7 +200,7 @@ def ws_pests(hass: HomeAssistant, connection: websocket_api.ActiveConnection, ms
         if entry.state is ConfigEntryState.LOADED:
             connection.send_result(msg["id"], pest_calendar(entry.runtime_data, dt_util.now().date(), msg["language"]))
             return
-    connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Moestuin is not loaded")
+    connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Harvestino is not loaded")
 
 
 def identify_structure(pest_ids: list[str]) -> dict[str, Any]:

@@ -1,5 +1,5 @@
 /*
- * Moestuin microgreens: grow on a tray indoors, all year round.
+ * Harvestino microgreens: grow on a tray indoors, all year round.
  * Used by moestuin-card.js; the list comes from the websocket command in microgreens.py,
  * the user's trays from the microgreens sensor.
  */
@@ -313,7 +313,7 @@ class MoestuinMicrogreens extends HTMLElement {
       this._list = microgreens.sort((a, b) => a.name.localeCompare(b.name));
       this._render();
     } catch (err) {
-      console.error("Moestuin: could not load the microgreens", err);
+      console.error("Harvestino: could not load the microgreens", err);
       this._frame(`<p>${esc(this._t.failed)}</p><button class="primary" id="retry">${esc(this._t.retry)}</button>`);
       this.shadowRoot.querySelector("#retry").addEventListener("click", () => this._load());
     }
@@ -338,7 +338,7 @@ class MoestuinMicrogreens extends HTMLElement {
       await this._context.hass.callService("moestuin", service, data);
       return true;
     } catch (err) {
-      console.error(`Moestuin: ${service} failed`, err);
+      console.error(`Harvestino: ${service} failed`, err);
       this._error = true;
       return false;
     }
