@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Harvestino integration.
  */
 
-const CARD_VERSION = "0.50.0";
+const CARD_VERSION = "0.51.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -175,6 +175,7 @@ const I18N = {
     no_weather: "Geen weergegevens. Kies een weerbron in de instellingen van Harvestino.",
     climate: {
       temperate: "West-Europa, zeeklimaat", continental: "Midden-Europa, landklimaat", cool: "Noord-Europa, koel", nordic: "Hoge noorden, korte zomer", mild: "Zuid-Europa, mild", warm: "Uiterste zuiden, bijna geen vorst", tropical: "Zonder vorst, tropisch",
+      cool_south: "Zuidelijk halfrond, koel hoogland", temperate_south: "Zuidelijk halfrond, gematigd met vorst", mild_south: "Zuidelijk halfrond, mild, lichte vorst", warm_south: "Zuidelijk halfrond, bijna geen vorst", subtropical_south: "Zuidelijk halfrond, subtropisch", tropical_south: "Zuidelijk halfrond, tropisch",
       auto: "op basis van je locatie", chosen: "zelf gekozen",
     },
     all_crops: "Alle gewassen. Voeg planten toe aan je moestuin om alleen die te zien.",
@@ -351,6 +352,7 @@ const I18N = {
     no_weather: "No weather data. Choose a weather source in the Harvestino settings.",
     climate: {
       temperate: "West Europe, maritime", continental: "Central Europe, continental", cool: "North Europe, cool", nordic: "Far north, short summer", mild: "South Europe, mild", warm: "Far south, almost no frost", tropical: "No frost, tropical",
+      cool_south: "Southern hemisphere, cool high country", temperate_south: "Southern hemisphere, temperate with frost", mild_south: "Southern hemisphere, mild, light frost", warm_south: "Southern hemisphere, almost no frost", subtropical_south: "Southern hemisphere, subtropical", tropical_south: "Southern hemisphere, tropical",
       auto: "from your location", chosen: "your choice",
     },
     all_crops: "All crops. Add plants to your garden to see only those.",
@@ -527,6 +529,7 @@ const I18N = {
     no_weather: "Pas de données météo. Choisissez une source météo dans les réglages de Harvestino.",
     climate: {
       temperate: "Europe de l'Ouest, océanique", continental: "Europe centrale, continental", cool: "Europe du Nord, frais", nordic: "Grand Nord, été court", mild: "Europe du Sud, doux", warm: "Extrême Sud, presque sans gel", tropical: "Sans gel, tropical",
+      cool_south: "Hémisphère sud, hauteurs fraîches", temperate_south: "Hémisphère sud, tempéré avec gel", mild_south: "Hémisphère sud, doux, gelées légères", warm_south: "Hémisphère sud, presque sans gel", subtropical_south: "Hémisphère sud, subtropical", tropical_south: "Hémisphère sud, tropical",
       auto: "d'après votre emplacement", chosen: "votre choix",
     },
     all_crops: "Toutes les cultures. Ajoutez des plantes à votre potager pour ne voir que celles-ci.",
@@ -703,6 +706,7 @@ const I18N = {
     no_weather: "Keine Wetterdaten. Wähle in den Harvestino-Einstellungen eine Wetterquelle.",
     climate: {
       temperate: "Westeuropa, Seeklima", continental: "Mitteleuropa, kontinental", cool: "Nordeuropa, kühl", nordic: "Hoher Norden, kurzer Sommer", mild: "Südeuropa, mild", warm: "Tiefer Süden, fast kein Frost", tropical: "Ohne Frost, tropisch",
+      cool_south: "Südhalbkugel, kühles Hochland", temperate_south: "Südhalbkugel, gemäßigt mit Frost", mild_south: "Südhalbkugel, mild, leichter Frost", warm_south: "Südhalbkugel, fast kein Frost", subtropical_south: "Südhalbkugel, subtropisch", tropical_south: "Südhalbkugel, tropisch",
       auto: "nach deinem Standort", chosen: "selbst gewählt",
     },
     all_crops: "Alle Kulturen. Füge Pflanzen zu deinem Garten hinzu, um nur diese zu sehen.",
@@ -1068,7 +1072,7 @@ class MoestuinCard extends HTMLElement {
     const texts = PLACE_TEXT[this._lang];
     const covered = place === "greenhouse" || place === "cold_frame";
     const climate = this._state("crop_database")?.attributes.climate;
-    return covered && ["warm", "tropical"].includes(climate) ? texts.hot_glass : texts.hint[place];
+    return covered && ["warm", "subtropical", "tropical"].includes((climate || "").replace("_south", "")) ? texts.hot_glass : texts.hint[place];
   }
 
   // Your latest season review of a crop (by crop id, or by name for own plants).
@@ -2327,6 +2331,7 @@ class MoestuinCard extends HTMLElement {
       language: this._lang,
       dark: Boolean(this._hass.themes?.darkMode),
       today: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`,
+      south: Boolean(this._state("crop_database")?.attributes.climate?.endsWith("_south")),
       bed: this._bedSel,
       size,
       beds: beds.map((b) => ({

@@ -171,6 +171,12 @@ TROPICAL: Final = "tropical"  # no frost at all: south Florida, Hawaii
 CONTINENTAL: Final = "continental"  # Central Europe: cold winters, warm summers
 COOL: Final = "cool"  # Scotland, southern Scandinavia, Atlantic Canada and high ground
 NORDIC: Final = "nordic"  # a short summer: the far north, the Canadian prairies, Alaska
-ZONES: Final = [TEMPERATE, CONTINENTAL, COOL, NORDIC, MILD, WARM, TROPICAL]
+# Humid summers and mild winters without real frost: Brisbane, Durban. Only used in the south.
+SUBTROPICAL: Final = "subtropical"
+# In the southern hemisphere the same climates have their seasons half a year later, see south.py.
+SOUTH: Final = "_south"
+NORTHERN_ZONES: Final = [TEMPERATE, CONTINENTAL, COOL, NORDIC, MILD, WARM, TROPICAL]
+SOUTHERN_ZONES: Final = [f"{zone}{SOUTH}" for zone in (COOL, TEMPERATE, MILD, WARM, SUBTROPICAL, TROPICAL)]
+ZONES: Final = [*NORTHERN_ZONES, *SOUTHERN_ZONES]
 # Here the cool season is the growing season; the months are in data/calendars.json.
-TURNED_AROUND: Final = (WARM, TROPICAL)
+TURNED_AROUND: Final = (WARM, SUBTROPICAL, TROPICAL, *(f"{zone}{SOUTH}" for zone in (WARM, SUBTROPICAL, TROPICAL)))

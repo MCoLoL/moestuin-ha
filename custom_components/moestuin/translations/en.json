@@ -99,7 +99,13 @@
         "nordic": "Far north, short summer (north of Scandinavia, Finland, Iceland; Canadian prairies, Alaska)",
         "mild": "South Europe, mild (south of France, Italy, coast of Spain; inland south-east of the USA, central California)",
         "warm": "Far south, almost no frost (Andalusia, Algarve, Sicily, Crete; Gulf coast, most of Florida, southern California)",
-        "tropical": "No frost, tropical (south Florida, Hawaii)"
+        "tropical": "No frost, tropical (south Florida, Hawaii)",
+        "cool_south": "Southern hemisphere, cool high country (Snowy Mountains; Sutherland, Dullstroom, Lesotho)",
+        "temperate_south": "Southern hemisphere, temperate with frost (Tasmania, Canberra, Ballarat; eastern Free State, Drakensberg foothills)",
+        "mild_south": "Southern hemisphere, mild with light frost (Melbourne, inland Victoria and New South Wales; Johannesburg, Pretoria, Bloemfontein)",
+        "warm_south": "Southern hemisphere, almost no frost (Sydney, Adelaide, Perth, Alice Springs; Cape Town, Gqeberha)",
+        "subtropical_south": "Southern hemisphere, subtropical (Brisbane, Gold Coast, north coast of New South Wales; Durban, Lowveld)",
+        "tropical_south": "Southern hemisphere, tropical (Darwin, Cairns, Broome)"
       }
     },
     "crop": {

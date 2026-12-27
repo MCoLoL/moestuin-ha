@@ -268,12 +268,15 @@ export function lifeOf(plant, look, today) {
   return { ...until(next < today && starts.some((s) => s >= today && s - next < 120) ? starts.find((s) => s >= today) : next), planned: true };
 }
 
-function stateAt(life, look, plant, day) {
+// In the south the seasons are half a year apart from those in the north.
+const seasonOf = (day, south) => (south ? ((monthOf(day) + 5) % 12) + 1 : monthOf(day));
+
+function stateAt(life, look, plant, day, south) {
   if (life.forever) {
     if (plant.start && day < life.start) return null;
     if (plant.gone && day > life.end) return null;
-    const age = plant.start && !life.planned ? Math.min(1, 0.45 + (day - life.start) / 400) : 1, month = monthOf(day);
-    return { g: age * SEASON[month - 1], ripe: (plant.months?.harvest || []).includes(month) && age > 0.6, open: month >= 5 && month <= 9, seed: false };
+    const age = plant.start && !life.planned ? Math.min(1, 0.45 + (day - life.start) / 400) : 1, month = seasonOf(day, south);
+    return { g: age * SEASON[month - 1], ripe: (plant.months?.harvest || []).includes(monthOf(day)) && age > 0.6, open: month >= 5 && month <= 9, seed: false };
   }
   if (day < life.start || day > life.end) return null;
   const g = Math.min(1, (day - life.start) / Math.max(1, life.ready - life.start));
@@ -421,7 +424,7 @@ export class MoestuinGardenView extends HTMLElement {
   get _t() { return TEXT[this._lang]; }
   _open() { return this._beds.find((b) => b.id === this._bed) || null; }
   _patch() { return this._open()?.patches.find((q) => q.id === this._plant) || null; }
-  _state(q, day = this._day) { return stateAt(q.life, q.k, q.plant, day); }
+  _state(q, day = this._day) { return stateAt(q.life, q.k, q.plant, day, this._data?.south); }
   _fire(name, detail) { this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true })); }
 
   // ---------- camera ----------
@@ -488,7 +491,7 @@ export class MoestuinGardenView extends HTMLElement {
   }
 
   _lawn(w, h) {
-    const m = monthOf(this._day), base = m < 3 || m > 11 ? "#c3cc9c" : m < 5 ? "#b9cd8e" : m < 9 ? "#a9cc78" : m < 11 ? "#b5c477" : "#c0c48a";
+    const m = seasonOf(this._day, this._data?.south), base = m < 3 || m > 11 ? "#c3cc9c" : m < 5 ? "#b9cd8e" : m < 9 ? "#a9cc78" : m < 11 ? "#b5c477" : "#c0c48a";
     return this._memo(`lawn${w}x${h}${base}`, () => {
       const S = Math.min(1.6, 1500 / Math.max(w, h)), u = Math.max(1, Math.max(w, h) / 760), o = canvasOf((w + 120) * S, (h + 120) * S), g = o.getContext("2d"), r = rng(9), p = [];
       g.scale(S, S); g.translate(60, 60);

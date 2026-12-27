@@ -99,7 +99,13 @@
         "nordic": "Hoher Norden, kurzer Sommer (Norden Skandinaviens, Finnland, Island; kanadische Prärie, Alaska)",
         "mild": "Südeuropa, mild (Südfrankreich, Italien, spanische Küste; Binnenland im Südosten der USA, Mitte Kaliforniens)",
         "warm": "Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta; Golfküste, größter Teil Floridas, Süden Kaliforniens)",
-        "tropical": "Ohne Frost, tropisch (Südflorida, Hawaii)"
+        "tropical": "Ohne Frost, tropisch (Südflorida, Hawaii)",
+        "cool_south": "Südhalbkugel, kühles Hochland (Snowy Mountains; Sutherland, Dullstroom, Lesotho)",
+        "temperate_south": "Südhalbkugel, gemäßigt mit Frost (Tasmanien, Canberra, Ballarat; Osten des Freistaats, Ausläufer der Drakensberge)",
+        "mild_south": "Südhalbkugel, mild mit leichtem Frost (Melbourne, Inland von Victoria und New South Wales; Johannesburg, Pretoria, Bloemfontein)",
+        "warm_south": "Südhalbkugel, fast kein Frost (Sydney, Adelaide, Perth, Alice Springs; Kapstadt, Gqeberha)",
+        "subtropical_south": "Südhalbkugel, subtropisch (Brisbane, Gold Coast, Nordküste von New South Wales; Durban, Lowveld)",
+        "tropical_south": "Südhalbkugel, tropisch (Darwin, Cairns, Broome)"
       }
     },
     "crop": {

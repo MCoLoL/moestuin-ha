@@ -806,3 +806,693 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Verveine citronnelle |  |  | avril - mai | mai - octobre |
 | Échalote |  |  | octobre - novembre | février - avril |
 | Épinard |  | octobre - février |  | novembre - mars |
+
+## Hémisphère sud, hauteurs fraîches (Snowy Mountains ; Sutherland, Dullstroom, Lesotho)
+
+| Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
+|---|---|---|---|---|
+| Ail |  |  | avril, octobre - novembre | janvier - février |
+| Ail des ours |  |  | mars | octobre - novembre |
+| Aneth |  | octobre - janvier |  | janvier - mars |
+| Artichaut | août - septembre |  | novembre | février - mars |
+| Asperge |  |  | octobre | novembre - décembre |
+| Aubergine | août - septembre |  | décembre | mars - avril |
+| Basilic | septembre - novembre |  | décembre | janvier - mars |
+| Betterave |  | octobre - janvier |  | février - avril |
+| Blette |  | octobre - janvier |  | janvier - mai |
+| Bourrache |  | octobre - décembre |  | janvier - mars |
+| Brocoli | septembre - novembre |  | novembre - janvier | février - avril |
+| Camomille |  | mars, octobre - novembre |  | janvier - février |
+| Capucine | novembre | décembre | décembre | janvier - mars |
+| Carotte |  | octobre - janvier |  | janvier - mai |
+| Cerfeuil |  | octobre - février |  | novembre - mai |
+| Chicorée endive | novembre - décembre | décembre - janvier | janvier - février | mars - mai |
+| Chicorée frisée | novembre - décembre | décembre - février | décembre - février | mars - mai |
+| Chou blanc | septembre - octobre |  | novembre - décembre | mars - mai |
+| Chou chinois | décembre - janvier | janvier | janvier - février | mars - mai |
+| Chou de Bruxelles | septembre - octobre | octobre | novembre - décembre | avril - août |
+| Chou de Milan | septembre - novembre |  | novembre - janvier | mars - août |
+| Chou frisé |  | octobre - décembre | décembre - janvier | avril - août |
+| Chou noir de Toscane | octobre | novembre | décembre - janvier | avril - août |
+| Chou pointu | août - septembre | octobre | octobre - novembre | janvier - mars |
+| Chou romanesco | octobre - novembre |  | novembre - décembre | mars - mai |
+| Chou rouge | septembre - octobre | octobre - novembre | novembre - décembre | mars - juin |
+| Chou-fleur | septembre - octobre |  | novembre - décembre | février - avril |
+| Chou-rave | septembre | octobre - janvier | octobre - janvier | janvier - avril |
+| Ciboulette | août - septembre | octobre - novembre | octobre - novembre | novembre - avril |
+| Ciboulette chinoise | septembre | octobre - novembre | novembre | décembre - avril |
+| Citronnelle | août - septembre |  | décembre | mars - avril |
+| Concombre | novembre |  | décembre | février - mars |
+| Coriandre |  | octobre - février |  | décembre - avril |
+| Cornichon | novembre | décembre | décembre | février - mars |
+| Courgette | novembre | décembre | décembre | février - mars |
+| Cresson alénois |  | octobre - février |  | novembre - avril |
+| Cresson de fontaine |  | octobre - février |  | décembre - avril |
+| Céleri branche | septembre - octobre |  | novembre - décembre | mars - avril |
+| Céleri à couper | septembre - octobre | octobre - janvier | novembre - décembre | janvier - mai |
+| Céleri-rave | août - septembre |  | novembre - décembre | mars - mai |
+| Endive (chicon) |  | novembre - décembre |  | mai - septembre |
+| Estragon |  |  | octobre - novembre | janvier - mars |
+| Fanes de navet |  | février, octobre - novembre |  | mars - avril, novembre - décembre |
+| Fenouil bulbeux | octobre | décembre - janvier | novembre - janvier | mars - avril |
+| Fraise |  |  | février, octobre - novembre | janvier - février |
+| Fève |  | octobre - novembre |  | janvier - février |
+| Haricot vert | novembre | décembre | décembre | février - mars |
+| Haricot à rames | novembre | décembre | décembre | février - mars |
+| Hysope | septembre - octobre |  | novembre | janvier - mars |
+| Immortelle (herbe à curry) |  |  | octobre - novembre | décembre - mars |
+| Laitue | août - septembre | octobre - février | octobre - février | décembre - avril |
+| Laitue iceberg | août - octobre | octobre - décembre | octobre - décembre | janvier - mars |
+| Laitue romaine | août - septembre | octobre - janvier | octobre - novembre | janvier - mars |
+| Laurier-sauce |  |  | novembre | janvier - décembre |
+| Lavande | août - septembre |  | octobre - novembre | janvier - février |
+| Livèche | septembre - octobre |  | octobre - novembre | décembre - avril |
+| Marjolaine | septembre - octobre |  | décembre | janvier - mars |
+| Maïs doux | novembre | décembre | décembre | mars - avril |
+| Melon | novembre |  | décembre | mars - avril |
+| Menthe |  |  | octobre - décembre | décembre - avril |
+| Mizuna |  | février, octobre - novembre |  | mars - mai, novembre - décembre |
+| Moutarde blanche (engrais vert) |  | octobre - février |  | décembre - mai |
+| Mâche |  | février |  | avril - septembre |
+| Mélisse | septembre - octobre | novembre | novembre | décembre - mars |
+| Navet |  | janvier - février, octobre - novembre |  | décembre - janvier, mars - mai |
+| Oca du Pérou | septembre - octobre |  | décembre | mai |
+| Oignon (bulbilles) |  |  | octobre - novembre | février - mars |
+| Oignon (semis) | août - septembre | octobre - novembre | octobre | mars - avril |
+| Oignon nouveau |  | octobre - février |  | décembre - avril |
+| Oignon rouge |  |  | octobre - novembre | février - mars |
+| Origan | septembre - octobre |  | novembre | janvier - avril |
+| Oseille |  | février, octobre - novembre |  | novembre - avril |
+| Pak choï |  | janvier - février, octobre - novembre |  | décembre - janvier, mars - avril |
+| Panais |  | octobre - novembre |  | avril - août |
+| Pastèque | novembre |  | décembre | mars - avril |
+| Persil | août - septembre | octobre - janvier | octobre - novembre | décembre - mai |
+| Persil tubéreux |  | octobre - novembre |  | mars - juin |
+| Petit pois |  | octobre - décembre |  | janvier - février |
+| Phacélie (engrais vert) |  | octobre - février |  | décembre - mai |
+| Physalis | septembre - octobre |  | décembre | mars - avril |
+| Piment | août - septembre |  | décembre | mars - avril |
+| Pimprenelle |  | février, octobre - novembre |  | novembre - avril |
+| Poireau | août - octobre | octobre | décembre - janvier | mars - septembre |
+| Pois mangetout |  | octobre - décembre |  | janvier - février |
+| Pois à écosser gris |  | octobre - novembre |  | janvier - février |
+| Poivron | août - septembre |  | décembre | mars - avril |
+| Pomme de terre |  |  | octobre - novembre | janvier - mars |
+| Potiron | novembre | décembre | décembre | mars |
+| Pourpier d'hiver |  | février |  | avril - septembre |
+| Pourpier d'été |  | décembre |  | janvier - mars |
+| Radicchio |  | décembre - janvier |  | mars - juin |
+| Radis |  | octobre - février |  | novembre - avril |
+| Radis daïkon |  | janvier - février, octobre - novembre |  | décembre - janvier, mars - mai |
+| Raifort |  |  | octobre - novembre | avril - juin |
+| Rhubarbe |  |  | avril, octobre - novembre | novembre - décembre |
+| Romarin |  |  | octobre - décembre | janvier - décembre |
+| Roquette |  | octobre - février |  | novembre - avril |
+| Sarriette annuelle | septembre - octobre | décembre | décembre | janvier - mars |
+| Sauge | septembre - octobre |  | novembre - décembre | décembre - avril |
+| Scorsonère |  | octobre - novembre |  | avril - septembre |
+| Shiso | septembre - octobre |  | décembre | janvier - mars |
+| Souci |  | octobre - novembre |  | janvier - avril |
+| Stévia |  |  | décembre | février - mars |
+| Thym | septembre - octobre |  | octobre - décembre | décembre - avril |
+| Tomate | septembre - octobre |  | décembre | février - mars |
+| Topinambour |  |  | octobre - novembre | avril - septembre |
+| Tétragone | novembre | décembre | décembre | février - mars |
+| Verveine citronnelle |  |  | novembre | janvier - mars |
+| Échalote |  |  | octobre - novembre | février - mars |
+| Épinard |  | février, octobre - novembre |  | mars - mai, novembre - décembre |
+
+## Hémisphère sud, tempéré avec gel (Tasmanie, Canberra, Ballarat ; est de l'État-Libre, contreforts du Drakensberg)
+
+| Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
+|---|---|---|---|---|
+| Ail |  |  | avril - mai, août - septembre | décembre - janvier |
+| Ail des ours |  |  | mars - avril | septembre - novembre |
+| Aneth |  | octobre - janvier |  | décembre - mars |
+| Artichaut | août - septembre |  | novembre | janvier - mars |
+| Asperge |  |  | octobre | octobre - décembre |
+| Aubergine | août - septembre |  | novembre - décembre | février - mars |
+| Basilic | septembre - novembre |  | novembre - décembre | décembre - mars |
+| Betterave |  | octobre - janvier |  | janvier - avril |
+| Blette |  | octobre - janvier |  | décembre - mai |
+| Bourrache |  | octobre - décembre |  | décembre - mars |
+| Brocoli | septembre - novembre |  | novembre - janvier | janvier - avril |
+| Camomille |  | mars, septembre - novembre |  | décembre - février |
+| Capucine | octobre | novembre - décembre | novembre | décembre - avril |
+| Carotte |  | septembre - janvier |  | décembre - mai |
+| Cerfeuil |  | septembre - mars |  | octobre - mai |
+| Chicorée endive | novembre - décembre | décembre - janvier | janvier - février | février - mai |
+| Chicorée frisée | novembre - décembre | décembre - février | décembre - février | février - mai |
+| Chou blanc | septembre - octobre |  | novembre - décembre | février - mai |
+| Chou chinois | décembre - janvier | janvier | janvier - février | mars - mai |
+| Chou de Bruxelles | septembre - octobre | octobre | novembre - décembre | avril - août |
+| Chou de Milan | septembre - novembre |  | novembre - janvier | mars - août |
+| Chou frisé |  | octobre - décembre | décembre - janvier | avril - août |
+| Chou noir de Toscane | octobre | novembre | décembre - janvier | avril - août |
+| Chou pointu | août - septembre | octobre | octobre - novembre | décembre - mars |
+| Chou romanesco | octobre - novembre |  | novembre - décembre | février - mai |
+| Chou rouge | septembre - octobre | octobre - novembre | novembre - décembre | février - juin |
+| Chou-fleur | septembre - octobre |  | novembre - décembre | janvier - avril |
+| Chou-rave | septembre | octobre - janvier | octobre - janvier | décembre - avril |
+| Ciboulette | août - septembre | septembre - novembre | octobre - novembre | octobre - avril |
+| Ciboulette chinoise | septembre | octobre - novembre | novembre | novembre - avril |
+| Citronnelle | août - septembre |  | décembre | février - avril |
+| Concombre | octobre - novembre |  | novembre - décembre | janvier - mars |
+| Coriandre |  | octobre - février |  | novembre - avril |
+| Cornichon | octobre - novembre | novembre - décembre | novembre - décembre | janvier - mars |
+| Courgette | octobre - novembre | novembre - décembre | novembre - décembre | janvier - avril |
+| Cresson alénois |  | septembre - mars |  | octobre - avril |
+| Cresson de fontaine |  | octobre - février |  | novembre - avril |
+| Céleri branche | septembre - octobre |  | novembre - décembre | février - avril |
+| Céleri à couper | septembre - octobre | octobre - janvier | novembre - décembre | décembre - mai |
+| Céleri-rave | août - septembre |  | novembre - décembre | mars - mai |
+| Endive (chicon) |  | novembre - décembre |  | mai - septembre |
+| Estragon |  |  | octobre - novembre | décembre - mars |
+| Fanes de navet |  | février - mars, septembre - novembre |  | mars - avril, octobre - décembre |
+| Fenouil bulbeux | octobre | décembre - janvier | novembre - janvier | février - avril |
+| Fraise |  |  | février - mars, septembre - octobre | décembre - janvier |
+| Fève |  | août - octobre |  | décembre - janvier |
+| Haricot vert | octobre | novembre - janvier | novembre - décembre | janvier - mars |
+| Haricot à rames | octobre | novembre - décembre | novembre - décembre | janvier - avril |
+| Hysope | septembre - octobre |  | novembre | décembre - mars |
+| Immortelle (herbe à curry) |  |  | octobre - novembre | novembre - mars |
+| Laitue | août - septembre | septembre - février | octobre - février | novembre - avril |
+| Laitue iceberg | août - octobre | octobre - décembre | octobre - décembre | décembre - mars |
+| Laitue romaine | août - septembre | octobre - janvier | octobre - novembre | décembre - mars |
+| Laurier-sauce |  |  | novembre | janvier - décembre |
+| Lavande | août - septembre |  | octobre - novembre | décembre - février |
+| Livèche | septembre - octobre |  | octobre - novembre | novembre - avril |
+| Marjolaine | septembre - octobre |  | novembre - décembre | décembre - mars |
+| Maïs doux | octobre - novembre | novembre - décembre | novembre - décembre | février - mars |
+| Melon | octobre |  | novembre - décembre | février - mars |
+| Menthe |  |  | octobre - décembre | novembre - avril |
+| Mizuna |  | février - mars, septembre - novembre |  | mars - mai, octobre - décembre |
+| Moutarde blanche (engrais vert) |  | septembre - mars |  | novembre - mai |
+| Mâche |  | février - mars |  | avril - septembre |
+| Mélisse | septembre - octobre | novembre | novembre | novembre - mars |
+| Navet |  | janvier - février, septembre - octobre |  | mars - mai, novembre - décembre |
+| Oca du Pérou | septembre - octobre |  | novembre | mai - juin |
+| Oignon (bulbilles) |  |  | septembre - octobre | janvier - février |
+| Oignon (semis) | août - septembre | septembre - octobre | octobre | février - mars |
+| Oignon nouveau |  | septembre - février |  | novembre - avril |
+| Oignon rouge |  |  | septembre - octobre | janvier - février |
+| Origan | septembre - octobre |  | novembre | décembre - avril |
+| Oseille |  | février, septembre - novembre |  | octobre - avril |
+| Pak choï |  | janvier - février, octobre - novembre |  | février - avril, novembre - décembre |
+| Panais |  | septembre - novembre |  | avril - août |
+| Pastèque | octobre - novembre |  | décembre | février - mars |
+| Persil | août - septembre | septembre - janvier | octobre - novembre | novembre - mai |
+| Persil tubéreux |  | septembre - novembre |  | mars - juin |
+| Petit pois |  | septembre - décembre |  | décembre - février |
+| Phacélie (engrais vert) |  | septembre - mars |  | novembre - mai |
+| Physalis | septembre - octobre |  | novembre - décembre | février - avril |
+| Piment | août - septembre |  | novembre - décembre | février - avril |
+| Pimprenelle |  | février, septembre - novembre |  | octobre - avril |
+| Poireau | août - octobre | octobre | décembre - janvier | mars - septembre |
+| Pois mangetout |  | septembre - décembre |  | décembre - février |
+| Pois à écosser gris |  | septembre - novembre |  | décembre - février |
+| Poivron | août - septembre |  | novembre - décembre | février - avril |
+| Pomme de terre |  |  | octobre - novembre | décembre - mars |
+| Potiron | octobre - novembre | novembre - décembre | novembre - décembre | mars - avril |
+| Pourpier d'hiver |  | février - mars |  | avril - septembre |
+| Pourpier d'été |  | novembre - janvier |  | décembre - mars |
+| Radicchio |  | décembre - janvier |  | mars - juin |
+| Radis |  | septembre - mars |  | octobre - avril |
+| Radis daïkon |  | janvier - février, septembre - octobre |  | mars - mai, novembre - décembre |
+| Raifort |  |  | septembre - octobre | avril - juin |
+| Rhubarbe |  |  | avril - mai, septembre - octobre | octobre - décembre |
+| Romarin |  |  | octobre - décembre | janvier - décembre |
+| Roquette |  | septembre - mars |  | octobre - avril |
+| Sarriette annuelle | septembre - octobre | novembre | novembre | décembre - mars |
+| Sauge | septembre - octobre |  | novembre - décembre | novembre - avril |
+| Scorsonère |  | septembre - novembre |  | avril - septembre |
+| Shiso | septembre - octobre |  | novembre - décembre | décembre - mars |
+| Souci |  | septembre - novembre |  | décembre - avril |
+| Stévia |  |  | novembre - décembre | janvier - mars |
+| Thym | septembre - octobre |  | octobre - décembre | novembre - avril |
+| Tomate | septembre - octobre |  | novembre - décembre | janvier - avril |
+| Topinambour |  |  | septembre - octobre | avril - septembre |
+| Tétragone | octobre | novembre | novembre - décembre | janvier - mars |
+| Verveine citronnelle |  |  | novembre | décembre - mars |
+| Échalote |  |  | août - octobre | janvier - février |
+| Épinard |  | février - mars, septembre - octobre |  | mars - mai, octobre - décembre |
+
+## Hémisphère sud, doux avec gelées légères (Melbourne, intérieur du Victoria et de la Nouvelle-Galles du Sud ; Johannesburg, Pretoria, Bloemfontein)
+
+| Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
+|---|---|---|---|---|
+| Ail |  |  | avril - mai, août - septembre | novembre - janvier |
+| Ail des ours |  |  | mars - avril | septembre - novembre |
+| Aneth |  | septembre - janvier |  | novembre - avril |
+| Artichaut | août - septembre |  | octobre - novembre | décembre - avril |
+| Asperge |  |  | septembre - octobre | octobre - décembre |
+| Aubergine | août - septembre |  | octobre - décembre | janvier - avril |
+| Basilic | août - novembre |  | octobre - décembre | novembre - avril |
+| Betterave |  | septembre - janvier |  | décembre - mai |
+| Blette |  | septembre - janvier |  | novembre - mai |
+| Bourrache |  | septembre - décembre |  | novembre - avril |
+| Brocoli | août - janvier |  | octobre - mars | décembre - juin |
+| Camomille |  | mars - avril, août - novembre |  | novembre - février |
+| Capucine | septembre - octobre | octobre - décembre | octobre - novembre | novembre - avril |
+| Carotte |  | août - janvier |  | novembre - mai |
+| Cerfeuil |  | août - avril |  | octobre - mai |
+| Chicorée endive | novembre - décembre | décembre - janvier | janvier - février | février - mai |
+| Chicorée frisée | novembre - décembre | décembre - mars | décembre - février | février - mai |
+| Chou blanc | décembre - janvier, août - octobre |  | février - mars, octobre - décembre | février - juin |
+| Chou chinois | décembre - janvier | janvier | janvier - février | mars - mai |
+| Chou de Bruxelles | août - octobre | septembre - octobre | octobre - décembre | avril - août |
+| Chou de Milan | août - janvier |  | octobre - mars | mars - août |
+| Chou frisé |  | septembre - décembre | décembre - janvier | avril - août |
+| Chou noir de Toscane | septembre - octobre | novembre | décembre - janvier | avril - août |
+| Chou pointu | août - septembre | septembre - octobre | septembre - novembre | novembre - avril |
+| Chou romanesco | septembre - janvier |  | février - mars, octobre - décembre | février - juin |
+| Chou rouge | décembre - janvier, août - octobre | janvier, septembre - novembre | février - mars, octobre - décembre | février - juin |
+| Chou-fleur | décembre - janvier, août - octobre |  | février - mars, octobre - décembre | décembre - juin |
+| Chou-rave | août - septembre | septembre - janvier | septembre - janvier | novembre - mai |
+| Ciboulette | août - septembre | août - novembre | septembre - novembre | octobre - mai |
+| Ciboulette chinoise | août - septembre | septembre - novembre | octobre - novembre | octobre - mai |
+| Citronnelle | août - septembre |  | novembre - décembre | janvier - avril |
+| Concombre | septembre - novembre |  | octobre - décembre | décembre - avril |
+| Coriandre |  | septembre - mars |  | octobre - mai |
+| Cornichon | septembre - novembre | octobre - décembre | octobre - décembre | décembre - avril |
+| Courgette | septembre - novembre | octobre - décembre | octobre - décembre | décembre - avril |
+| Cresson alénois |  | août - avril |  | octobre - mai |
+| Cresson de fontaine |  | septembre - mars |  | octobre - mai |
+| Céleri branche | août - octobre |  | octobre - décembre | février - mai |
+| Céleri à couper | août - octobre | septembre - janvier | octobre - décembre | novembre - mai |
+| Céleri-rave | août - septembre |  | octobre - décembre | mars - mai |
+| Endive (chicon) |  | novembre - décembre |  | mai - septembre |
+| Estragon |  |  | septembre - novembre | novembre - avril |
+| Fanes de navet |  | février - avril, août - novembre |  | mars - mai, octobre - décembre |
+| Fenouil bulbeux | septembre - octobre | décembre - janvier | octobre - janvier | février - mai |
+| Fraise |  |  | février - mars, août - octobre | novembre - janvier |
+| Fève |  | avril - mai, août - octobre |  | novembre - janvier |
+| Haricot vert | septembre - octobre | octobre - janvier | octobre - décembre | décembre - avril |
+| Haricot à rames | septembre - octobre | octobre - décembre | octobre - décembre | décembre - avril |
+| Hysope | août - octobre |  | octobre - novembre | novembre - avril |
+| Immortelle (herbe à curry) |  |  | septembre - novembre | octobre - avril |
+| Laitue | août - septembre | août - mars | septembre - février | octobre - mai |
+| Laitue iceberg | août - octobre | septembre - décembre | septembre - décembre | novembre - avril |
+| Laitue romaine | août - septembre | septembre - janvier | septembre - novembre | novembre - avril |
+| Laurier-sauce |  |  | octobre - novembre | janvier - décembre |
+| Lavande | août - septembre |  | septembre - novembre | novembre - février |
+| Livèche | août - octobre |  | septembre - novembre | octobre - mai |
+| Marjolaine | août - octobre |  | octobre - décembre | novembre - avril |
+| Maïs doux | septembre - novembre | octobre - décembre | octobre - décembre | janvier - avril |
+| Melon | septembre - octobre |  | octobre - décembre | janvier - avril |
+| Menthe |  |  | septembre - décembre | octobre - mai |
+| Mizuna |  | février - avril, août - novembre |  | mars - mai, octobre - décembre |
+| Moutarde blanche (engrais vert) |  | août - avril |  | octobre - mai |
+| Mâche |  | février - avril |  | avril - septembre |
+| Mélisse | août - octobre | novembre | octobre - novembre | octobre - avril |
+| Navet |  | janvier - mars, août - octobre |  | mars - mai, octobre - décembre |
+| Oca du Pérou | août - octobre |  | octobre - novembre | mai - juin |
+| Oignon (bulbilles) |  |  | août - octobre | décembre - février |
+| Oignon (semis) | août - septembre | avril - mai, août - octobre | septembre - octobre | février - avril, novembre - décembre |
+| Oignon nouveau |  | août - mars |  | octobre - mai |
+| Oignon rouge |  |  | août - octobre | décembre - février |
+| Origan | août - octobre |  | octobre - novembre | novembre - mai |
+| Oseille |  | février - mars, août - novembre |  | octobre - mai |
+| Pak choï |  | janvier - mars, septembre - novembre |  | février - mai, octobre - décembre |
+| Panais |  | août - novembre |  | avril - août |
+| Pastèque | septembre - novembre |  | novembre - décembre | janvier - avril |
+| Persil | août - septembre | août - janvier | septembre - novembre | octobre - mai |
+| Persil tubéreux |  | août - novembre |  | mars - juin |
+| Petit pois |  | août - décembre |  | novembre - février |
+| Phacélie (engrais vert) |  | août - avril |  | octobre - mai |
+| Physalis | août - octobre |  | octobre - décembre | janvier - avril |
+| Piment | août - septembre |  | octobre - décembre | janvier - avril |
+| Pimprenelle |  | février - mars, août - novembre |  | octobre - mai |
+| Poireau | août - octobre | septembre - octobre | décembre - janvier | mars - septembre |
+| Pois mangetout |  | août - décembre |  | novembre - février |
+| Pois à écosser gris |  | août - novembre |  | novembre - février |
+| Poivron | août - septembre |  | octobre - décembre | janvier - avril |
+| Pomme de terre |  |  | septembre - novembre | novembre - avril |
+| Potiron | septembre - novembre | octobre - décembre | octobre - décembre | mars - avril |
+| Pourpier d'hiver |  | février - avril |  | avril - septembre |
+| Pourpier d'été |  | octobre - janvier |  | novembre - avril |
+| Radicchio |  | décembre - janvier |  | mars - juin |
+| Radis |  | août - avril |  | octobre - mai |
+| Radis daïkon |  | janvier - mars, août - octobre |  | mars - mai, octobre - décembre |
+| Raifort |  |  | août - octobre | avril - juin |
+| Rhubarbe |  |  | avril - mai, août - octobre | octobre - décembre |
+| Romarin |  |  | septembre - décembre | janvier - décembre |
+| Roquette |  | août - avril |  | octobre - mai |
+| Sarriette annuelle | août - octobre | octobre - novembre | octobre - novembre | novembre - avril |
+| Sauge | août - octobre |  | octobre - décembre | octobre - mai |
+| Scorsonère |  | août - novembre |  | avril - septembre |
+| Shiso | août - octobre |  | octobre - décembre | novembre - avril |
+| Souci |  | août - novembre |  | novembre - mai |
+| Stévia |  |  | octobre - décembre | décembre - avril |
+| Thym | août - octobre |  | septembre - décembre | octobre - mai |
+| Tomate | août - octobre |  | octobre - décembre | décembre - avril |
+| Topinambour |  |  | août - octobre | avril - septembre |
+| Tétragone | septembre - octobre | octobre - novembre | octobre - décembre | décembre - avril |
+| Verveine citronnelle |  |  | octobre - novembre | novembre - avril |
+| Échalote |  |  | août - octobre | décembre - février |
+| Épinard |  | février - avril, août - octobre |  | mars - mai, octobre - décembre |
+
+## Hémisphère sud, presque sans gel (Sydney, Adélaïde, Perth, Alice Springs ; Le Cap, Gqeberha)
+
+| Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
+|---|---|---|---|---|
+| Ail |  |  | avril - mai | novembre - décembre |
+| Ail des ours |  |  | mars - avril | septembre - novembre |
+| Aneth |  | mars - septembre |  | avril - novembre |
+| Artichaut | février - mars |  | avril - mai, août | septembre - décembre |
+| Asperge |  |  | septembre - octobre | octobre - décembre |
+| Aubergine | juillet - août |  | octobre - novembre | décembre - avril |
+| Basilic | août - septembre |  | octobre - novembre | novembre - avril |
+| Betterave |  | mars - octobre |  | mai - décembre |
+| Blette |  | mars - octobre |  | mai - décembre |
+| Bourrache |  | avril - mai, août |  | septembre - décembre |
+| Brocoli | février - avril |  | avril - juillet | juin - novembre |
+| Camomille |  | avril - mai, août |  | septembre - décembre |
+| Capucine | août | septembre - octobre | septembre | novembre - mai |
+| Carotte |  | mars - septembre |  | juin - décembre |
+| Cerfeuil |  | mars - septembre |  | avril - novembre |
+| Chicorée endive | février - mars | mars - avril | avril - mai | mai - septembre |
+| Chicorée frisée | février - mars | mars - avril | avril - mai | mai - septembre |
+| Chou blanc | février - avril |  | avril - juillet | juin - novembre |
+| Chou chinois | février - avril | mars - avril | avril - juillet | juin - novembre |
+| Chou de Bruxelles | février - avril | mars - avril | avril - juillet | juin - novembre |
+| Chou de Milan | février - avril |  | avril - juillet | juin - novembre |
+| Chou frisé |  | mars - juillet | avril - août | mai - novembre |
+| Chou noir de Toscane | février - avril | mars - juillet | avril - août | mai - novembre |
+| Chou pointu | février - avril | mars - avril | avril - juillet | juin - novembre |
+| Chou romanesco | février - avril |  | avril - juillet | juin - novembre |
+| Chou rouge | février - avril | mars - avril | avril - juillet | juin - novembre |
+| Chou-fleur | février - avril |  | avril - juillet | juin - novembre |
+| Chou-rave | février - avril | mars - juillet | avril - août | mai - novembre |
+| Ciboulette | août - septembre | août - novembre | septembre - novembre | octobre - mai |
+| Ciboulette chinoise | août - septembre | septembre - novembre | octobre - novembre | octobre - mai |
+| Citronnelle | juillet |  | octobre | janvier - mai |
+| Concombre | septembre |  | octobre - novembre | décembre - février |
+| Coriandre |  | mars - septembre |  | avril - novembre |
+| Cornichon | septembre | octobre - novembre | octobre - novembre | décembre - février |
+| Courgette | août - septembre | février, septembre - novembre | septembre - novembre | novembre - avril |
+| Cresson alénois |  | mars - septembre |  | avril - novembre |
+| Cresson de fontaine |  | mars - septembre |  | avril - novembre |
+| Céleri branche | janvier - mars |  | avril - mai | juillet - novembre |
+| Céleri à couper | janvier - mars | février - mars | avril - mai | juillet - novembre |
+| Céleri-rave | janvier - mars |  | avril - mai | juillet - novembre |
+| Endive (chicon) |  | novembre - décembre |  | mai - septembre |
+| Estragon |  |  | septembre - novembre | novembre - avril |
+| Fanes de navet |  | mars - septembre |  | avril - novembre |
+| Fenouil bulbeux | janvier - mars | février - mars | avril - mai | juillet - novembre |
+| Fraise |  |  | avril - mai | août - novembre |
+| Fève |  | avril - juillet |  | septembre - novembre |
+| Haricot vert | septembre | février, septembre - novembre | octobre - novembre | novembre - janvier, avril - mai |
+| Haricot à rames | septembre | février, septembre - novembre | octobre - novembre | novembre - janvier, avril - mai |
+| Hysope | août - octobre |  | octobre - novembre | novembre - avril |
+| Immortelle (herbe à curry) |  |  | septembre - novembre | octobre - avril |
+| Laitue | février - avril, juillet | mars - mai, juillet - août | avril - mai, août - septembre | mai - novembre |
+| Laitue iceberg | février - avril, juillet | mars - mai, juillet - août | avril - mai, août - septembre | mai - novembre |
+| Laitue romaine | février - avril, juillet | mars - mai, juillet - août | avril - mai, août - septembre | mai - novembre |
+| Laurier-sauce |  |  | octobre - novembre | janvier - décembre |
+| Lavande | août - septembre |  | septembre - novembre | novembre - février |
+| Livèche | août - octobre |  | septembre - novembre | octobre - mai |
+| Marjolaine | juillet - août |  | septembre - octobre | novembre - avril |
+| Maïs doux | septembre | septembre - novembre | octobre | décembre - février |
+| Melon | septembre |  | octobre - novembre | janvier - février |
+| Menthe |  |  | septembre - décembre | octobre - mai |
+| Mizuna |  | mars - septembre |  | avril - novembre |
+| Moutarde blanche (engrais vert) |  | mars - mai, juillet - août |  | mai - novembre |
+| Mâche |  | avril - août |  | mai - octobre |
+| Mélisse | août - octobre | novembre | octobre - novembre | octobre - avril |
+| Navet |  | mars - août |  | mai - octobre |
+| Oca du Pérou | juillet - août |  | septembre | mai - juin |
+| Oignon (bulbilles) |  |  | avril - juillet | octobre - décembre |
+| Oignon (semis) | mars - avril | avril - mai | mai - juillet | novembre - décembre |
+| Oignon nouveau |  | mars - septembre |  | mai - décembre |
+| Oignon rouge |  |  | avril - juillet | octobre - décembre |
+| Origan | août - octobre |  | octobre - novembre | novembre - mai |
+| Oseille |  | février - mars, août - novembre |  | octobre - mai |
+| Pak choï |  | mars - avril |  | juin - novembre |
+| Panais |  | avril - mai, juillet - août |  | août - novembre |
+| Pastèque | septembre |  | octobre - novembre | janvier - février |
+| Persil | mars | mars - septembre | avril - mai | mai - décembre |
+| Persil tubéreux |  | avril - mai, juillet - août |  | août - novembre |
+| Petit pois |  | avril - août |  | août - novembre |
+| Phacélie (engrais vert) |  | avril - mai, août |  | septembre - décembre |
+| Physalis | juillet - août |  | septembre - octobre | décembre - mars |
+| Piment | juillet - août |  | octobre - novembre | décembre - avril |
+| Pimprenelle |  | février - mars, août - novembre |  | octobre - mai |
+| Poireau | février - mars | mars - avril | avril - mai | août - novembre |
+| Pois mangetout |  | avril - août |  | août - novembre |
+| Pois à écosser gris |  | avril - août |  | août - novembre |
+| Poivron | juillet - août |  | octobre - novembre | décembre - avril |
+| Pomme de terre |  |  | juillet - septembre | octobre - décembre |
+| Potiron | septembre | octobre - décembre | octobre - novembre | janvier - avril |
+| Pourpier d'hiver |  | avril - août |  | mai - octobre |
+| Pourpier d'été |  | septembre - novembre |  | novembre - avril |
+| Radicchio |  | mars - avril |  | mai - septembre |
+| Radis |  | mars - octobre |  | avril - novembre |
+| Radis daïkon |  | mars - août |  | mai - octobre |
+| Raifort |  |  | août - octobre | avril - juin |
+| Rhubarbe |  |  | avril - mai, août - octobre | octobre - décembre |
+| Romarin |  |  | septembre - décembre | janvier - décembre |
+| Roquette |  | mars - septembre |  | avril - novembre |
+| Sarriette annuelle | juillet - août | septembre | septembre | novembre - avril |
+| Sauge | août - octobre |  | octobre - décembre | octobre - mai |
+| Scorsonère |  | avril - mai, juillet - août |  | août - novembre |
+| Shiso | août - septembre |  | octobre - novembre | novembre - avril |
+| Souci |  | avril - mai, août |  | septembre - décembre |
+| Stévia |  |  | septembre - octobre | décembre - avril |
+| Thym | août - octobre |  | septembre - décembre | octobre - mai |
+| Tomate | juillet - août |  | septembre - octobre | décembre - mars |
+| Topinambour |  |  | août - octobre | avril - septembre |
+| Tétragone | août | septembre | septembre - octobre | décembre - avril |
+| Verveine citronnelle |  |  | octobre - novembre | novembre - avril |
+| Échalote |  |  | avril - juillet | octobre - décembre |
+| Épinard |  | avril - août |  | mai - octobre |
+
+## Hémisphère sud, subtropical (Brisbane, Gold Coast, côte nord de la Nouvelle-Galles du Sud ; Durban, Lowveld)
+
+| Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
+|---|---|---|---|---|
+| Ail |  |  | mars - mai | septembre - novembre |
+| Ail des ours |  |  | mars - avril | septembre - novembre |
+| Aneth |  | mars - septembre |  | avril - octobre |
+| Artichaut | février - mars |  | avril - mai | août - novembre |
+| Asperge |  |  | septembre - octobre | octobre - décembre |
+| Aubergine | janvier, juillet - août |  | février, septembre - octobre | décembre - juin |
+| Basilic | juillet - août |  | janvier - février, septembre - novembre | octobre - juin |
+| Betterave |  | février - septembre |  | avril - décembre |
+| Blette |  | février - septembre |  | avril - décembre |
+| Bourrache |  | avril - mai, août |  | septembre - décembre |
+| Brocoli | février - mai |  | mars - juillet | mai - octobre |
+| Camomille |  | avril - mai, août |  | septembre - décembre |
+| Capucine | août | septembre - octobre | septembre | novembre - mai |
+| Carotte |  | février - septembre |  | avril - décembre |
+| Cerfeuil |  | mars - septembre |  | avril - octobre |
+| Chicorée endive | février - mars | mars - mai | avril - mai | mai - septembre |
+| Chicorée frisée | février - mars | mars - mai | avril - mai | mai - septembre |
+| Chou blanc | février - mai |  | mars - juillet | mai - octobre |
+| Chou chinois | février - mai | mars - avril | mars - juillet | mai - octobre |
+| Chou de Bruxelles | février - mai | mars - avril | mars - juillet | mai - octobre |
+| Chou de Milan | février - mai |  | mars - juillet | mai - octobre |
+| Chou frisé |  | mars - juin | mars - juillet | mai - octobre |
+| Chou noir de Toscane | février - mai | mars - juin | mars - juillet | mai - octobre |
+| Chou pointu | février - mai | mars - avril | mars - juillet | mai - octobre |
+| Chou romanesco | février - mai |  | mars - juillet | mai - octobre |
+| Chou rouge | février - mai | mars - avril | mars - juillet | mai - octobre |
+| Chou-fleur | février - mai |  | mars - juillet | mai - octobre |
+| Chou-rave | février - mai | mars - juin | mars - juillet | mai - octobre |
+| Ciboulette | août - septembre | août - novembre | septembre - novembre | octobre - mai |
+| Ciboulette chinoise | août - septembre | septembre - novembre | octobre - novembre | octobre - mai |
+| Citronnelle | juillet |  | octobre | janvier - mai |
+| Concombre | juillet - août |  | février - mars, août - octobre | octobre - janvier, avril - mai |
+| Coriandre |  | mars - septembre |  | avril - octobre |
+| Cornichon | juillet - août | février - mars, août - septembre | février - mars, août - octobre | octobre - janvier, avril - mai |
+| Courgette | juillet - août | février - mars, août - octobre | février - mars, août - octobre | septembre - janvier, avril - juin |
+| Cresson alénois |  | mars - septembre |  | avril - octobre |
+| Cresson de fontaine |  | mars - septembre |  | avril - octobre |
+| Céleri branche | janvier - mars |  | mars - juin | juin - octobre |
+| Céleri à couper | janvier - mars | février - mars | mars - juin | juin - octobre |
+| Céleri-rave | janvier - mars |  | mars - juin | juin - octobre |
+| Endive (chicon) |  | novembre - décembre |  | mai - septembre |
+| Estragon |  |  | septembre - novembre | novembre - avril |
+| Fanes de navet |  | mars - septembre |  | avril - octobre |
+| Fenouil bulbeux | janvier - mars | février - mars | mars - juin | juin - octobre |
+| Fraise |  |  | avril - mai | juin - octobre |
+| Fève |  | mars - juin |  | juillet - septembre |
+| Haricot vert | août | février - mars, août - septembre | avril, septembre | avril - juillet, octobre - décembre |
+| Haricot à rames | août | février - mars, août - septembre | avril, septembre | avril - juillet, octobre - décembre |
+| Hysope | août - octobre |  | octobre - novembre | novembre - avril |
+| Immortelle (herbe à curry) |  |  | septembre - novembre | octobre - avril |
+| Laitue | février - août | mars - août | mars - septembre | avril - octobre |
+| Laitue iceberg | février - août | mars - août | mars - septembre | avril - octobre |
+| Laitue romaine | février - août | mars - août | mars - septembre | avril - octobre |
+| Laurier-sauce |  |  | octobre - novembre | janvier - décembre |
+| Lavande | août - septembre |  | septembre - novembre | novembre - février |
+| Livèche | août - octobre |  | septembre - novembre | octobre - mai |
+| Marjolaine | juillet - août |  | septembre - octobre | novembre - avril |
+| Maïs doux | août | janvier - février, août - octobre | septembre | novembre - janvier, avril - mai |
+| Melon | août |  | septembre - octobre | novembre - février |
+| Menthe |  |  | septembre - décembre | octobre - mai |
+| Mizuna |  | mars - septembre |  | avril - octobre |
+| Moutarde blanche (engrais vert) |  | mars - mai, juillet - août |  | mai - novembre |
+| Mâche |  | mars - juillet |  | mai - septembre |
+| Mélisse | août - octobre | novembre | octobre - novembre | octobre - avril |
+| Navet |  | mars - juillet |  | mai - septembre |
+| Oca du Pérou | juillet - août |  | septembre | mai - juin |
+| Oignon (bulbilles) |  |  | avril - mai | août - novembre |
+| Oignon (semis) | mars - avril | avril - mai | mai - juin | septembre - novembre |
+| Oignon nouveau |  | février - septembre |  | avril - décembre |
+| Oignon rouge |  |  | avril - mai | août - novembre |
+| Origan | août - octobre |  | octobre - novembre | novembre - mai |
+| Oseille |  | février - mars, août - novembre |  | octobre - mai |
+| Pak choï |  | mars - avril |  | mai - octobre |
+| Panais |  | mars - juin |  | juillet - octobre |
+| Pastèque | août |  | septembre - octobre | novembre - février |
+| Persil | mars | mars - août | avril - mai | avril - novembre |
+| Persil tubéreux |  | mars - juin |  | juillet - octobre |
+| Petit pois |  | mars - juillet |  | juin - septembre |
+| Phacélie (engrais vert) |  | avril - mai, août |  | septembre - décembre |
+| Physalis | janvier - février, juillet - août |  | février - mars, août - septembre | mai - juillet, octobre - décembre |
+| Piment | janvier, juillet - août |  | février, septembre - octobre | décembre - juin |
+| Pimprenelle |  | février - mars, août - novembre |  | octobre - mai |
+| Poireau | février - mars | mars - avril | avril - mai | juillet - octobre |
+| Pois mangetout |  | mars - juillet |  | juin - septembre |
+| Pois à écosser gris |  | mars - juillet |  | juin - septembre |
+| Poivron | janvier, juillet - août |  | février, septembre - octobre | décembre - juin |
+| Pomme de terre |  |  | juillet - septembre | octobre - décembre |
+| Potiron | août | janvier, août - octobre | janvier, septembre - octobre | décembre - juin |
+| Pourpier d'hiver |  | mars - juillet |  | mai - septembre |
+| Pourpier d'été |  | septembre - novembre |  | novembre - avril |
+| Radicchio |  | mars - mai |  | mai - septembre |
+| Radis |  | mars - septembre |  | avril - octobre |
+| Radis daïkon |  | mars - juillet |  | mai - septembre |
+| Raifort |  |  | août - octobre | avril - juin |
+| Rhubarbe |  |  | avril - mai, août - octobre | octobre - décembre |
+| Romarin |  |  | septembre - décembre | janvier - décembre |
+| Roquette |  | mars - septembre |  | avril - octobre |
+| Sarriette annuelle | juillet - août | septembre | septembre | novembre - avril |
+| Sauge | août - octobre |  | octobre - décembre | octobre - mai |
+| Scorsonère |  | mars - juin |  | juillet - octobre |
+| Shiso | juillet - août |  | janvier - février, septembre - novembre | octobre - juin |
+| Souci |  | avril - mai, août |  | septembre - décembre |
+| Stévia |  |  | septembre - octobre | décembre - avril |
+| Thym | août - octobre |  | septembre - décembre | octobre - mai |
+| Tomate | janvier - février, juillet - août |  | février - mars, août - septembre | mai - juillet, octobre - décembre |
+| Topinambour |  |  | août - octobre | avril - septembre |
+| Tétragone | août | septembre | septembre - octobre | décembre - avril |
+| Verveine citronnelle |  |  | octobre - novembre | novembre - avril |
+| Échalote |  |  | avril - mai | août - novembre |
+| Épinard |  | mars - juillet |  | mai - septembre |
+
+## Hémisphère sud, tropical (Darwin, Cairns, Broome)
+
+| Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
+|---|---|---|---|---|
+| Ail |  |  | avril - mai | octobre - novembre |
+| Ail des ours |  |  | mars - avril | septembre - novembre |
+| Aneth |  | avril - septembre |  | mai - octobre |
+| Artichaut | février - mars |  | avril - mai | août - novembre |
+| Asperge |  |  | septembre - octobre | octobre - décembre |
+| Aubergine | janvier - avril |  | mars - mai, juillet - août | mai - novembre |
+| Basilic | mars - mai, juillet - août |  | avril - octobre | mai - décembre |
+| Betterave |  | avril - juillet |  | juin - octobre |
+| Blette |  | mars - septembre |  | mai - novembre |
+| Bourrache |  | avril - mai, juillet |  | juillet - octobre |
+| Brocoli | février - avril |  | avril - juillet | juin - octobre |
+| Camomille |  | avril - mai, juillet |  | juillet - octobre |
+| Capucine | août | septembre - octobre | septembre | novembre - mai |
+| Carotte |  | mars - septembre |  | juin - novembre |
+| Cerfeuil |  | avril - septembre |  | mai - octobre |
+| Chicorée endive | février - avril | mars - mai, juillet - août | avril - mai, juillet - août | mai - octobre |
+| Chicorée frisée | février - avril | mars - mai, juillet - août | avril - mai, juillet - août | mai - octobre |
+| Chou blanc | février - avril |  | avril - juillet | juin - octobre |
+| Chou chinois | février - avril | mars - mai | avril - juillet | juin - octobre |
+| Chou de Bruxelles | février - avril | mars - mai | avril - juillet | juin - octobre |
+| Chou de Milan | février - avril |  | avril - juillet | juin - octobre |
+| Chou frisé |  | mars - juillet | avril - juillet | mai - octobre |
+| Chou noir de Toscane | février - avril | mars - juillet | avril - juillet | mai - octobre |
+| Chou pointu | février - avril | mars - mai | avril - juillet | juin - octobre |
+| Chou romanesco | février - avril |  | avril - juillet | juin - octobre |
+| Chou rouge | février - avril | mars - mai | avril - juillet | juin - octobre |
+| Chou-fleur | février - avril |  | avril - juillet | juin - octobre |
+| Chou-rave | février - avril | mars - juillet | avril - juillet | mai - octobre |
+| Ciboulette | août - septembre | août - novembre | septembre - novembre | octobre - mai |
+| Ciboulette chinoise | août - septembre | septembre - novembre | octobre - novembre | octobre - mai |
+| Citronnelle | juillet |  | octobre | janvier - mai |
+| Concombre | mars - avril, juillet |  | mars - août | mai - octobre |
+| Coriandre |  | avril - septembre |  | mai - octobre |
+| Cornichon | mars - avril, juillet | mars - août | mars - août | mai - octobre |
+| Courgette | février - avril, juillet | mars - septembre | mars - septembre | avril - novembre |
+| Cresson alénois |  | avril - septembre |  | mai - octobre |
+| Cresson de fontaine |  | avril - septembre |  | mai - octobre |
+| Céleri branche | février - avril |  | avril - juillet | juillet - octobre |
+| Céleri à couper | février - avril | mars - avril | avril - juillet | juillet - octobre |
+| Céleri-rave | février - avril |  | avril - juillet | juillet - octobre |
+| Endive (chicon) |  | novembre - décembre |  | mai - septembre |
+| Estragon |  |  | septembre - novembre | novembre - avril |
+| Fanes de navet |  | avril - septembre |  | mai - octobre |
+| Fenouil bulbeux | février - avril | mars - avril | avril - juillet | juillet - octobre |
+| Fraise |  |  | avril - mai | juin - octobre |
+| Fève |  | avril - juin |  | août - octobre |
+| Haricot vert | mars - avril | mars - septembre | mars - mai | mai - novembre |
+| Haricot à rames | mars - avril | mars - septembre | mars - mai | mai - novembre |
+| Hysope | août - octobre |  | octobre - novembre | novembre - avril |
+| Immortelle (herbe à curry) |  |  | septembre - novembre | octobre - avril |
+| Laitue | février - mai, juillet | mars - août | avril - août | mai - octobre |
+| Laitue iceberg | février - mai, juillet | mars - août | avril - août | mai - octobre |
+| Laitue romaine | février - mai, juillet | mars - août | avril - août | mai - octobre |
+| Laurier-sauce |  |  | octobre - novembre | janvier - décembre |
+| Lavande | août - septembre |  | septembre - novembre | novembre - février |
+| Livèche | août - octobre |  | septembre - novembre | octobre - mai |
+| Marjolaine | juillet - août |  | septembre - octobre | novembre - avril |
+| Maïs doux | mars - mai | avril - septembre | avril - mai | juillet - décembre |
+| Melon | mai - juillet |  | juin - septembre | septembre - décembre |
+| Menthe |  |  | septembre - décembre | octobre - mai |
+| Mizuna |  | avril - septembre |  | mai - octobre |
+| Moutarde blanche (engrais vert) |  | avril - juillet |  | mai - octobre |
+| Mâche |  | avril - août |  | mai - septembre |
+| Mélisse | août - octobre | novembre | octobre - novembre | octobre - avril |
+| Navet |  | mars - juillet |  | mai - septembre |
+| Oca du Pérou | juillet - août |  | septembre | mai - juin |
+| Oignon (bulbilles) |  |  | avril - mai | août - octobre |
+| Oignon (semis) | mars | avril | avril - mai | septembre - novembre |
+| Oignon nouveau |  | mars - septembre |  | mai - novembre |
+| Oignon rouge |  |  | avril - mai | août - octobre |
+| Origan | août - octobre |  | octobre - novembre | novembre - mai |
+| Oseille |  | février - mars, août - novembre |  | octobre - mai |
+| Pak choï |  | mars - mai |  | juin - octobre |
+| Panais |  | avril - juillet |  | août - octobre |
+| Pastèque | mai - juillet |  | juin - septembre | septembre - décembre |
+| Persil | mars | mars - juillet | avril - mai | mai - novembre |
+| Persil tubéreux |  | avril - juillet |  | août - octobre |
+| Petit pois |  | mai - août |  | juillet - octobre |
+| Phacélie (engrais vert) |  | avril - mai, juillet |  | juillet - octobre |
+| Physalis | février - mai |  | mars - juillet | mai - novembre |
+| Piment | janvier - avril |  | mars - mai, juillet - août | mai - novembre |
+| Pimprenelle |  | février - mars, août - novembre |  | octobre - mai |
+| Poireau | février - mars | mars - avril | avril - mai | juillet - octobre |
+| Pois mangetout |  | mai - août |  | juillet - octobre |
+| Pois à écosser gris |  | mai - août |  | juillet - octobre |
+| Poivron | janvier - avril |  | mars - mai, juillet - août | mai - novembre |
+| Pomme de terre |  |  | avril - juillet | juillet - octobre |
+| Potiron | février, juillet | février - mars, juillet - août | février - mars, juillet - août | mai - juillet, octobre - décembre |
+| Pourpier d'hiver |  | avril - août |  | mai - septembre |
+| Pourpier d'été |  | septembre - novembre |  | novembre - avril |
+| Radicchio |  | mars - mai, juillet - août |  | mai - octobre |
+| Radis |  | avril - septembre |  | mai - octobre |
+| Radis daïkon |  | mars - juillet |  | mai - septembre |
+| Raifort |  |  | août - octobre | avril - juin |
+| Rhubarbe |  |  | avril - mai, août - octobre | octobre - décembre |
+| Romarin |  |  | septembre - décembre | janvier - décembre |
+| Roquette |  | avril - septembre |  | mai - octobre |
+| Sarriette annuelle | juillet - août | septembre | septembre | novembre - avril |
+| Sauge | août - octobre |  | octobre - décembre | octobre - mai |
+| Scorsonère |  | avril - juillet |  | août - octobre |
+| Shiso | mars - mai, juillet - août |  | avril - octobre | mai - décembre |
+| Souci |  | avril - mai, juillet |  | juillet - octobre |
+| Stévia |  |  | septembre - octobre | décembre - avril |
+| Thym | août - octobre |  | septembre - décembre | octobre - mai |
+| Tomate | février - mai |  | mars - juillet | mai - novembre |
+| Topinambour |  |  | août - octobre | avril - septembre |
+| Tétragone | août | septembre | septembre - octobre | décembre - avril |
+| Verveine citronnelle |  |  | octobre - novembre | novembre - avril |
+| Échalote |  |  | avril - mai | août - octobre |
+| Épinard |  | avril - août |  | mai - septembre |

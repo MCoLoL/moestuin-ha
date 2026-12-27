@@ -11,6 +11,8 @@ trial found an effect, and "tradition" when gardeners do it but the effect is no
 - onions and carrot fly: Uvah & Coaker 1984 (only while the onions are young)
 - clover and cabbage root fly: Finch & Collier; they found that a strong smell adds nothing
 - sweet alyssum and aphids: USDA-ARS and UC trials in lettuce
+Pests of the southern hemisphere: Agriculture Victoria (fruit fly) and Farmer's Weekly South Africa
+(bollworm, cutworm, potato ladybird).
 Run: python tools/gen_pests.py
 """
 import json
@@ -25,6 +27,7 @@ CABBAGES = ["kale", "brussels_sprouts", "broccoli", "cauliflower", "cabbage", "r
 ONIONS = ["onion", "onion_seed", "red_onion", "shallot", "spring_onion", "garlic", "leek"]
 LETTUCES = ["lettuce", "iceberg_lettuce", "romaine", "butterhead", "oak_leaf", "batavia"]
 SQUASHES = ["courgette", "round_courgette", "pattypan", "pumpkin", "butternut", "hokkaido", "spaghetti_squash"]
+FRUITS = ["tomato", "bell_pepper", "chili_pepper", "eggplant"]
 BEANS = ["green_bean", "runner_bean", "broad_bean"]
 
 # id, kind, emoji, months, crops, nl name, en name, nl symptoms, en symptoms, nl remedies, en remedies
@@ -164,6 +167,35 @@ PESTS = [
      "Patches where plants stay small; forked roots with small knots or brown spots.",
      ["Aaltjes in de grond bestrijd je pas met het volgende gewas: zet op die plek iets van een andere familie."],
      ["Nematodes in the soil are only tackled with the next crop: grow another plant family in that spot."]),
+    # Months as if in the north, like the others: climate.pest_months() turns them around.
+    ("fruit_fly", "pest", "🪰", [4, 5, 6, 7, 8, 9, 10],
+     [*FRUITS, *SQUASHES, "cucumber", "melon", "strawberry", "peach", "apricot", "plum", "fig", "apple", "pear"], "Fruitvlieg", "Fruit fly",
+     "Kleine prikgaatjes in rijpende vruchten; van binnen maden en rot.",
+     "Tiny puncture marks in ripening fruit; maggots and rot inside.",
+     ["Doe aangetaste vruchten in een dichte plastic zak en leg die minstens twee weken in de zon. Gooi ze nooit op de composthoop.",
+      "Hang een fruitvliegval op om te zien of ze er zijn."],
+     ["Seal affected fruit in a plastic bag and leave it in the sun for at least two weeks. Never compost it.",
+      "Hang up a fruit fly trap to see whether they are about."]),
+    ("bollworm", "pest", "🐛", [4, 5, 6, 7, 8, 9], [*FRUITS, "sweet_corn", *BEANS, "pea", "sugar_snap", "chickpea", "okra"],
+     "Bolworm (tomatenrups)", "Bollworm (tomato grub)",
+     "Ronde gaten in vruchten, peulen en maiskolven, met een groene of bruine rups erin.",
+     "Round holes in fruits, pods and cobs, with a green or brown caterpillar inside.",
+     ["Haal de rupsen en aangetaste vruchten met de hand weg.",
+      "Spuit bij veel jonge rupsen met een middel op basis van Bacillus thuringiensis, 's avonds."],
+     ["Remove the caterpillars and affected fruits by hand.",
+      "For many young caterpillars, spray with a product based on Bacillus thuringiensis in the evening."]),
+    ("leaf_ladybird", "pest", "🐞", [5, 6, 7, 8, 9], ["potato", "tomato", "eggplant", *SQUASHES, "cucumber", "swiss_chard"],
+     "Bladetend lieveheersbeestje", "Leaf-eating ladybird",
+     "Dofgekleurde kevers met veel stippen (vaak 26 of 28) en gele, stekelige larven; van het blad blijft een kantwerk van nerven over.",
+     "Dull beetles with many spots (often 26 or 28) and yellow, spiny larvae; only a lace of veins is left of the leaf.",
+     ["Raap de kevers en larven met de hand. Laat glanzende lieveheersbeestjes met weinig stippen zitten: die eten luizen."],
+     ["Pick off the beetles and larvae by hand. Leave shiny ladybirds with few spots alone: they eat aphids."]),
+    ("cutworm", "pest", "🐛", [3, 4, 5, 6, 9, 10], [*LETTUCES, *CABBAGES, *FRUITS, "sweet_corn", "beetroot", "green_bean"],
+     "Aardrups", "Cutworm",
+     "Jonge plantjes liggen 's ochtends afgebeten op de grond; een dikke grijze rups zit vlak onder de aarde.",
+     "Young plants lie cut off on the ground in the morning; a fat grey caterpillar hides just below the soil.",
+     ["Woel de aarde rond de plant los en haal de rups weg.", "Zoek na het donker met een zaklamp."],
+     ["Loosen the soil around the plant and remove the caterpillar.", "Search after dark with a torch."]),
 ]
 
 MESH = ("Leg meteen na het zaaien of planten insectengaas over het bed en maak de randen goed dicht.",
@@ -175,7 +207,27 @@ SPACE = ("Zorg voor ruimte en luchtige plantafstand.", "Give the plants space an
 RESISTANT = ("Kies resistente rassen.", "Choose resistant varieties.")
 
 # What to do before the pest is there.
+# Only in Australia and southern Africa.
+SOUTHERN = {"fruit_fly", "bollworm", "leaf_ladybird", "cutworm"}
+# Not found there, or only locally: the list of exotic pests in the biosecurity plan for the Australian
+# vegetable industry (Plant Health Australia), and for the others the distribution as far as known.
+NORTHERN = {
+    "carrot_fly", "onion_fly", "leek_moth", "allium_leaf_miner", "cabbage_root_fly", "black_bean_aphid", "pea_moth",
+    "asparagus_beetle", "colorado_beetle",
+}
+
 PREVENT = {
+    "fruit_fly": [
+        ("Doe fijnmazig insectengaas of een zakje om de vruchten zodra ze gevormd zijn. Laat de vrucht het gaas niet raken.",
+         "Put fine insect mesh or a small bag around the fruits as soon as they have formed. Do not let the fruit touch the mesh."),
+        ("Raap gevallen fruit elke dag op en oogst zodra het rijp is.", "Pick up fallen fruit every day and harvest as soon as it is ripe.")],
+    "bollworm": [("Kijk elke week bij de bloemen en jonge vruchten naar eitjes en kleine rupsjes.",
+                  "Check the flowers and young fruits for eggs and small caterpillars every week.")],
+    "leaf_ladybird": [("Kijk onder het blad naar groepjes gele eitjes en veeg ze weg.",
+                       "Look under the leaves for clusters of yellow eggs and wipe them off.")],
+    "cutworm": [("Zet een kraagje van karton om jonge plantjes, een paar centimeter in de grond.",
+                 "Put a cardboard collar around young plants, a few centimetres into the soil."),
+                ("Haal onkruid weg een paar weken voor je plant.", "Clear weeds a few weeks before you plant.")],
     "aphids": [("Geef niet te veel stikstof, luizen houden van zacht, snel gegroeid blad.",
                 "Do not give too much nitrogen, aphids love soft, fast-grown leaves."),
                ("Kijk elke week in de toppen en onder het blad.", "Check the tips and under the leaves every week.")],
@@ -278,7 +330,8 @@ HELPERS = {
 def main() -> None:
     out = []
     for (pid, kind, emoji, months, crops, nl, en, s_nl, s_en, r_nl, r_en) in PESTS:
-        out.append({"id": pid, "kind": kind, "emoji": emoji, "months": months, "crops": crops,
+        half = "south" if pid in SOUTHERN else "north" if pid in NORTHERN else None
+        out.append({"id": pid, "kind": kind, "emoji": emoji, **({"hemisphere": half} if half else {}), "months": months, "crops": crops,
                     "name": {"nl": nl, "en": en}, "symptoms": {"nl": s_nl, "en": s_en},
                     "remedies": {"nl": r_nl, "en": r_en},
                     "prevent": {"nl": [nl for nl, _ in PREVENT[pid]], "en": [en for _, en in PREVENT[pid]]},

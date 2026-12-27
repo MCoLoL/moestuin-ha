@@ -82,7 +82,8 @@ class WeatherHistory:
                 raise HomeAssistantError("There is no weather history for this location")
             if self._summary is None or self._summary[0] != today:
                 days = dict(self.days)
-                self._summary = (today, await self._hass.async_add_executor_job(summarize, days, today))
+                south = self.latitude < 0
+                self._summary = (today, await self._hass.async_add_executor_job(summarize, days, today, south))
             return {**self._summary[1], "stale": failed}
 
     def _needs_refresh(self, today: date) -> bool:
@@ -199,11 +200,12 @@ def period(days: dict[date, Day], start: date, end: date, years: Iterable[int]) 
     }
 
 
-def _frosts(days: dict[date, Day], year: int) -> tuple[date | None, date | None]:
-    """Return the last frost of spring and the first frost of autumn."""
+def _frosts(days: dict[date, Day], year: int, south: bool = False) -> tuple[date | None, date | None]:
+    """Return the last frost of spring and the first frost of autumn. In the south autumn comes first."""
     frosts = [day for day, values in days.items() if day.year == year and values[1] < 0]
-    spring = [day for day in frosts if day.month < 7]
-    autumn = [day for day in frosts if day.month >= 7]
+    first_half = [day for day in frosts if day.month < 7]
+    second_half = [day for day in frosts if day.month >= 7]
+    spring, autumn = (second_half, first_half) if south else (first_half, second_half)
     return max(spring, default=None), min(autumn, default=None)
 
 
@@ -215,14 +217,14 @@ def _usual_day(found: list[date | None], year: int) -> str | None:
     return _in_year(date(2001, 1, 1) + timedelta(days=round(median(numbers)) - 1), year).isoformat()
 
 
-def summarize(days: dict[date, Day], today: date) -> dict[str, Any]:
+def summarize(days: dict[date, Day], today: date, south: bool = False) -> dict[str, Any]:
     """Return everything the screen shows: every day, and the figures per month and year."""
     last = max(days)
     # A new place can have fewer years; a year counts when it is complete.
     full_years = [
         year for year in range(min(days).year, today.year) if _between(days, date(year, 1, 1), date(year, 12, 31))
     ]
-    frosts = {year: _frosts(days, year) for year in full_years}
+    frosts = {year: _frosts(days, year, south) for year in full_years}
     years = []
     for year in sorted({day.year for day in days}, reverse=True):
         end = min(date(year, 12, 31), last)
@@ -231,14 +233,14 @@ def summarize(days: dict[date, Day], today: date) -> dict[str, Any]:
             first = date(year, month, 1)
             month_end = min((first + timedelta(days=31)).replace(day=1) - timedelta(days=1), last)
             months.append(period(days, first, month_end, full_years))
-        spring, autumn = _frosts(days, year)
+        spring, autumn = _frosts(days, year, south)
         years.append(
             {
                 "year": year,
                 "total": period(days, date(year, 1, 1), end, full_years),
                 "months": months,
-                # Before July the last frost may still have to come.
-                "last_frost": spring.isoformat() if spring and end >= date(year, 7, 1) else None,
+                # Until summer has begun the last frost may still have to come.
+                "last_frost": spring.isoformat() if spring and end >= date(year, 12 if south else 7, 1) else None,
                 "first_frost": autumn.isoformat() if autumn else None,
                 "usual_last_frost": _usual_day([frosts[y][0] for y in full_years if y != year], year),
                 "usual_first_frost": _usual_day([frosts[y][1] for y in full_years if y != year], year),

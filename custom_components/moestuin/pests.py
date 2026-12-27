@@ -19,6 +19,7 @@ from .climate import DESCRIPTIONS, TEMPERATE, pest_months
 from .const import ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, DEFAULT_LANGUAGE, DOMAIN, LANGUAGES
 from .crops import CropDatabase
 from .i18n import LANGUAGE_NAMES, Translations, load_data, pick
+from .south import is_southern
 
 if TYPE_CHECKING:
     from .data import MoestuinData
@@ -40,7 +41,15 @@ class Pests:
     def load(cls, path: Path = DATA_FILE, language: str | None = None, zone: str = TEMPERATE) -> Pests:
         """Load the list. Blocking: run it in the executor."""
         items = load_data(path, Translations.load(language) if language else None)["pests"]
-        return cls([{**item, "months": pest_months(item["months"], zone)} for item in items])
+        # Many northern pests never reached Australia and southern Africa, which have a few of their own.
+        half = "south" if is_southern(zone) else "north"
+        return cls(
+            [
+                {**item, "months": pest_months(item["months"], zone)}
+                for item in items
+                if item.get("hemisphere", half) == half
+            ]
+        )
 
     @property
     def ids(self) -> list[str]:
