@@ -92,7 +92,11 @@ Harvestino werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plan
 
 ## Licentie
 
-MIT, zie [LICENSE](LICENSE).
+Copyright (C) 2026 dominiquedecaluwe2328
+
+Moestuin valt onder de **GNU Affero General Public License v3.0** (AGPL-3.0-only), zie [LICENSE](LICENSE). Je mag de code gebruiken, aanpassen en delen. Verspreid je een aangepaste versie, of laat je anderen die via een netwerk gebruiken (bijvoorbeeld als website), dan moet je de volledige broncode daarvan onder dezelfde licentie beschikbaar stellen en de copyrightvermelding laten staan.
+
+Versies tot en met commit [`c57ee3b`](https://github.com/dominiquedecaluwe2328/moestuin-ha/tree/c57ee3b) (27 december 2026) zijn onder de MIT-licentie uitgebracht en blijven daaronder beschikbaar.
 
 ---
 
@@ -132,4 +136,8 @@ Harvestino can show a "Buy seeds" link next to crops. The maker of Harvestino ma
 
 ### License
 
-MIT, see [LICENSE](LICENSE).
+Copyright (C) 2026 dominiquedecaluwe2328
+
+Moestuin is licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0-only), see [LICENSE](LICENSE). You may use, change and share the code. If you distribute a modified version, or let others use it over a network (for example as a website), you must make its complete source code available under the same license and keep the copyright notice.
+
+Versions up to and including commit [`c57ee3b`](https://github.com/dominiquedecaluwe2328/moestuin-ha/tree/c57ee3b) (27 December 2026) were released under the MIT License and remain available under it.
