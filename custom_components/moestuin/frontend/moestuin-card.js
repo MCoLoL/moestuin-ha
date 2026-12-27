@@ -2405,6 +2405,31 @@ class MoestuinCard extends HTMLElement {
     this._history.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
   }
 
+  // ---------- pests and diseases per month (moestuin-pests.js) ----------
+
+  _mountPests() {
+    const slot = this.shadowRoot.querySelector("#pests-slot");
+    if (!slot) return;
+    if (!this._pests) {
+      this._pests = document.createElement("moestuin-pests");
+      if (!customElements.get("moestuin-pests")) {
+        import(new URL(`./moestuin-pests.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Moestuin: could not load the pests and diseases", err)
+        );
+      }
+    }
+    slot.replaceWith(this._pests);
+    this._updatePests();
+  }
+
+  _updatePests() {
+    this._pests.context = {
+      hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode),
+      states: ["garden", "year_plan", "crop_database", "pests"].map((key) => this._state(key)),
+      icon: (item) => this._icon(item),
+    };
+  }
+
   // ---------- year plan (moestuin-yearplan.js) ----------
 
   _render_yearplan() {
