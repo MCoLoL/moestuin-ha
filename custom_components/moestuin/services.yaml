@@ -169,6 +169,10 @@ log_action:
             - "water"
             - "problem"
             - "photo"
+            - "prick_out"
+            - "thin"
+            - "cuttings"
+            - "care"
             - "harvest"
     date:
       required: false
@@ -207,6 +211,12 @@ log_action:
       example: "media-source://media_source/local/moestuin/tomaat.jpg"
       selector:
         text:
+    job:
+      required: false
+      example: "earth_up"
+      selector:
+        text:
+
 remove_log_entry:
   fields:
     plant:
@@ -652,5 +662,52 @@ delete_microgreens:
   fields:
     tray:
       required: true
+      selector:
+        text:
+answer_checkup:
+  fields:
+    question:
+      required: true
+      selector:
+        select:
+          translation_key: checkup_question
+          options:
+            - sprouted
+            - settled
+            - growing
+            - recovered
+            - weather
+    answer:
+      required: true
+      selector:
+        select:
+          translation_key: checkup_answer
+          options:
+            - good
+            - partly
+            - bad
+            - later
+    plant:
+      required: false
+      example: "Tomaat"
+      selector:
+        text:
+    damaged:
+      required: false
+      example: "Tomaat"
+      selector:
+        text:
+          multiple: true
+    until:
+      required: false
+      selector:
+        date:
+    notes:
+      required: false
+      selector:
+        text:
+    photo:
+      required: false
+      example: "media-source://media_source/local/moestuin/tomaat.jpg"
       selector:
         text:

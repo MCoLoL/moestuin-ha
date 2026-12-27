@@ -173,6 +173,7 @@ Sweet violet¦Violette odorante¦Duftveilchen
 Cornflower¦Bleuet¦Kornblume
 Signet marigold¦Tagète citron¦Gewürztagetes
 African marigold¦Rose d'Inde¦Hohe Studentenblume
+French marigold¦Œillet d'Inde¦Niedrige Studentenblume
 English daisy¦Pâquerette¦Gänseblümchen
 Oxeye daisy¦Marguerite¦Margerite
 Edible chrysanthemum¦Chrysanthème comestible¦Speisechrysantheme

@@ -6,6 +6,7 @@ from collections.abc import Iterable
 from datetime import date, datetime, timedelta
 
 from .binary_sensor import FROST_THRESHOLD_C
+from .checkups import weather_to_send, weekly_lines
 from .climate import frost_season, review_months
 from .const import (
     ACTION_HARVEST,
@@ -13,6 +14,7 @@ from .const import (
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
     ACTIONS,
+    CONF_NOTIFY_CHECKUPS,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_WATER,
@@ -22,7 +24,9 @@ from .const import (
 from .coordinator import ForecastDay, GardenWeather
 from .data import MoestuinData
 from .garden import GardenPlant
+from .i18n import pick
 from .locations import COVERED, NIGHT_WARMTH_C, OPEN, cold_advice, dry_days_for, place_months, place_text, too_cold
+from .pests import pest_focus
 from .texts import day_text, text
 from .water import RAIN_COMING_MM, bed_water_status
 
@@ -60,6 +64,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "frost_later": "Later deze week kans op vorst ({temp}°C op {day}). Bescherm: {crops}.",
         "cold_later": "Koude nacht op komst ({temp}°C op {day}). Bescherm: {crops}.",
         "ideas": "Hier kun je nu mee beginnen: {crops}.",
+        "pest": "Let op: {pest} ({crops}). {tip}",
         "quiet": "Een rustig weekend, je hoeft niets te doen.",
         "tip": "Tip: {tip}",
         "more": "en nog {count}",
@@ -86,6 +91,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "frost_later": "Frost is possible later this week ({temp}°C on {day}). Protect: {crops}.",
         "cold_later": "A cold night is coming ({temp}°C on {day}). Protect: {crops}.",
         "ideas": "You can start these now: {crops}.",
+        "pest": "Watch out: {pest} ({crops}). {tip}",
         "quiet": "A quiet weekend, there is nothing you need to do.",
         "tip": "Tip: {tip}",
         "more": "and {count} more",
@@ -112,6 +118,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "frost_later": "Risque de gel plus tard dans la semaine ({temp} °C le {day}). Protégez : {crops}.",
         "cold_later": "Une nuit froide arrive ({temp} °C le {day}). Protégez : {crops}.",
         "ideas": "Vous pouvez commencer maintenant : {crops}.",
+        "pest": "À surveiller : {pest} ({crops}). {tip}",
         "quiet": "Un week-end calme, vous n'avez rien à faire.",
         "tip": "Conseil : {tip}",
         "more": "et {count} de plus",
@@ -138,6 +145,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "frost_later": "Später in der Woche ist Frost möglich ({temp} °C am {day}). Schütze: {crops}.",
         "cold_later": "Eine kalte Nacht kommt ({temp} °C am {day}). Schütze: {crops}.",
         "ideas": "Damit kannst du jetzt beginnen: {crops}.",
+        "pest": "Achtung: {pest} ({crops}). {tip}",
         "quiet": "Ein ruhiges Wochenende, du musst nichts tun.",
         "tip": "Tipp: {tip}",
         "more": "und {count} weitere",
@@ -426,6 +434,14 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
     for reason, names in waiting.items():
         if names:
             tasks.append(_t(language, f"wait.{reason}", crops=_names(names, language)))
+    if focus := pest_focus(data, today):
+        pest, plants = focus
+        tasks.append(
+            _t(
+                language, "pest",
+                pest=pick(pest["name"], language), crops=_names(plants, language), tip=pick(pest["prevent"], language)[0],
+            )
+        )
     if today.day <= 7 and month in review_months(garden.zone):
         reviews = [p.name for p in garden.to_review(today)]
         if reviews:
@@ -440,4 +456,6 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
         lines.append(_t(language, "ideas", crops=", ".join(ideas)))
     if not tasks:
         lines.append(_t(language, "tip", tip=data.tips.of_the_day(today, language, data.crops.zone)))
+    if data.option(CONF_NOTIFY_CHECKUPS, True):
+        lines += weekly_lines(data, today, weather_to_send(data, today))
     return "\n".join(lines)

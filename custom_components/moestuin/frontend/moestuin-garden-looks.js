@@ -175,6 +175,7 @@ export const LOOKS = {
   cornflower: ["bush","g",26,38,{"a":"#3f6fd0","m":"bloom","r":3.6}],
   signet_marigold: ["bush","g",31,43,{"a":"#f2b01e","m":"bloom","r":3.6}],
   african_marigold: ["bush","g",36,48,{"a":"#f08a2c","m":"bloom","r":3.6}],
+  french_marigold: ["bush","g",26,38,{"a":"#d9541e","m":"bloom","r":3.6}],
   english_daisy: ["bush","g",16,28,{"a":"#fdfbf3","m":"bloom","r":3.6}],
   oxeye_daisy: ["bush","g",36,48,{"a":"#fdfbf3","m":"bloom","r":3.6}],
   chrysanthemum: ["bush","g",46,58,{"a":"#e9b43a","m":"bloom","r":3.6}],
