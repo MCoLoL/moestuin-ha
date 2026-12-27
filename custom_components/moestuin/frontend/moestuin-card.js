@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.45.0";
+const CARD_VERSION = "0.47.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -11,7 +11,8 @@ const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fer
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", activities: "Activiteiten", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten" },
+    tabs: { today: "Vandaag", activities: "Activiteiten", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten", weather: "Weerhistorie" },
+    weather_link: "Bekijk het weer van eerder",
     log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", checkup: "Tussenstand", prick_out: "Verspeend", thin: "Uitgedund", cuttings: "Gestekt", care: "Verzorgd", harvest: "Geoogst" },
     add_photo: "Foto",
     add_photo_title: "Eigen foto toevoegen",
@@ -44,7 +45,7 @@ const I18N = {
     water_amount_title: "Richtwaarde: liter water per m² per week, minder als het regent",
     spacing_title: "Afstand in de rij × tussen de rijen",
     tips_title: "Teeltinfo",
-    tip_labels: { about: "Over dit ras", thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten", caution: "Let op" },
+    tip_labels: { about: "Over dit ras", thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", expert: "Extra tip", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten", caution: "Let op" },
     kitchen_title: "In de keuken",
     plan_new_bed: "Nieuw bed",
     plan_size: "Tuin",
@@ -187,7 +188,8 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", activities: "Activities", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", microgreens: "Microgreens" },
+    tabs: { today: "Today", activities: "Activities", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", microgreens: "Microgreens", weather: "Weather history" },
+    weather_link: "See the weather of the past",
     log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", checkup: "Check-up", prick_out: "Pricked out", thin: "Thinned", cuttings: "Cuttings taken", care: "Cared for", harvest: "Harvested" },
     add_photo: "Photo",
     add_photo_title: "Add your own photo",
@@ -220,7 +222,7 @@ const I18N = {
     water_amount_title: "Guideline: litres of water per m² per week, less when it rains",
     spacing_title: "Spacing in the row × between rows",
     tips_title: "Growing info",
-    tip_labels: { about: "About this variety", thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers", caution: "Caution" },
+    tip_labels: { about: "About this variety", thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", expert: "Extra tip", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers", caution: "Caution" },
     kitchen_title: "In the kitchen",
     plan_new_bed: "New bed",
     plan_size: "Garden",
@@ -363,7 +365,8 @@ const I18N = {
   },
   fr: {
     title: "Potager",
-    tabs: { today: "Aujourd'hui", activities: "Activités", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Plan du potager", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", microgreens: "Micropousses" },
+    tabs: { today: "Aujourd'hui", activities: "Activités", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Plan du potager", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", microgreens: "Micropousses", weather: "Historique météo" },
+    weather_link: "Voir la météo passée",
     log: { sow_indoors: "Semé à l'intérieur", sow_outdoors: "Semé dehors", plant_out: "Repiqué dehors", set_out: "Planté", fertilize: "Fertilisé", water: "Arrosé", problem: "Problème repéré", photo: "Photo ajoutée", checkup: "Suivi", prick_out: "Repiqué en godets", thin: "Éclairci", cuttings: "Bouturé", care: "Entretenu", harvest: "Récolté" },
     add_photo: "Photo",
     add_photo_title: "Ajouter votre propre photo",
@@ -396,7 +399,7 @@ const I18N = {
     water_amount_title: "Repère : litres d'eau par m² et par semaine, moins s'il pleut",
     spacing_title: "Distance sur la ligne × entre les lignes",
     tips_title: "Conseils de culture",
-    tip_labels: { about: "À propos de cette variété", thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs", caution: "Attention" },
+    tip_labels: { about: "À propos de cette variété", thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", expert: "Conseil en plus", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs", caution: "Attention" },
     kitchen_title: "En cuisine",
     plan_new_bed: "Nouvelle planche",
     plan_size: "Potager",
@@ -539,7 +542,8 @@ const I18N = {
   },
   de: {
     title: "Gemüsegarten",
-    tabs: { today: "Heute", activities: "Aktivitäten", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplan", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", microgreens: "Microgreens" },
+    tabs: { today: "Heute", activities: "Aktivitäten", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplan", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", microgreens: "Microgreens", weather: "Wetterrückblick" },
+    weather_link: "Wetter der Vergangenheit ansehen",
     log: { sow_indoors: "Drinnen ausgesät", sow_outdoors: "Draußen ausgesät", plant_out: "Ausgepflanzt", set_out: "Gesteckt", fertilize: "Gedüngt", water: "Gegossen", problem: "Problem entdeckt", photo: "Foto hinzugefügt", checkup: "Zwischenstand", prick_out: "Pikiert", thin: "Ausgedünnt", cuttings: "Stecklinge geschnitten", care: "Gepflegt", harvest: "Geerntet" },
     add_photo: "Foto",
     add_photo_title: "Eigenes Foto hinzufügen",
@@ -572,7 +576,7 @@ const I18N = {
     water_amount_title: "Richtwert: Liter Wasser pro m² und Woche, bei Regen weniger",
     spacing_title: "Abstand in der Reihe × zwischen den Reihen",
     tips_title: "Anbautipps",
-    tip_labels: { about: "Über diese Sorte", thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen", caution: "Vorsicht" },
+    tip_labels: { about: "Über diese Sorte", thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", expert: "Extra-Tipp", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen", caution: "Vorsicht" },
     kitchen_title: "In der Küche",
     plan_new_bed: "Neues Beet",
     plan_size: "Garten",
@@ -798,6 +802,7 @@ const TAB_ICONS = {
   calendar: "mdi:calendar-month",
   guide: "mdi:book-open-page-variant",
   microgreens: "mdi:grass",
+  weather: "mdi:weather-partly-rainy",
 };
 
 // Each garden action has its own cheerful colour, used everywhere (tiles, calendar, legend).
@@ -948,7 +953,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "activities", "month", "garden", "microgreens", "guide", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
+    this._config = { tabs: ["today", "activities", "month", "garden", "microgreens", "guide", "weather", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -1140,6 +1145,11 @@ class MoestuinCard extends HTMLElement {
       this._updateActivities();
       return;
     }
+    // And for the weather history.
+    if (this._tab === "weather" && this._history?.isConnected && this.shadowRoot.activeElement === this._history) {
+      this._updateHistory();
+      return;
+    }
     // And for the questions on the Today page.
     if (this._tab === "today" && this._checkups?.isConnected && this.shadowRoot.activeElement === this._checkups) {
       this._updateCheckups();
@@ -1178,6 +1188,7 @@ class MoestuinCard extends HTMLElement {
     this._mountGuide();
     this._mountMicrogreens();
     this._mountActivities();
+    this._mountHistory();
     this._mountCheckups();
     this._mountPests();
 
@@ -1306,6 +1317,9 @@ class MoestuinCard extends HTMLElement {
       html += this._bestDaysHtml(a.best_days || []);
     } else {
       html += `<p class="muted">${esc(t.no_weather)}</p>`;
+    }
+    if (this._config.tabs.includes("weather")) {
+      html += `<button class="tab" data-tab="weather"><ha-icon icon="${TAB_ICONS.weather}"></ha-icon>${esc(t.weather_link)}</button>`;
     }
 
     const warnings = [];
@@ -1446,7 +1460,7 @@ class MoestuinCard extends HTMLElement {
             ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${round(p.germination_min_c)}°</span>` : ""}
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
-          ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care"], t.tips_title)}
+          ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care", "expert"], t.tips_title)}
           ${this._tipBlock(p.tips, ["taste", "cooking", "dishes", "flower"], t.kitchen_title, "kitchen")}
           ${p.tips?.caution ? `<div class="caution"><b>${esc(t.tip_labels.caution)}</b> ${esc(p.tips.caution)}</div>` : ""}
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
@@ -2377,6 +2391,31 @@ class MoestuinCard extends HTMLElement {
       states: ["garden", "year_plan", "crop_database", "water_warning"].map((key) => this._state(key)),
       icon: (item) => this._icon(item),
     };
+  }
+
+  // ---------- weather history (moestuin-history.js) ----------
+
+  _render_weather() {
+    return `<div id="history-slot"></div>`;
+  }
+
+  _mountHistory() {
+    const slot = this.shadowRoot.querySelector("#history-slot");
+    if (!slot) return;
+    if (!this._history) {
+      this._history = document.createElement("moestuin-history");
+      if (!customElements.get("moestuin-history")) {
+        import(new URL(`./moestuin-history.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Moestuin: could not load the weather history", err)
+        );
+      }
+    }
+    slot.replaceWith(this._history);
+    this._updateHistory();
+  }
+
+  _updateHistory() {
+    this._history.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
   }
 
   // ---------- questions how the plants are doing (moestuin-checkups.js) ----------

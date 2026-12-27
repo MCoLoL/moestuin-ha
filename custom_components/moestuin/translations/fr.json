@@ -47,6 +47,7 @@
         "title": "Réglages du potager",
         "data": {
           "language": "Langue",
+          "location": "Emplacement du potager",
           "climate": "Climat",
           "weather_entity": "Source météo",
           "ai_task_entity": "IA pour les données des plantes",
@@ -65,6 +66,7 @@
         },
         "data_description": {
           "language": "Langue des noms de plantes, des conseils et des notifications.",
+          "location": "Sert à déterminer votre climat et à afficher l'historique météo.",
           "climate": "Détermine quand vous pouvez semer, planter et récolter. Le mode automatique tient compte de l'emplacement et de l'altitude de votre potager.",
           "weather_entity": "La météo chez vous, par exemple de Met.no.",
           "ai_task_entity": "Complète les données des plantes qui ne sont pas dans la liste intégrée. Laissez vide pour utiliser l'IA par défaut de Home Assistant.",

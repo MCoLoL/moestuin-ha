@@ -274,7 +274,21 @@ def _american_zone(latitude: float, longitude: float, elevation: float | None) -
 def garden_zone(hass: HomeAssistant, entry: ConfigEntry) -> str:
     """Return the climate zone of the garden: the user's choice, or else from its location."""
     chosen = entry.options.get(CONF_CLIMATE, entry.data.get(CONF_CLIMATE, AUTO))
-    return chosen if chosen in ZONES else detect_zone(hass, entry.data.get(CONF_LATITUDE), entry.data.get(CONF_LONGITUDE))
+    return chosen if chosen in ZONES else detect_zone(hass, *garden_location(hass, entry))
+
+
+def garden_location(hass: HomeAssistant, entry: ConfigEntry) -> tuple[float, float]:
+    """Return where the garden is: the place the user chose, or else the home of Home Assistant."""
+    for source in (entry.options, entry.data):
+        latitude, longitude = source.get(CONF_LATITUDE), source.get(CONF_LONGITUDE)
+        if latitude is not None and longitude is not None:
+            return latitude, longitude
+    return hass.config.latitude, hass.config.longitude
+
+
+def is_near_home(hass: HomeAssistant, latitude: float, longitude: float) -> bool:
+    """Return whether a place is close to the home of Home Assistant."""
+    return _distance_km(latitude, longitude, hass.config.latitude, hass.config.longitude) <= NEAR_HOME_KM
 
 
 def detect_zone(hass: HomeAssistant, latitude: float | None, longitude: float | None) -> str:
@@ -283,8 +297,7 @@ def detect_zone(hass: HomeAssistant, latitude: float | None, longitude: float | 
     if latitude is None or longitude is None:
         latitude, longitude = home.latitude, home.longitude
     # Home Assistant only knows the height of the house.
-    near = _distance_km(latitude, longitude, home.latitude, home.longitude) <= NEAR_HOME_KM
-    return zone_for(latitude, longitude, home.elevation if near else None)
+    return zone_for(latitude, longitude, home.elevation if is_near_home(hass, latitude, longitude) else None)
 
 
 # How the AI is told where the garden is.
@@ -585,7 +598,7 @@ SEASON_WORDS: Final[dict[str, str]] = {
 }
 
 # Plants that need real cold in winter, and plants for which the summer in the far north is short.
-SEASONAL_TIPS: Final = ("thinning", "water", "fertilizer", "care")
+SEASONAL_TIPS: Final = ("thinning", "water", "fertilizer", "care", "expert")
 NEEDS_COLD: Final = frozenset(
     "rhubarb wild_garlic redcurrant blackcurrant jostaberry gooseberry cloudberry arctic_bramble lingonberry "
     "bilberry cranberry honeyberry saskatoon aronia apple pear plum sweet_cherry sour_cherry nanking_cherry "
