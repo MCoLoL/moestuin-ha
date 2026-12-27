@@ -333,6 +333,22 @@
         "popcorn": "Popcornsprossen"
       }
     },
+    "example_garden": {
+      "options": {
+        "first_garden": "Mein erster Garten",
+        "square_metre": "Ein Hochbeet, elf Kulturen",
+        "family": "Familiengarten mit Fruchtwechsel",
+        "balcony": "Sonniger Balkon",
+        "half_shade": "Garten im Halbschatten",
+        "pizza": "Pizzagarten",
+        "children": "Naschgarten für Kinder",
+        "herbs": "Kräuterbeet an der Küche",
+        "greenhouse": "Gewächshaus voller Sommergemüse",
+        "winter": "Ernten im Winter",
+        "easy_care": "Pflegeleichter Garten",
+        "bees": "Garten voller Bienen und Blumen"
+      }
+    },
     "checkup_question": {
       "options": {
         "sprouted": "Keimt es?",
@@ -436,6 +452,9 @@
     },
     "garden_not_empty": {
       "message": "Dein Garten ist bereits angelegt. Der Assistent funktioniert nur bei einem leeren Garten."
+    },
+    "example_not_found": {
+      "message": "Diesen Beispielgarten gibt es nicht."
     },
     "plan_year_past": {
       "message": "Wähle dieses oder ein späteres Jahr."
@@ -787,6 +806,20 @@
         "preview": {
           "name": "Nur Vorschlag",
           "description": "Zeigt den Vorschlag, ohne etwas zu speichern."
+        }
+      }
+    },
+    "use_example_garden": {
+      "name": "Beispielgarten übernehmen",
+      "description": "Fügt die Beete und Pflanzen eines Beispielgartens zu deinem Garten hinzu. Was schon da ist, bleibt.",
+      "fields": {
+        "garden": {
+          "name": "Beispielgarten",
+          "description": "Welchen Garten du übernimmst."
+        },
+        "leave_out": {
+          "name": "Weglassen",
+          "description": "Kulturen, die du nicht möchtest."
         }
       }
     },

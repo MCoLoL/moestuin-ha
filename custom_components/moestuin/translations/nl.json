@@ -333,6 +333,22 @@
         "popcorn": "Maisscheuten"
       }
     },
+    "example_garden": {
+      "options": {
+        "first_garden": "Mijn eerste moestuin",
+        "square_metre": "Eén bak, elf gewassen",
+        "family": "Gezinstuin met wisselteelt",
+        "balcony": "Zonnig balkon",
+        "half_shade": "Tuin in de halfschaduw",
+        "pizza": "Pizzatuin",
+        "children": "Snoeptuin voor kinderen",
+        "herbs": "Kruidenbak bij de keuken",
+        "greenhouse": "Kas vol zomergroente",
+        "winter": "Oogsten in de winter",
+        "easy_care": "Tuin met weinig werk",
+        "bees": "Tuin vol bijen en bloemen"
+      }
+    },
     "checkup_question": {
       "options": {
         "sprouted": "Komt het op?",
@@ -436,6 +452,9 @@
     },
     "garden_not_empty": {
       "message": "Je moestuin is al ingericht. De startwizard werkt alleen in een lege moestuin."
+    },
+    "example_not_found": {
+      "message": "Deze voorbeeldtuin bestaat niet."
     },
     "plan_year_past": {
       "message": "Kies dit jaar of een later jaar."
@@ -787,6 +806,20 @@
         "preview": {
           "name": "Alleen voorstel",
           "description": "Laat het voorstel zien zonder iets op te slaan."
+        }
+      }
+    },
+    "use_example_garden": {
+      "name": "Voorbeeldtuin overnemen",
+      "description": "Zet de bedden en planten van een voorbeeldtuin in je moestuin. Wat er al staat blijft staan.",
+      "fields": {
+        "garden": {
+          "name": "Voorbeeldtuin",
+          "description": "Welke tuin je overneemt."
+        },
+        "leave_out": {
+          "name": "Weglaten",
+          "description": "Gewassen die je niet wilt."
         }
       }
     },

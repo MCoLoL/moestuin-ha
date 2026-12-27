@@ -42,6 +42,9 @@
     "setup_garden": {
       "service": "mdi:auto-fix"
     },
+    "use_example_garden": {
+      "service": "mdi:content-copy"
+    },
     "make_year_plan": {
       "service": "mdi:calendar-star"
     },
