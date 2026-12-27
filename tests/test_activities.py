@@ -11,6 +11,7 @@ from homeassistant.core import HomeAssistant
 
 from custom_components.moestuin.activities import CATEGORIES, ActivityCalendar, activities
 from custom_components.moestuin.climate import ZONES, feed_season
+from custom_components.moestuin.const import NORTHERN_ZONES
 from custom_components.moestuin.const import DOMAIN, LANGUAGES
 from custom_components.moestuin.crops import CropDatabase
 from custom_components.moestuin.garden import Garden, GardenPlant
@@ -71,7 +72,7 @@ def test_job_list() -> None:
     for crop_id in JOBS.quick | JOBS.no_thinning | JOBS.no_pricking_out:
         assert crops.get(crop_id), crop_id
     for season in JOBS.seasons.values():
-        assert set(season) == set(ZONES)
+        assert set(season) == set(NORTHERN_ZONES)  # the south follows half a year later
 
 
 async def test_empty_garden(hass: HomeAssistant, entry) -> None:

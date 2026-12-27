@@ -62,6 +62,7 @@ const TEXTS = {
     // The climate zones of climate.py.
     regions: {
       temperate: "West-Europa, zeeklimaat", continental: "Midden-Europa, landklimaat", cool: "Noord-Europa, koel", nordic: "Hoge noorden, korte zomer", mild: "Zuid-Europa, mild", warm: "Uiterste zuiden, bijna geen vorst", tropical: "Zonder vorst, tropisch",
+      cool_south: "Zuidelijk halfrond, koel hoogland", temperate_south: "Zuidelijk halfrond, gematigd met vorst", mild_south: "Zuidelijk halfrond, mild, lichte vorst", warm_south: "Zuidelijk halfrond, bijna geen vorst", subtropical_south: "Zuidelijk halfrond, subtropisch", tropical_south: "Zuidelijk halfrond, tropisch",
     },
     friends: "Goede buren",
     enemies: "Liever niet naast",
@@ -115,6 +116,7 @@ const TEXTS = {
     // The climate zones of climate.py.
     regions: {
       temperate: "West Europe, maritime", continental: "Central Europe, continental", cool: "North Europe, cool", nordic: "Far north, short summer", mild: "South Europe, mild", warm: "Far south, almost no frost", tropical: "No frost, tropical",
+      cool_south: "Southern hemisphere, cool high country", temperate_south: "Southern hemisphere, temperate with frost", mild_south: "Southern hemisphere, mild, light frost", warm_south: "Southern hemisphere, almost no frost", subtropical_south: "Southern hemisphere, subtropical", tropical_south: "Southern hemisphere, tropical",
     },
     friends: "Good neighbours",
     enemies: "Better not next to",
@@ -168,6 +170,7 @@ const TEXTS = {
     // The climate zones of climate.py.
     regions: {
       temperate: "Europe de l'Ouest, océanique", continental: "Europe centrale, continental", cool: "Europe du Nord, frais", nordic: "Grand Nord, été court", mild: "Europe du Sud, doux", warm: "Extrême Sud, presque sans gel", tropical: "Sans gel, tropical",
+      cool_south: "Hémisphère sud, hauteurs fraîches", temperate_south: "Hémisphère sud, tempéré avec gel", mild_south: "Hémisphère sud, doux, gelées légères", warm_south: "Hémisphère sud, presque sans gel", subtropical_south: "Hémisphère sud, subtropical", tropical_south: "Hémisphère sud, tropical",
     },
     friends: "Bons voisins",
     enemies: "Plutôt pas à côté de",
@@ -221,6 +224,7 @@ const TEXTS = {
     // The climate zones of climate.py.
     regions: {
       temperate: "Westeuropa, Seeklima", continental: "Mitteleuropa, kontinental", cool: "Nordeuropa, kühl", nordic: "Hoher Norden, kurzer Sommer", mild: "Südeuropa, mild", warm: "Tiefer Süden, fast kein Frost", tropical: "Ohne Frost, tropisch",
+      cool_south: "Südhalbkugel, kühles Hochland", temperate_south: "Südhalbkugel, gemäßigt mit Frost", mild_south: "Südhalbkugel, mild, leichter Frost", warm_south: "Südhalbkugel, fast kein Frost", subtropical_south: "Südhalbkugel, subtropisch", tropical_south: "Südhalbkugel, tropisch",
     },
     friends: "Gute Nachbarn",
     enemies: "Lieber nicht neben",

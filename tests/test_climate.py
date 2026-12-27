@@ -15,6 +15,7 @@ from custom_components.moestuin.climate import (
     COOL,
     MILD,
     NORDIC,
+    SUBTROPICAL,
     TEMPERATE,
     TROPICAL,
     TURNED_AROUND,
@@ -29,12 +30,13 @@ from custom_components.moestuin.climate import (
     zone_for,
     zone_months,
 )
-from custom_components.moestuin.const import ACTIONS
+from custom_components.moestuin.const import ACTIONS, SOUTHERN_ZONES
 from custom_components.moestuin.coordinator import parse_forecast
 from custom_components.moestuin.crops import CropDatabase
 from custom_components.moestuin.garden import Bed, Garden, GardenPlant, outdoor_months
 from custom_components.moestuin.guide import guide_plant
 from custom_components.moestuin.locations import place_months
+from custom_components.moestuin.south import base_zone, turn_month, turn_months
 from custom_components.moestuin.tips import Tips
 from custom_components.moestuin.year_plan import YearPlans, Yields, default_year, describe_plan, make_plan, move_block
 
@@ -76,7 +78,7 @@ YIELDS = Yields.load()
         ((29.76, -95.37, 15), WARM),  # Houston
         ((25.76, -80.19, None), TROPICAL),  # Miami, height unknown
         ((21.0, -156.0, 1100), WARM),  # upcountry Maui
-        ((-33.9, 151.2, 20), TEMPERATE),  # Sydney: unknown, so nothing changes
+        ((-33.9, 151.2, 20), "warm_south"),  # Sydney; more places in test_south.py
         ((None, None, None), TEMPERATE),
     ],
 )
@@ -127,7 +129,7 @@ def test_calendar_per_zone(zone, crop, action, months) -> None:
 @pytest.mark.parametrize("zone", ZONES)
 def test_every_crop_keeps_its_actions(zone) -> None:
     """A climate never adds or takes away a way to grow a crop, and frost-tender crops stay in until it is safe."""
-    first = {COOL: 6, NORDIC: 6, MILD: 4, WARM: 3, TROPICAL: 1}.get(zone, 5)
+    first = {COOL: 6, NORDIC: 6, MILD: 4, WARM: 3, SUBTROPICAL: 1, TROPICAL: 1}.get(base_zone(zone), 5)
     for crop in DATABASES[TEMPERATE].all_crops:
         moved = DATABASES[zone].get(crop.id)
         for action in ACTIONS:
@@ -136,7 +138,7 @@ def test_every_crop_keeps_its_actions(zone) -> None:
             assert list(months) == sorted(set(months)) or zone == TEMPERATE, (crop.id, action)
             assert all(1 <= month <= 12 for month in months), (crop.id, action)
         if crop.min_temp_c >= 5 and crop.plant_out and min(crop.plant_out) >= 5:
-            assert min(moved.plant_out) >= first, crop.id
+            assert min(turn_months(moved.plant_out, zone)) >= first, crop.id
 
 
 def test_varieties_follow_their_crop() -> None:
@@ -159,10 +161,10 @@ def test_tips_per_zone(zone) -> None:
     tips = Tips.load()
     for month in range(1, 13):
         assert len(tips.for_month(month, "en", zone)) >= 2
-    safe = {COOL: 6, NORDIC: 6, MILD: 4, WARM: 3, TROPICAL: 9}.get(zone, 5)
+    safe = {COOL: 6, NORDIC: 6, MILD: 4, WARM: 3, SUBTROPICAL: 3, TROPICAL: 9}.get(base_zone(zone), 5)
     for month in range(1, 13):
         go = any("beans" in tip and "can go outside" in tip for tip in tips.for_month(month, "en", zone))
-        assert go == (month == safe)
+        assert go == (month == turn_month(safe, zone))
 
 
 @pytest.mark.parametrize("language", ["nl", "en"])
@@ -234,7 +236,7 @@ def test_every_place_is_in_its_own_zone() -> None:
         assert 18 <= lat <= 65 and -160 <= lon <= -52, name
 
 
-@pytest.mark.parametrize("zone", [NORDIC, WARM, TROPICAL])
+@pytest.mark.parametrize("zone", [NORDIC, WARM, TROPICAL, *(z for z in SOUTHERN_ZONES if z in TURNED_AROUND)])
 def test_harvest_can_follow_the_start(zone) -> None:
     """Every month to sow or plant leads to a harvest within a year, and annual vegetables stay in step."""
     for crop in DATABASES[zone].crops:
@@ -248,7 +250,7 @@ def test_harvest_can_follow_the_start(zone) -> None:
 
 def test_no_summer_advice_where_winter_is_the_season() -> None:
     """Sentences about months and seasons are left out when they are turned around."""
-    for zone in TURNED_AROUND:
+    for zone in DATABASES.keys() & set(TURNED_AROUND):
         for crop in DATABASES[zone].all_crops:
             for key, tip in crop.tips.items():
                 assert tip["nl"] and tip["en"], (crop.id, key)
@@ -401,7 +403,7 @@ def test_glass_per_zone() -> None:
         return place_months(months, crop.min_temp_c, "greenhouse", zone)["plant_out"]
 
     assert (min(tomato(TEMPERATE)), min(tomato(NORDIC)), min(tomato(MILD))) == (4, 5, 3)
-    for zone in TURNED_AROUND:
+    for zone in DATABASES.keys() & set(TURNED_AROUND):
         assert tomato(zone) == sorted(DATABASES[zone].get("tomato").months("plant_out"))
 
 

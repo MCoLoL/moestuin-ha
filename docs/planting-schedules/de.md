@@ -117,7 +117,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | März - April | April | August - September |
 | Zwiebel (Steckzwiebeln) |  |  | März - April | Juli - August |
 
-## Mitteleuropa, kontinental (Ost- und Süddeutschland, Polen, Österreich; Nordosten und Mittlerer Westen der USA, Süden von Ontario und Quebec)
+## Mitteleuropa, kontinental (Ost- und Süddeutschland, Polen, Österreich; Nordosten und Mittlerer Westen der USA, Süden von Ontario und Quebec; hoher Süden Jordaniens)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -462,7 +462,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | Mai | Mai | September - Oktober |
 | Zwiebel (Steckzwiebeln) |  |  | Mai | August - September |
 
-## Südeuropa, mild (Südfrankreich, Italien, spanische Küste; Binnenland im Südosten der USA, Mitte Kaliforniens)
+## Südeuropa, mild (Südfrankreich, Italien, spanische Küste; Binnenland im Südosten der USA, Mitte Kaliforniens; Hochland Jordaniens)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -577,7 +577,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | Februar - April | März - April | August - Oktober |
 | Zwiebel (Steckzwiebeln) |  |  | Februar - April | Juni - August |
 
-## Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta; Golfküste, größter Teil Floridas, Süden Kaliforniens)
+## Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta; Golfküste, größter Teil Floridas, Süden Kaliforniens; Jordantal und Akaba)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -806,3 +806,693 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zuckermais | September - November | Oktober - März | Oktober - November | Januar - Juni |
 | Zwiebel (aus Samen) | September | Oktober | Oktober - November | März - Mai |
 | Zwiebel (Steckzwiebeln) |  |  | Oktober - November | Februar - April |
+
+## Südhalbkugel, kühles Hochland (Snowy Mountains; Sutherland, Dullstroom, Lesotho)
+
+| Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
+|---|---|---|---|---|
+| Artischocke | August - September |  | November | Februar - März |
+| Aubergine | August - September |  | Dezember | März - April |
+| Basilikum | September - November |  | Dezember | Januar - März |
+| Blumenkohl | September - Oktober |  | November - Dezember | Februar - April |
+| Bohnenkraut | September - Oktober | Dezember | Dezember | Januar - März |
+| Borretsch |  | Oktober - Dezember |  | Januar - März |
+| Brokkoli | September - November |  | November - Januar | Februar - April |
+| Brunnenkresse |  | Oktober - Februar |  | Dezember - April |
+| Buschbohne | November | Dezember | Dezember | Februar - März |
+| Bärlauch |  |  | März | Oktober - November |
+| Chicorée |  | November - Dezember |  | Mai - September |
+| Chili | August - September |  | Dezember | März - April |
+| Chinakohl | Dezember - Januar | Januar | Januar - Februar | März - Mai |
+| Currykraut |  |  | Oktober - November | Dezember - März |
+| Daikon-Rettich |  | Januar - Februar, Oktober - November |  | Dezember - Januar, März - Mai |
+| Dicke Bohne |  | Oktober - November |  | Januar - Februar |
+| Dill |  | Oktober - Januar |  | Januar - März |
+| Einlegegurke | November | Dezember | Dezember | Februar - März |
+| Eisbergsalat | August - Oktober | Oktober - Dezember | Oktober - Dezember | Januar - März |
+| Endivie | November - Dezember | Dezember - Januar | Januar - Februar | März - Mai |
+| Erbse |  | Oktober - Dezember |  | Januar - Februar |
+| Erdbeere |  |  | Februar, Oktober - November | Januar - Februar |
+| Estragon |  |  | Oktober - November | Januar - März |
+| Feldsalat |  | Februar |  | April - September |
+| Friséesalat | November - Dezember | Dezember - Februar | Dezember - Februar | März - Mai |
+| Frühlingszwiebel |  | Oktober - Februar |  | Dezember - April |
+| Gartenkresse |  | Oktober - Februar |  | November - April |
+| Gelbsenf (Gründüngung) |  | Oktober - Februar |  | Dezember - Mai |
+| Grünkohl |  | Oktober - Dezember | Dezember - Januar | April - August |
+| Gurke | November |  | Dezember | Februar - März |
+| Kamille |  | März, Oktober - November |  | Januar - Februar |
+| Kapuzinererbse |  | Oktober - November |  | Januar - Februar |
+| Kapuzinerkresse | November | Dezember | Dezember | Januar - März |
+| Kartoffel |  |  | Oktober - November | Januar - März |
+| Kerbel |  | Oktober - Februar |  | November - Mai |
+| Knoblauch |  |  | April, Oktober - November | Januar - Februar |
+| Knollenfenchel | Oktober | Dezember - Januar | November - Januar | März - April |
+| Knollensellerie | August - September |  | November - Dezember | März - Mai |
+| Kohlrabi | September | Oktober - Januar | Oktober - Januar | Januar - April |
+| Koriander |  | Oktober - Februar |  | Dezember - April |
+| Kürbis | November | Dezember | Dezember | März |
+| Lauch | August - Oktober | Oktober | Dezember - Januar | März - September |
+| Lavendel | August - September |  | Oktober - November | Januar - Februar |
+| Liebstöckel | September - Oktober |  | Oktober - November | Dezember - April |
+| Lorbeer |  |  | November | Januar - Dezember |
+| Majoran | September - Oktober |  | Dezember | Januar - März |
+| Mangold |  | Oktober - Januar |  | Januar - Mai |
+| Meerrettich |  |  | Oktober - November | April - Juni |
+| Melone | November |  | Dezember | März - April |
+| Minze |  |  | Oktober - Dezember | Dezember - April |
+| Mizuna |  | Februar, Oktober - November |  | März - Mai, November - Dezember |
+| Möhre |  | Oktober - Januar |  | Januar - Mai |
+| Neuseeländer Spinat | November | Dezember | Dezember | Februar - März |
+| Oca | September - Oktober |  | Dezember | Mai |
+| Oregano | September - Oktober |  | November | Januar - April |
+| Pak Choi |  | Januar - Februar, Oktober - November |  | Dezember - Januar, März - April |
+| Paprika | August - September |  | Dezember | März - April |
+| Pastinake |  | Oktober - November |  | April - August |
+| Petersilie | August - September | Oktober - Januar | Oktober - November | Dezember - Mai |
+| Phacelia (Gründüngung) |  | Oktober - Februar |  | Dezember - Mai |
+| Physalis | September - Oktober |  | Dezember | März - April |
+| Pimpinelle |  | Februar, Oktober - November |  | November - April |
+| Radicchio |  | Dezember - Januar |  | März - Juni |
+| Radieschen |  | Oktober - Februar |  | November - April |
+| Rhabarber |  |  | April, Oktober - November | November - Dezember |
+| Ringelblume |  | Oktober - November |  | Januar - April |
+| Romanesco | Oktober - November |  | November - Dezember | März - Mai |
+| Rosenkohl | September - Oktober | Oktober | November - Dezember | April - August |
+| Rosmarin |  |  | Oktober - Dezember | Januar - Dezember |
+| Rote Bete |  | Oktober - Januar |  | Februar - April |
+| Rote Zwiebel |  |  | Oktober - November | Februar - März |
+| Rotkohl | September - Oktober | Oktober - November | November - Dezember | März - Juni |
+| Rucola |  | Oktober - Februar |  | November - April |
+| Römersalat | August - September | Oktober - Januar | Oktober - November | Januar - März |
+| Salat | August - September | Oktober - Februar | Oktober - Februar | Dezember - April |
+| Salbei | September - Oktober |  | November - Dezember | Dezember - April |
+| Sauerampfer |  | Februar, Oktober - November |  | November - April |
+| Schalotte |  |  | Oktober - November | Februar - März |
+| Schnittknoblauch | September | Oktober - November | November | Dezember - April |
+| Schnittlauch | August - September | Oktober - November | Oktober - November | November - April |
+| Schnittsellerie | September - Oktober | Oktober - Januar | November - Dezember | Januar - Mai |
+| Schwarzkohl | Oktober | November | Dezember - Januar | April - August |
+| Schwarzwurzel |  | Oktober - November |  | April - September |
+| Shiso | September - Oktober |  | Dezember | Januar - März |
+| Sommerportulak |  | Dezember |  | Januar - März |
+| Spargel |  |  | Oktober | November - Dezember |
+| Speiserübe |  | Januar - Februar, Oktober - November |  | Dezember - Januar, März - Mai |
+| Spinat |  | Februar, Oktober - November |  | März - Mai, November - Dezember |
+| Spitzkohl | August - September | Oktober | Oktober - November | Januar - März |
+| Stangenbohne | November | Dezember | Dezember | Februar - März |
+| Stangensellerie | September - Oktober |  | November - Dezember | März - April |
+| Stevia |  |  | Dezember | Februar - März |
+| Stielmus |  | Februar, Oktober - November |  | März - April, November - Dezember |
+| Thymian | September - Oktober |  | Oktober - Dezember | Dezember - April |
+| Tomate | September - Oktober |  | Dezember | Februar - März |
+| Topinambur |  |  | Oktober - November | April - September |
+| Wassermelone | November |  | Dezember | März - April |
+| Weißkohl | September - Oktober |  | November - Dezember | März - Mai |
+| Winterportulak |  | Februar |  | April - September |
+| Wirsing | September - November |  | November - Januar | März - August |
+| Wurzelpetersilie |  | Oktober - November |  | März - Juni |
+| Ysop | September - Oktober |  | November | Januar - März |
+| Zitronengras | August - September |  | Dezember | März - April |
+| Zitronenmelisse | September - Oktober | November | November | Dezember - März |
+| Zitronenverbene |  |  | November | Januar - März |
+| Zucchini | November | Dezember | Dezember | Februar - März |
+| Zuckererbse |  | Oktober - Dezember |  | Januar - Februar |
+| Zuckermais | November | Dezember | Dezember | März - April |
+| Zwiebel (aus Samen) | August - September | Oktober - November | Oktober | März - April |
+| Zwiebel (Steckzwiebeln) |  |  | Oktober - November | Februar - März |
+
+## Südhalbkugel, gemäßigt mit Frost (Tasmanien, Canberra, Ballarat; Osten des Freistaats, Ausläufer der Drakensberge)
+
+| Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
+|---|---|---|---|---|
+| Artischocke | August - September |  | November | Januar - März |
+| Aubergine | August - September |  | November - Dezember | Februar - März |
+| Basilikum | September - November |  | November - Dezember | Dezember - März |
+| Blumenkohl | September - Oktober |  | November - Dezember | Januar - April |
+| Bohnenkraut | September - Oktober | November | November | Dezember - März |
+| Borretsch |  | Oktober - Dezember |  | Dezember - März |
+| Brokkoli | September - November |  | November - Januar | Januar - April |
+| Brunnenkresse |  | Oktober - Februar |  | November - April |
+| Buschbohne | Oktober | November - Januar | November - Dezember | Januar - März |
+| Bärlauch |  |  | März - April | September - November |
+| Chicorée |  | November - Dezember |  | Mai - September |
+| Chili | August - September |  | November - Dezember | Februar - April |
+| Chinakohl | Dezember - Januar | Januar | Januar - Februar | März - Mai |
+| Currykraut |  |  | Oktober - November | November - März |
+| Daikon-Rettich |  | Januar - Februar, September - Oktober |  | März - Mai, November - Dezember |
+| Dicke Bohne |  | August - Oktober |  | Dezember - Januar |
+| Dill |  | Oktober - Januar |  | Dezember - März |
+| Einlegegurke | Oktober - November | November - Dezember | November - Dezember | Januar - März |
+| Eisbergsalat | August - Oktober | Oktober - Dezember | Oktober - Dezember | Dezember - März |
+| Endivie | November - Dezember | Dezember - Januar | Januar - Februar | Februar - Mai |
+| Erbse |  | September - Dezember |  | Dezember - Februar |
+| Erdbeere |  |  | Februar - März, September - Oktober | Dezember - Januar |
+| Estragon |  |  | Oktober - November | Dezember - März |
+| Feldsalat |  | Februar - März |  | April - September |
+| Friséesalat | November - Dezember | Dezember - Februar | Dezember - Februar | Februar - Mai |
+| Frühlingszwiebel |  | September - Februar |  | November - April |
+| Gartenkresse |  | September - März |  | Oktober - April |
+| Gelbsenf (Gründüngung) |  | September - März |  | November - Mai |
+| Grünkohl |  | Oktober - Dezember | Dezember - Januar | April - August |
+| Gurke | Oktober - November |  | November - Dezember | Januar - März |
+| Kamille |  | März, September - November |  | Dezember - Februar |
+| Kapuzinererbse |  | September - November |  | Dezember - Februar |
+| Kapuzinerkresse | Oktober | November - Dezember | November | Dezember - April |
+| Kartoffel |  |  | Oktober - November | Dezember - März |
+| Kerbel |  | September - März |  | Oktober - Mai |
+| Knoblauch |  |  | April - Mai, August - September | Dezember - Januar |
+| Knollenfenchel | Oktober | Dezember - Januar | November - Januar | Februar - April |
+| Knollensellerie | August - September |  | November - Dezember | März - Mai |
+| Kohlrabi | September | Oktober - Januar | Oktober - Januar | Dezember - April |
+| Koriander |  | Oktober - Februar |  | November - April |
+| Kürbis | Oktober - November | November - Dezember | November - Dezember | März - April |
+| Lauch | August - Oktober | Oktober | Dezember - Januar | März - September |
+| Lavendel | August - September |  | Oktober - November | Dezember - Februar |
+| Liebstöckel | September - Oktober |  | Oktober - November | November - April |
+| Lorbeer |  |  | November | Januar - Dezember |
+| Majoran | September - Oktober |  | November - Dezember | Dezember - März |
+| Mangold |  | Oktober - Januar |  | Dezember - Mai |
+| Meerrettich |  |  | September - Oktober | April - Juni |
+| Melone | Oktober |  | November - Dezember | Februar - März |
+| Minze |  |  | Oktober - Dezember | November - April |
+| Mizuna |  | Februar - März, September - November |  | März - Mai, Oktober - Dezember |
+| Möhre |  | September - Januar |  | Dezember - Mai |
+| Neuseeländer Spinat | Oktober | November | November - Dezember | Januar - März |
+| Oca | September - Oktober |  | November | Mai - Juni |
+| Oregano | September - Oktober |  | November | Dezember - April |
+| Pak Choi |  | Januar - Februar, Oktober - November |  | Februar - April, November - Dezember |
+| Paprika | August - September |  | November - Dezember | Februar - April |
+| Pastinake |  | September - November |  | April - August |
+| Petersilie | August - September | September - Januar | Oktober - November | November - Mai |
+| Phacelia (Gründüngung) |  | September - März |  | November - Mai |
+| Physalis | September - Oktober |  | November - Dezember | Februar - April |
+| Pimpinelle |  | Februar, September - November |  | Oktober - April |
+| Radicchio |  | Dezember - Januar |  | März - Juni |
+| Radieschen |  | September - März |  | Oktober - April |
+| Rhabarber |  |  | April - Mai, September - Oktober | Oktober - Dezember |
+| Ringelblume |  | September - November |  | Dezember - April |
+| Romanesco | Oktober - November |  | November - Dezember | Februar - Mai |
+| Rosenkohl | September - Oktober | Oktober | November - Dezember | April - August |
+| Rosmarin |  |  | Oktober - Dezember | Januar - Dezember |
+| Rote Bete |  | Oktober - Januar |  | Januar - April |
+| Rote Zwiebel |  |  | September - Oktober | Januar - Februar |
+| Rotkohl | September - Oktober | Oktober - November | November - Dezember | Februar - Juni |
+| Rucola |  | September - März |  | Oktober - April |
+| Römersalat | August - September | Oktober - Januar | Oktober - November | Dezember - März |
+| Salat | August - September | September - Februar | Oktober - Februar | November - April |
+| Salbei | September - Oktober |  | November - Dezember | November - April |
+| Sauerampfer |  | Februar, September - November |  | Oktober - April |
+| Schalotte |  |  | August - Oktober | Januar - Februar |
+| Schnittknoblauch | September | Oktober - November | November | November - April |
+| Schnittlauch | August - September | September - November | Oktober - November | Oktober - April |
+| Schnittsellerie | September - Oktober | Oktober - Januar | November - Dezember | Dezember - Mai |
+| Schwarzkohl | Oktober | November | Dezember - Januar | April - August |
+| Schwarzwurzel |  | September - November |  | April - September |
+| Shiso | September - Oktober |  | November - Dezember | Dezember - März |
+| Sommerportulak |  | November - Januar |  | Dezember - März |
+| Spargel |  |  | Oktober | Oktober - Dezember |
+| Speiserübe |  | Januar - Februar, September - Oktober |  | März - Mai, November - Dezember |
+| Spinat |  | Februar - März, September - Oktober |  | März - Mai, Oktober - Dezember |
+| Spitzkohl | August - September | Oktober | Oktober - November | Dezember - März |
+| Stangenbohne | Oktober | November - Dezember | November - Dezember | Januar - April |
+| Stangensellerie | September - Oktober |  | November - Dezember | Februar - April |
+| Stevia |  |  | November - Dezember | Januar - März |
+| Stielmus |  | Februar - März, September - November |  | März - April, Oktober - Dezember |
+| Thymian | September - Oktober |  | Oktober - Dezember | November - April |
+| Tomate | September - Oktober |  | November - Dezember | Januar - April |
+| Topinambur |  |  | September - Oktober | April - September |
+| Wassermelone | Oktober - November |  | Dezember | Februar - März |
+| Weißkohl | September - Oktober |  | November - Dezember | Februar - Mai |
+| Winterportulak |  | Februar - März |  | April - September |
+| Wirsing | September - November |  | November - Januar | März - August |
+| Wurzelpetersilie |  | September - November |  | März - Juni |
+| Ysop | September - Oktober |  | November | Dezember - März |
+| Zitronengras | August - September |  | Dezember | Februar - April |
+| Zitronenmelisse | September - Oktober | November | November | November - März |
+| Zitronenverbene |  |  | November | Dezember - März |
+| Zucchini | Oktober - November | November - Dezember | November - Dezember | Januar - April |
+| Zuckererbse |  | September - Dezember |  | Dezember - Februar |
+| Zuckermais | Oktober - November | November - Dezember | November - Dezember | Februar - März |
+| Zwiebel (aus Samen) | August - September | September - Oktober | Oktober | Februar - März |
+| Zwiebel (Steckzwiebeln) |  |  | September - Oktober | Januar - Februar |
+
+## Südhalbkugel, mild mit leichtem Frost (Melbourne, Inland von Victoria und New South Wales; Johannesburg, Pretoria, Bloemfontein)
+
+| Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
+|---|---|---|---|---|
+| Artischocke | August - September |  | Oktober - November | Dezember - April |
+| Aubergine | August - September |  | Oktober - Dezember | Januar - April |
+| Basilikum | August - November |  | Oktober - Dezember | November - April |
+| Blumenkohl | Dezember - Januar, August - Oktober |  | Februar - März, Oktober - Dezember | Dezember - Juni |
+| Bohnenkraut | August - Oktober | Oktober - November | Oktober - November | November - April |
+| Borretsch |  | September - Dezember |  | November - April |
+| Brokkoli | August - Januar |  | Oktober - März | Dezember - Juni |
+| Brunnenkresse |  | September - März |  | Oktober - Mai |
+| Buschbohne | September - Oktober | Oktober - Januar | Oktober - Dezember | Dezember - April |
+| Bärlauch |  |  | März - April | September - November |
+| Chicorée |  | November - Dezember |  | Mai - September |
+| Chili | August - September |  | Oktober - Dezember | Januar - April |
+| Chinakohl | Dezember - Januar | Januar | Januar - Februar | März - Mai |
+| Currykraut |  |  | September - November | Oktober - April |
+| Daikon-Rettich |  | Januar - März, August - Oktober |  | März - Mai, Oktober - Dezember |
+| Dicke Bohne |  | April - Mai, August - Oktober |  | November - Januar |
+| Dill |  | September - Januar |  | November - April |
+| Einlegegurke | September - November | Oktober - Dezember | Oktober - Dezember | Dezember - April |
+| Eisbergsalat | August - Oktober | September - Dezember | September - Dezember | November - April |
+| Endivie | November - Dezember | Dezember - Januar | Januar - Februar | Februar - Mai |
+| Erbse |  | August - Dezember |  | November - Februar |
+| Erdbeere |  |  | Februar - März, August - Oktober | November - Januar |
+| Estragon |  |  | September - November | November - April |
+| Feldsalat |  | Februar - April |  | April - September |
+| Friséesalat | November - Dezember | Dezember - März | Dezember - Februar | Februar - Mai |
+| Frühlingszwiebel |  | August - März |  | Oktober - Mai |
+| Gartenkresse |  | August - April |  | Oktober - Mai |
+| Gelbsenf (Gründüngung) |  | August - April |  | Oktober - Mai |
+| Grünkohl |  | September - Dezember | Dezember - Januar | April - August |
+| Gurke | September - November |  | Oktober - Dezember | Dezember - April |
+| Kamille |  | März - April, August - November |  | November - Februar |
+| Kapuzinererbse |  | August - November |  | November - Februar |
+| Kapuzinerkresse | September - Oktober | Oktober - Dezember | Oktober - November | November - April |
+| Kartoffel |  |  | September - November | November - April |
+| Kerbel |  | August - April |  | Oktober - Mai |
+| Knoblauch |  |  | April - Mai, August - September | November - Januar |
+| Knollenfenchel | September - Oktober | Dezember - Januar | Oktober - Januar | Februar - Mai |
+| Knollensellerie | August - September |  | Oktober - Dezember | März - Mai |
+| Kohlrabi | August - September | September - Januar | September - Januar | November - Mai |
+| Koriander |  | September - März |  | Oktober - Mai |
+| Kürbis | September - November | Oktober - Dezember | Oktober - Dezember | März - April |
+| Lauch | August - Oktober | September - Oktober | Dezember - Januar | März - September |
+| Lavendel | August - September |  | September - November | November - Februar |
+| Liebstöckel | August - Oktober |  | September - November | Oktober - Mai |
+| Lorbeer |  |  | Oktober - November | Januar - Dezember |
+| Majoran | August - Oktober |  | Oktober - Dezember | November - April |
+| Mangold |  | September - Januar |  | November - Mai |
+| Meerrettich |  |  | August - Oktober | April - Juni |
+| Melone | September - Oktober |  | Oktober - Dezember | Januar - April |
+| Minze |  |  | September - Dezember | Oktober - Mai |
+| Mizuna |  | Februar - April, August - November |  | März - Mai, Oktober - Dezember |
+| Möhre |  | August - Januar |  | November - Mai |
+| Neuseeländer Spinat | September - Oktober | Oktober - November | Oktober - Dezember | Dezember - April |
+| Oca | August - Oktober |  | Oktober - November | Mai - Juni |
+| Oregano | August - Oktober |  | Oktober - November | November - Mai |
+| Pak Choi |  | Januar - März, September - November |  | Februar - Mai, Oktober - Dezember |
+| Paprika | August - September |  | Oktober - Dezember | Januar - April |
+| Pastinake |  | August - November |  | April - August |
+| Petersilie | August - September | August - Januar | September - November | Oktober - Mai |
+| Phacelia (Gründüngung) |  | August - April |  | Oktober - Mai |
+| Physalis | August - Oktober |  | Oktober - Dezember | Januar - April |
+| Pimpinelle |  | Februar - März, August - November |  | Oktober - Mai |
+| Radicchio |  | Dezember - Januar |  | März - Juni |
+| Radieschen |  | August - April |  | Oktober - Mai |
+| Rhabarber |  |  | April - Mai, August - Oktober | Oktober - Dezember |
+| Ringelblume |  | August - November |  | November - Mai |
+| Romanesco | September - Januar |  | Februar - März, Oktober - Dezember | Februar - Juni |
+| Rosenkohl | August - Oktober | September - Oktober | Oktober - Dezember | April - August |
+| Rosmarin |  |  | September - Dezember | Januar - Dezember |
+| Rote Bete |  | September - Januar |  | Dezember - Mai |
+| Rote Zwiebel |  |  | August - Oktober | Dezember - Februar |
+| Rotkohl | Dezember - Januar, August - Oktober | Januar, September - November | Februar - März, Oktober - Dezember | Februar - Juni |
+| Rucola |  | August - April |  | Oktober - Mai |
+| Römersalat | August - September | September - Januar | September - November | November - April |
+| Salat | August - September | August - März | September - Februar | Oktober - Mai |
+| Salbei | August - Oktober |  | Oktober - Dezember | Oktober - Mai |
+| Sauerampfer |  | Februar - März, August - November |  | Oktober - Mai |
+| Schalotte |  |  | August - Oktober | Dezember - Februar |
+| Schnittknoblauch | August - September | September - November | Oktober - November | Oktober - Mai |
+| Schnittlauch | August - September | August - November | September - November | Oktober - Mai |
+| Schnittsellerie | August - Oktober | September - Januar | Oktober - Dezember | November - Mai |
+| Schwarzkohl | September - Oktober | November | Dezember - Januar | April - August |
+| Schwarzwurzel |  | August - November |  | April - September |
+| Shiso | August - Oktober |  | Oktober - Dezember | November - April |
+| Sommerportulak |  | Oktober - Januar |  | November - April |
+| Spargel |  |  | September - Oktober | Oktober - Dezember |
+| Speiserübe |  | Januar - März, August - Oktober |  | März - Mai, Oktober - Dezember |
+| Spinat |  | Februar - April, August - Oktober |  | März - Mai, Oktober - Dezember |
+| Spitzkohl | August - September | September - Oktober | September - November | November - April |
+| Stangenbohne | September - Oktober | Oktober - Dezember | Oktober - Dezember | Dezember - April |
+| Stangensellerie | August - Oktober |  | Oktober - Dezember | Februar - Mai |
+| Stevia |  |  | Oktober - Dezember | Dezember - April |
+| Stielmus |  | Februar - April, August - November |  | März - Mai, Oktober - Dezember |
+| Thymian | August - Oktober |  | September - Dezember | Oktober - Mai |
+| Tomate | August - Oktober |  | Oktober - Dezember | Dezember - April |
+| Topinambur |  |  | August - Oktober | April - September |
+| Wassermelone | September - November |  | November - Dezember | Januar - April |
+| Weißkohl | Dezember - Januar, August - Oktober |  | Februar - März, Oktober - Dezember | Februar - Juni |
+| Winterportulak |  | Februar - April |  | April - September |
+| Wirsing | August - Januar |  | Oktober - März | März - August |
+| Wurzelpetersilie |  | August - November |  | März - Juni |
+| Ysop | August - Oktober |  | Oktober - November | November - April |
+| Zitronengras | August - September |  | November - Dezember | Januar - April |
+| Zitronenmelisse | August - Oktober | November | Oktober - November | Oktober - April |
+| Zitronenverbene |  |  | Oktober - November | November - April |
+| Zucchini | September - November | Oktober - Dezember | Oktober - Dezember | Dezember - April |
+| Zuckererbse |  | August - Dezember |  | November - Februar |
+| Zuckermais | September - November | Oktober - Dezember | Oktober - Dezember | Januar - April |
+| Zwiebel (aus Samen) | August - September | April - Mai, August - Oktober | September - Oktober | Februar - April, November - Dezember |
+| Zwiebel (Steckzwiebeln) |  |  | August - Oktober | Dezember - Februar |
+
+## Südhalbkugel, fast kein Frost (Sydney, Adelaide, Perth, Alice Springs; Kapstadt, Gqeberha)
+
+| Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
+|---|---|---|---|---|
+| Artischocke | Februar - März |  | April - Mai, August | September - Dezember |
+| Aubergine | Juli - August |  | Oktober - November | Dezember - April |
+| Basilikum | August - September |  | Oktober - November | November - April |
+| Blumenkohl | Februar - April |  | April - Juli | Juni - November |
+| Bohnenkraut | Juli - August | September | September | November - April |
+| Borretsch |  | April - Mai, August |  | September - Dezember |
+| Brokkoli | Februar - April |  | April - Juli | Juni - November |
+| Brunnenkresse |  | März - September |  | April - November |
+| Buschbohne | September | Februar, September - November | Oktober - November | November - Januar, April - Mai |
+| Bärlauch |  |  | März - April | September - November |
+| Chicorée |  | November - Dezember |  | Mai - September |
+| Chili | Juli - August |  | Oktober - November | Dezember - April |
+| Chinakohl | Februar - April | März - April | April - Juli | Juni - November |
+| Currykraut |  |  | September - November | Oktober - April |
+| Daikon-Rettich |  | März - August |  | Mai - Oktober |
+| Dicke Bohne |  | April - Juli |  | September - November |
+| Dill |  | März - September |  | April - November |
+| Einlegegurke | September | Oktober - November | Oktober - November | Dezember - Februar |
+| Eisbergsalat | Februar - April, Juli | März - Mai, Juli - August | April - Mai, August - September | Mai - November |
+| Endivie | Februar - März | März - April | April - Mai | Mai - September |
+| Erbse |  | April - August |  | August - November |
+| Erdbeere |  |  | April - Mai | August - November |
+| Estragon |  |  | September - November | November - April |
+| Feldsalat |  | April - August |  | Mai - Oktober |
+| Friséesalat | Februar - März | März - April | April - Mai | Mai - September |
+| Frühlingszwiebel |  | März - September |  | Mai - Dezember |
+| Gartenkresse |  | März - September |  | April - November |
+| Gelbsenf (Gründüngung) |  | März - Mai, Juli - August |  | Mai - November |
+| Grünkohl |  | März - Juli | April - August | Mai - November |
+| Gurke | September |  | Oktober - November | Dezember - Februar |
+| Kamille |  | April - Mai, August |  | September - Dezember |
+| Kapuzinererbse |  | April - August |  | August - November |
+| Kapuzinerkresse | August | September - Oktober | September | November - Mai |
+| Kartoffel |  |  | Juli - September | Oktober - Dezember |
+| Kerbel |  | März - September |  | April - November |
+| Knoblauch |  |  | April - Mai | November - Dezember |
+| Knollenfenchel | Januar - März | Februar - März | April - Mai | Juli - November |
+| Knollensellerie | Januar - März |  | April - Mai | Juli - November |
+| Kohlrabi | Februar - April | März - Juli | April - August | Mai - November |
+| Koriander |  | März - September |  | April - November |
+| Kürbis | September | Oktober - Dezember | Oktober - November | Januar - April |
+| Lauch | Februar - März | März - April | April - Mai | August - November |
+| Lavendel | August - September |  | September - November | November - Februar |
+| Liebstöckel | August - Oktober |  | September - November | Oktober - Mai |
+| Lorbeer |  |  | Oktober - November | Januar - Dezember |
+| Majoran | Juli - August |  | September - Oktober | November - April |
+| Mangold |  | März - Oktober |  | Mai - Dezember |
+| Meerrettich |  |  | August - Oktober | April - Juni |
+| Melone | September |  | Oktober - November | Januar - Februar |
+| Minze |  |  | September - Dezember | Oktober - Mai |
+| Mizuna |  | März - September |  | April - November |
+| Möhre |  | März - September |  | Juni - Dezember |
+| Neuseeländer Spinat | August | September | September - Oktober | Dezember - April |
+| Oca | Juli - August |  | September | Mai - Juni |
+| Oregano | August - Oktober |  | Oktober - November | November - Mai |
+| Pak Choi |  | März - April |  | Juni - November |
+| Paprika | Juli - August |  | Oktober - November | Dezember - April |
+| Pastinake |  | April - Mai, Juli - August |  | August - November |
+| Petersilie | März | März - September | April - Mai | Mai - Dezember |
+| Phacelia (Gründüngung) |  | April - Mai, August |  | September - Dezember |
+| Physalis | Juli - August |  | September - Oktober | Dezember - März |
+| Pimpinelle |  | Februar - März, August - November |  | Oktober - Mai |
+| Radicchio |  | März - April |  | Mai - September |
+| Radieschen |  | März - Oktober |  | April - November |
+| Rhabarber |  |  | April - Mai, August - Oktober | Oktober - Dezember |
+| Ringelblume |  | April - Mai, August |  | September - Dezember |
+| Romanesco | Februar - April |  | April - Juli | Juni - November |
+| Rosenkohl | Februar - April | März - April | April - Juli | Juni - November |
+| Rosmarin |  |  | September - Dezember | Januar - Dezember |
+| Rote Bete |  | März - Oktober |  | Mai - Dezember |
+| Rote Zwiebel |  |  | April - Juli | Oktober - Dezember |
+| Rotkohl | Februar - April | März - April | April - Juli | Juni - November |
+| Rucola |  | März - September |  | April - November |
+| Römersalat | Februar - April, Juli | März - Mai, Juli - August | April - Mai, August - September | Mai - November |
+| Salat | Februar - April, Juli | März - Mai, Juli - August | April - Mai, August - September | Mai - November |
+| Salbei | August - Oktober |  | Oktober - Dezember | Oktober - Mai |
+| Sauerampfer |  | Februar - März, August - November |  | Oktober - Mai |
+| Schalotte |  |  | April - Juli | Oktober - Dezember |
+| Schnittknoblauch | August - September | September - November | Oktober - November | Oktober - Mai |
+| Schnittlauch | August - September | August - November | September - November | Oktober - Mai |
+| Schnittsellerie | Januar - März | Februar - März | April - Mai | Juli - November |
+| Schwarzkohl | Februar - April | März - Juli | April - August | Mai - November |
+| Schwarzwurzel |  | April - Mai, Juli - August |  | August - November |
+| Shiso | August - September |  | Oktober - November | November - April |
+| Sommerportulak |  | September - November |  | November - April |
+| Spargel |  |  | September - Oktober | Oktober - Dezember |
+| Speiserübe |  | März - August |  | Mai - Oktober |
+| Spinat |  | April - August |  | Mai - Oktober |
+| Spitzkohl | Februar - April | März - April | April - Juli | Juni - November |
+| Stangenbohne | September | Februar, September - November | Oktober - November | November - Januar, April - Mai |
+| Stangensellerie | Januar - März |  | April - Mai | Juli - November |
+| Stevia |  |  | September - Oktober | Dezember - April |
+| Stielmus |  | März - September |  | April - November |
+| Thymian | August - Oktober |  | September - Dezember | Oktober - Mai |
+| Tomate | Juli - August |  | September - Oktober | Dezember - März |
+| Topinambur |  |  | August - Oktober | April - September |
+| Wassermelone | September |  | Oktober - November | Januar - Februar |
+| Weißkohl | Februar - April |  | April - Juli | Juni - November |
+| Winterportulak |  | April - August |  | Mai - Oktober |
+| Wirsing | Februar - April |  | April - Juli | Juni - November |
+| Wurzelpetersilie |  | April - Mai, Juli - August |  | August - November |
+| Ysop | August - Oktober |  | Oktober - November | November - April |
+| Zitronengras | Juli |  | Oktober | Januar - Mai |
+| Zitronenmelisse | August - Oktober | November | Oktober - November | Oktober - April |
+| Zitronenverbene |  |  | Oktober - November | November - April |
+| Zucchini | August - September | Februar, September - November | September - November | November - April |
+| Zuckererbse |  | April - August |  | August - November |
+| Zuckermais | September | September - November | Oktober | Dezember - Februar |
+| Zwiebel (aus Samen) | März - April | April - Mai | Mai - Juli | November - Dezember |
+| Zwiebel (Steckzwiebeln) |  |  | April - Juli | Oktober - Dezember |
+
+## Südhalbkugel, subtropisch (Brisbane, Gold Coast, Nordküste von New South Wales; Durban, Lowveld)
+
+| Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
+|---|---|---|---|---|
+| Artischocke | Februar - März |  | April - Mai | August - November |
+| Aubergine | Januar, Juli - August |  | Februar, September - Oktober | Dezember - Juni |
+| Basilikum | Juli - August |  | Januar - Februar, September - November | Oktober - Juni |
+| Blumenkohl | Februar - Mai |  | März - Juli | Mai - Oktober |
+| Bohnenkraut | Juli - August | September | September | November - April |
+| Borretsch |  | April - Mai, August |  | September - Dezember |
+| Brokkoli | Februar - Mai |  | März - Juli | Mai - Oktober |
+| Brunnenkresse |  | März - September |  | April - Oktober |
+| Buschbohne | August | Februar - März, August - September | April, September | April - Juli, Oktober - Dezember |
+| Bärlauch |  |  | März - April | September - November |
+| Chicorée |  | November - Dezember |  | Mai - September |
+| Chili | Januar, Juli - August |  | Februar, September - Oktober | Dezember - Juni |
+| Chinakohl | Februar - Mai | März - April | März - Juli | Mai - Oktober |
+| Currykraut |  |  | September - November | Oktober - April |
+| Daikon-Rettich |  | März - Juli |  | Mai - September |
+| Dicke Bohne |  | März - Juni |  | Juli - September |
+| Dill |  | März - September |  | April - Oktober |
+| Einlegegurke | Juli - August | Februar - März, August - September | Februar - März, August - Oktober | Oktober - Januar, April - Mai |
+| Eisbergsalat | Februar - August | März - August | März - September | April - Oktober |
+| Endivie | Februar - März | März - Mai | April - Mai | Mai - September |
+| Erbse |  | März - Juli |  | Juni - September |
+| Erdbeere |  |  | April - Mai | Juni - Oktober |
+| Estragon |  |  | September - November | November - April |
+| Feldsalat |  | März - Juli |  | Mai - September |
+| Friséesalat | Februar - März | März - Mai | April - Mai | Mai - September |
+| Frühlingszwiebel |  | Februar - September |  | April - Dezember |
+| Gartenkresse |  | März - September |  | April - Oktober |
+| Gelbsenf (Gründüngung) |  | März - Mai, Juli - August |  | Mai - November |
+| Grünkohl |  | März - Juni | März - Juli | Mai - Oktober |
+| Gurke | Juli - August |  | Februar - März, August - Oktober | Oktober - Januar, April - Mai |
+| Kamille |  | April - Mai, August |  | September - Dezember |
+| Kapuzinererbse |  | März - Juli |  | Juni - September |
+| Kapuzinerkresse | August | September - Oktober | September | November - Mai |
+| Kartoffel |  |  | Juli - September | Oktober - Dezember |
+| Kerbel |  | März - September |  | April - Oktober |
+| Knoblauch |  |  | März - Mai | September - November |
+| Knollenfenchel | Januar - März | Februar - März | März - Juni | Juni - Oktober |
+| Knollensellerie | Januar - März |  | März - Juni | Juni - Oktober |
+| Kohlrabi | Februar - Mai | März - Juni | März - Juli | Mai - Oktober |
+| Koriander |  | März - September |  | April - Oktober |
+| Kürbis | August | Januar, August - Oktober | Januar, September - Oktober | Dezember - Juni |
+| Lauch | Februar - März | März - April | April - Mai | Juli - Oktober |
+| Lavendel | August - September |  | September - November | November - Februar |
+| Liebstöckel | August - Oktober |  | September - November | Oktober - Mai |
+| Lorbeer |  |  | Oktober - November | Januar - Dezember |
+| Majoran | Juli - August |  | September - Oktober | November - April |
+| Mangold |  | Februar - September |  | April - Dezember |
+| Meerrettich |  |  | August - Oktober | April - Juni |
+| Melone | August |  | September - Oktober | November - Februar |
+| Minze |  |  | September - Dezember | Oktober - Mai |
+| Mizuna |  | März - September |  | April - Oktober |
+| Möhre |  | Februar - September |  | April - Dezember |
+| Neuseeländer Spinat | August | September | September - Oktober | Dezember - April |
+| Oca | Juli - August |  | September | Mai - Juni |
+| Oregano | August - Oktober |  | Oktober - November | November - Mai |
+| Pak Choi |  | März - April |  | Mai - Oktober |
+| Paprika | Januar, Juli - August |  | Februar, September - Oktober | Dezember - Juni |
+| Pastinake |  | März - Juni |  | Juli - Oktober |
+| Petersilie | März | März - August | April - Mai | April - November |
+| Phacelia (Gründüngung) |  | April - Mai, August |  | September - Dezember |
+| Physalis | Januar - Februar, Juli - August |  | Februar - März, August - September | Mai - Juli, Oktober - Dezember |
+| Pimpinelle |  | Februar - März, August - November |  | Oktober - Mai |
+| Radicchio |  | März - Mai |  | Mai - September |
+| Radieschen |  | März - September |  | April - Oktober |
+| Rhabarber |  |  | April - Mai, August - Oktober | Oktober - Dezember |
+| Ringelblume |  | April - Mai, August |  | September - Dezember |
+| Romanesco | Februar - Mai |  | März - Juli | Mai - Oktober |
+| Rosenkohl | Februar - Mai | März - April | März - Juli | Mai - Oktober |
+| Rosmarin |  |  | September - Dezember | Januar - Dezember |
+| Rote Bete |  | Februar - September |  | April - Dezember |
+| Rote Zwiebel |  |  | April - Mai | August - November |
+| Rotkohl | Februar - Mai | März - April | März - Juli | Mai - Oktober |
+| Rucola |  | März - September |  | April - Oktober |
+| Römersalat | Februar - August | März - August | März - September | April - Oktober |
+| Salat | Februar - August | März - August | März - September | April - Oktober |
+| Salbei | August - Oktober |  | Oktober - Dezember | Oktober - Mai |
+| Sauerampfer |  | Februar - März, August - November |  | Oktober - Mai |
+| Schalotte |  |  | April - Mai | August - November |
+| Schnittknoblauch | August - September | September - November | Oktober - November | Oktober - Mai |
+| Schnittlauch | August - September | August - November | September - November | Oktober - Mai |
+| Schnittsellerie | Januar - März | Februar - März | März - Juni | Juni - Oktober |
+| Schwarzkohl | Februar - Mai | März - Juni | März - Juli | Mai - Oktober |
+| Schwarzwurzel |  | März - Juni |  | Juli - Oktober |
+| Shiso | Juli - August |  | Januar - Februar, September - November | Oktober - Juni |
+| Sommerportulak |  | September - November |  | November - April |
+| Spargel |  |  | September - Oktober | Oktober - Dezember |
+| Speiserübe |  | März - Juli |  | Mai - September |
+| Spinat |  | März - Juli |  | Mai - September |
+| Spitzkohl | Februar - Mai | März - April | März - Juli | Mai - Oktober |
+| Stangenbohne | August | Februar - März, August - September | April, September | April - Juli, Oktober - Dezember |
+| Stangensellerie | Januar - März |  | März - Juni | Juni - Oktober |
+| Stevia |  |  | September - Oktober | Dezember - April |
+| Stielmus |  | März - September |  | April - Oktober |
+| Thymian | August - Oktober |  | September - Dezember | Oktober - Mai |
+| Tomate | Januar - Februar, Juli - August |  | Februar - März, August - September | Mai - Juli, Oktober - Dezember |
+| Topinambur |  |  | August - Oktober | April - September |
+| Wassermelone | August |  | September - Oktober | November - Februar |
+| Weißkohl | Februar - Mai |  | März - Juli | Mai - Oktober |
+| Winterportulak |  | März - Juli |  | Mai - September |
+| Wirsing | Februar - Mai |  | März - Juli | Mai - Oktober |
+| Wurzelpetersilie |  | März - Juni |  | Juli - Oktober |
+| Ysop | August - Oktober |  | Oktober - November | November - April |
+| Zitronengras | Juli |  | Oktober | Januar - Mai |
+| Zitronenmelisse | August - Oktober | November | Oktober - November | Oktober - April |
+| Zitronenverbene |  |  | Oktober - November | November - April |
+| Zucchini | Juli - August | Februar - März, August - Oktober | Februar - März, August - Oktober | September - Januar, April - Juni |
+| Zuckererbse |  | März - Juli |  | Juni - September |
+| Zuckermais | August | Januar - Februar, August - Oktober | September | November - Januar, April - Mai |
+| Zwiebel (aus Samen) | März - April | April - Mai | Mai - Juni | September - November |
+| Zwiebel (Steckzwiebeln) |  |  | April - Mai | August - November |
+
+## Südhalbkugel, tropisch (Darwin, Cairns, Broome)
+
+| Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
+|---|---|---|---|---|
+| Artischocke | Februar - März |  | April - Mai | August - November |
+| Aubergine | Januar - April |  | März - Mai, Juli - August | Mai - November |
+| Basilikum | März - Mai, Juli - August |  | April - Oktober | Mai - Dezember |
+| Blumenkohl | Februar - April |  | April - Juli | Juni - Oktober |
+| Bohnenkraut | Juli - August | September | September | November - April |
+| Borretsch |  | April - Mai, Juli |  | Juli - Oktober |
+| Brokkoli | Februar - April |  | April - Juli | Juni - Oktober |
+| Brunnenkresse |  | April - September |  | Mai - Oktober |
+| Buschbohne | März - April | März - September | März - Mai | Mai - November |
+| Bärlauch |  |  | März - April | September - November |
+| Chicorée |  | November - Dezember |  | Mai - September |
+| Chili | Januar - April |  | März - Mai, Juli - August | Mai - November |
+| Chinakohl | Februar - April | März - Mai | April - Juli | Juni - Oktober |
+| Currykraut |  |  | September - November | Oktober - April |
+| Daikon-Rettich |  | März - Juli |  | Mai - September |
+| Dicke Bohne |  | April - Juni |  | August - Oktober |
+| Dill |  | April - September |  | Mai - Oktober |
+| Einlegegurke | März - April, Juli | März - August | März - August | Mai - Oktober |
+| Eisbergsalat | Februar - Mai, Juli | März - August | April - August | Mai - Oktober |
+| Endivie | Februar - April | März - Mai, Juli - August | April - Mai, Juli - August | Mai - Oktober |
+| Erbse |  | Mai - August |  | Juli - Oktober |
+| Erdbeere |  |  | April - Mai | Juni - Oktober |
+| Estragon |  |  | September - November | November - April |
+| Feldsalat |  | April - August |  | Mai - September |
+| Friséesalat | Februar - April | März - Mai, Juli - August | April - Mai, Juli - August | Mai - Oktober |
+| Frühlingszwiebel |  | März - September |  | Mai - November |
+| Gartenkresse |  | April - September |  | Mai - Oktober |
+| Gelbsenf (Gründüngung) |  | April - Juli |  | Mai - Oktober |
+| Grünkohl |  | März - Juli | April - Juli | Mai - Oktober |
+| Gurke | März - April, Juli |  | März - August | Mai - Oktober |
+| Kamille |  | April - Mai, Juli |  | Juli - Oktober |
+| Kapuzinererbse |  | Mai - August |  | Juli - Oktober |
+| Kapuzinerkresse | August | September - Oktober | September | November - Mai |
+| Kartoffel |  |  | April - Juli | Juli - Oktober |
+| Kerbel |  | April - September |  | Mai - Oktober |
+| Knoblauch |  |  | April - Mai | Oktober - November |
+| Knollenfenchel | Februar - April | März - April | April - Juli | Juli - Oktober |
+| Knollensellerie | Februar - April |  | April - Juli | Juli - Oktober |
+| Kohlrabi | Februar - April | März - Juli | April - Juli | Mai - Oktober |
+| Koriander |  | April - September |  | Mai - Oktober |
+| Kürbis | Februar, Juli | Februar - März, Juli - August | Februar - März, Juli - August | Mai - Juli, Oktober - Dezember |
+| Lauch | Februar - März | März - April | April - Mai | Juli - Oktober |
+| Lavendel | August - September |  | September - November | November - Februar |
+| Liebstöckel | August - Oktober |  | September - November | Oktober - Mai |
+| Lorbeer |  |  | Oktober - November | Januar - Dezember |
+| Majoran | Juli - August |  | September - Oktober | November - April |
+| Mangold |  | März - September |  | Mai - November |
+| Meerrettich |  |  | August - Oktober | April - Juni |
+| Melone | Mai - Juli |  | Juni - September | September - Dezember |
+| Minze |  |  | September - Dezember | Oktober - Mai |
+| Mizuna |  | April - September |  | Mai - Oktober |
+| Möhre |  | März - September |  | Juni - November |
+| Neuseeländer Spinat | August | September | September - Oktober | Dezember - April |
+| Oca | Juli - August |  | September | Mai - Juni |
+| Oregano | August - Oktober |  | Oktober - November | November - Mai |
+| Pak Choi |  | März - Mai |  | Juni - Oktober |
+| Paprika | Januar - April |  | März - Mai, Juli - August | Mai - November |
+| Pastinake |  | April - Juli |  | August - Oktober |
+| Petersilie | März | März - Juli | April - Mai | Mai - November |
+| Phacelia (Gründüngung) |  | April - Mai, Juli |  | Juli - Oktober |
+| Physalis | Februar - Mai |  | März - Juli | Mai - November |
+| Pimpinelle |  | Februar - März, August - November |  | Oktober - Mai |
+| Radicchio |  | März - Mai, Juli - August |  | Mai - Oktober |
+| Radieschen |  | April - September |  | Mai - Oktober |
+| Rhabarber |  |  | April - Mai, August - Oktober | Oktober - Dezember |
+| Ringelblume |  | April - Mai, Juli |  | Juli - Oktober |
+| Romanesco | Februar - April |  | April - Juli | Juni - Oktober |
+| Rosenkohl | Februar - April | März - Mai | April - Juli | Juni - Oktober |
+| Rosmarin |  |  | September - Dezember | Januar - Dezember |
+| Rote Bete |  | April - Juli |  | Juni - Oktober |
+| Rote Zwiebel |  |  | April - Mai | August - Oktober |
+| Rotkohl | Februar - April | März - Mai | April - Juli | Juni - Oktober |
+| Rucola |  | April - September |  | Mai - Oktober |
+| Römersalat | Februar - Mai, Juli | März - August | April - August | Mai - Oktober |
+| Salat | Februar - Mai, Juli | März - August | April - August | Mai - Oktober |
+| Salbei | August - Oktober |  | Oktober - Dezember | Oktober - Mai |
+| Sauerampfer |  | Februar - März, August - November |  | Oktober - Mai |
+| Schalotte |  |  | April - Mai | August - Oktober |
+| Schnittknoblauch | August - September | September - November | Oktober - November | Oktober - Mai |
+| Schnittlauch | August - September | August - November | September - November | Oktober - Mai |
+| Schnittsellerie | Februar - April | März - April | April - Juli | Juli - Oktober |
+| Schwarzkohl | Februar - April | März - Juli | April - Juli | Mai - Oktober |
+| Schwarzwurzel |  | April - Juli |  | August - Oktober |
+| Shiso | März - Mai, Juli - August |  | April - Oktober | Mai - Dezember |
+| Sommerportulak |  | September - November |  | November - April |
+| Spargel |  |  | September - Oktober | Oktober - Dezember |
+| Speiserübe |  | März - Juli |  | Mai - September |
+| Spinat |  | April - August |  | Mai - September |
+| Spitzkohl | Februar - April | März - Mai | April - Juli | Juni - Oktober |
+| Stangenbohne | März - April | März - September | März - Mai | Mai - November |
+| Stangensellerie | Februar - April |  | April - Juli | Juli - Oktober |
+| Stevia |  |  | September - Oktober | Dezember - April |
+| Stielmus |  | April - September |  | Mai - Oktober |
+| Thymian | August - Oktober |  | September - Dezember | Oktober - Mai |
+| Tomate | Februar - Mai |  | März - Juli | Mai - November |
+| Topinambur |  |  | August - Oktober | April - September |
+| Wassermelone | Mai - Juli |  | Juni - September | September - Dezember |
+| Weißkohl | Februar - April |  | April - Juli | Juni - Oktober |
+| Winterportulak |  | April - August |  | Mai - September |
+| Wirsing | Februar - April |  | April - Juli | Juni - Oktober |
+| Wurzelpetersilie |  | April - Juli |  | August - Oktober |
+| Ysop | August - Oktober |  | Oktober - November | November - April |
+| Zitronengras | Juli |  | Oktober | Januar - Mai |
+| Zitronenmelisse | August - Oktober | November | Oktober - November | Oktober - April |
+| Zitronenverbene |  |  | Oktober - November | November - April |
+| Zucchini | Februar - April, Juli | März - September | März - September | April - November |
+| Zuckererbse |  | Mai - August |  | Juli - Oktober |
+| Zuckermais | März - Mai | April - September | April - Mai | Juli - Dezember |
+| Zwiebel (aus Samen) | März | April | April - Mai | September - November |
+| Zwiebel (Steckzwiebeln) |  |  | April - Mai | August - Oktober |

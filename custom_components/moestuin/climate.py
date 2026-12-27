@@ -11,7 +11,9 @@ Mediterranean, May along the Atlantic coast and in the north, June above 600 m).
 The far north follows the Norwegian Horticultural Society and the planting dates of the
 universities of Minnesota and Vermont. Where winter hardly freezes, the seasons are turned
 around: those calendars are in data/calendars.json, see tools/gen_calendars.py.
-Zones of North American places follow from the average last frost there.
+Zones of North American places follow from the average last frost there. Jordan has three zones: the valley
+below sea level, the highlands and the high south.
+The southern hemisphere follows the same rules half a year later, see south.py.
 """
 
 from __future__ import annotations
@@ -41,7 +43,9 @@ from .const import (
     MILD,
     NORDIC,
     REVIEW_MONTH,
+    SOUTH,
     SOW_SEASON_MONTHS,
+    SUBTROPICAL,
     TEMPERATE,
     TROPICAL,
     TURNED_AROUND,
@@ -50,6 +54,16 @@ from .const import (
     ZONES,
 )
 from .locations import month_runs
+from .south import (
+    HIGHER_SOUTH,
+    MAX_DISTANCE_SOUTH_KM,
+    SOUTHERN_PLACES,
+    base_zone,
+    is_southern,
+    turn_month,
+    turn_months,
+    turn_text,
+)
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -221,6 +235,24 @@ AMERICAN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     ("Honolulu", 21.3, -157.9, TROPICAL, 5), ("Hilo", 19.7, -155.1, TROPICAL, 10),
     ("San Juan", 18.5, -66.1, TROPICAL, 5),
 )
+# In Jordan the frost-free valley and the cool highlands are a short drive apart, so height counts too.
+# Heights and winter temperatures: climatestotravel.com; which zone fits is an estimate.
+JORDANIAN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
+    # The Jordan Valley, the Dead Sea and Aqaba: hardly any frost, vegetables grow in winter
+    ("North Shuna", 32.6, 35.6, WARM, -200), ("Deir Alla", 32.2, 35.6, WARM, -220),
+    ("Sweimeh", 31.8, 35.6, WARM, -390), ("Ghor es-Safi", 31.0, 35.5, WARM, -350),
+    ("Aqaba", 29.5, 35.0, WARM, 50),
+    # The highlands and the northern desert: cool winters with some frost
+    ("Irbid", 32.6, 35.9, MILD, 620), ("Ajloun", 32.3, 35.8, MILD, 800), ("Jerash", 32.3, 35.9, MILD, 600),
+    ("Amman", 32.0, 35.9, MILD, 800), ("Madaba", 31.7, 35.8, MILD, 780), ("Karak", 31.2, 35.7, MILD, 930),
+    ("Petra", 30.3, 35.5, MILD, 900), ("Mafraq", 32.3, 36.2, MILD, 690), ("Azraq", 31.8, 36.8, MILD, 520),
+    # The high south and the eastern desert: winter nights around freezing and a later spring
+    ("Tafilah", 30.8, 35.6, CONTINENTAL, 1050), ("Shoubak", 30.5, 35.6, CONTINENTAL, 1350),
+    ("Ma'an", 30.2, 35.7, CONTINENTAL, 1100), ("Ruwaished", 32.5, 38.2, CONTINENTAL, 700),
+)
+MAX_DISTANCE_JORDAN_KM: Final = 150
+# So many metres higher or lower count as one kilometre away.
+METRES_PER_KM: Final = 10
 # Farther than this from every place in the list, nothing is known: use the calendars as they are.
 MAX_DISTANCE_KM: Final = 500
 MAX_DISTANCE_AMERICA_KM: Final = 800
@@ -243,8 +275,12 @@ def zone_for(latitude: float | None, longitude: float | None, elevation: float |
     """Return the climate zone of a place."""
     if latitude is None or longitude is None:
         return TEMPERATE
+    if latitude < 0:
+        return _southern_zone(latitude, longitude, elevation)
     if longitude < -45:
         return _american_zone(latitude, longitude, elevation)
+    if (zone := _jordanian_zone(latitude, longitude, elevation)) is not None:
+        return zone
     distance, zone = min(
         (_distance_km(latitude, longitude, lat, lon), zone) for _name, lat, lon, zone in PLACES
     )
@@ -269,6 +305,35 @@ def _american_zone(latitude: float, longitude: float, elevation: float | None) -
     if distance > MAX_DISTANCE_AMERICA_KM:
         return TEMPERATE
     return HIGHER[zone] if elevation is not None and elevation >= height + CLIMB_M else zone
+
+
+def _jordanian_zone(latitude: float, longitude: float, elevation: float | None) -> str | None:
+    """Return the climate zone of a place in or near Jordan, or None elsewhere."""
+    places = [
+        (_distance_km(latitude, longitude, lat, lon), zone, height)
+        for _name, lat, lon, zone, height in JORDANIAN_PLACES
+    ]
+    if min(places)[0] > MAX_DISTANCE_JORDAN_KM:
+        return None
+    # A height of exactly 0 usually means that nobody filled it in.
+    return min(
+        (distance + (abs(elevation - height) / METRES_PER_KM if elevation else 0), zone)
+        for distance, zone, height in places
+    )[1]
+
+
+def _southern_zone(latitude: float, longitude: float, elevation: float | None) -> str:
+    """Return the climate zone of a place in the southern hemisphere."""
+    distance, zone, height = min(
+        (_distance_km(latitude, longitude, lat, lon), zone, height)
+        for _name, lat, lon, zone, height in SOUTHERN_PLACES
+    )
+    if distance > MAX_DISTANCE_SOUTH_KM:
+        # Not Australia or South Africa: at least the seasons are right.
+        zone, height = TROPICAL if latitude > -20 else SUBTROPICAL if latitude > -30 else TEMPERATE, 0
+    if elevation is not None and elevation >= height + CLIMB_M:
+        zone = HIGHER_SOUTH[zone]
+    return f"{zone}{SOUTH}"
 
 
 def garden_zone(hass: HomeAssistant, entry: ConfigEntry) -> str:
@@ -303,16 +368,31 @@ def detect_zone(hass: HomeAssistant, latitude: float | None, longitude: float | 
 # How the AI is told where the garden is.
 DESCRIPTIONS: Final[dict[str, str]] = {
     TEMPERATE: "the maritime lowlands of north-west Europe, with the last frost around mid-May",
-    CONTINENTAL: "Central Europe or the north-east and Midwest of North America, with cold winters, warm summers and the last frost around mid-May",
+    CONTINENTAL: "Central Europe, the north-east and Midwest of North America or the high south of Jordan, with cold winters, warm summers and the last frost around mid-May",
     COOL: "a cool part of Europe (the north or high ground), with the last frost around early June and a short season",
     NORDIC: "the far north (northern Scandinavia, the Canadian prairies, Alaska), with frozen ground in winter,"
     " the last frost around early June, the first frost in September and a very short season",
-    MILD: "a mild climate (the Mediterranean or the inland south-east of the USA), with hot summers"
+    MILD: "a mild climate (the Mediterranean, the highlands of Jordan or the inland south-east of the USA), with hot summers"
     " and the last frost before mid-April",
-    WARM: "a warm climate with hardly any frost and very hot summers (the far south of Europe, the Gulf coast,"
-    " Florida, southern California), where cool-season vegetables are grown in winter",
+    WARM: "a warm climate with hardly any frost and very hot summers (the far south of Europe, the Jordan Valley,"
+    " the Gulf coast, Florida, southern California), where cool-season vegetables are grown in winter",
     TROPICAL: "a frost-free tropical climate (south Florida, Hawaii), where vegetables are grown from September to April",
+    f"{COOL}{SOUTH}": "a high, cold part of Australia or southern Africa (the Snowy Mountains, the Roggeveld, Lesotho),"
+    " with the last frost around early December and a short season",
+    f"{TEMPERATE}{SOUTH}": "a cool temperate part of Australia or South Africa (Tasmania, Canberra, the eastern Free State),"
+    " with frosty winters and the last frost around early November",
+    f"{MILD}{SOUTH}": "a mild part of Australia or South Africa (Melbourne and inland Victoria, the Highveld),"
+    " with light winter frost until September or early October",
+    f"{WARM}{SOUTH}": "a warm part of Australia or South Africa with hardly any frost (Sydney, Adelaide, Perth, Cape Town),"
+    " where cool-season vegetables are grown in winter",
+    f"{SUBTROPICAL}{SOUTH}": "a subtropical part of Australia or South Africa (Brisbane, Durban, the Lowveld), with hot, humid"
+    " summers and mild winters without frost, where most vegetables are grown from March to November",
+    f"{TROPICAL}{SOUTH}": "the tropical north of Australia (Darwin, Cairns), without frost,"
+    " where vegetables are grown in the dry season from March to October",
 }
+for _zone in DESCRIPTIONS:
+    if is_southern(_zone):
+        DESCRIPTIONS[_zone] += ". This is the southern hemisphere: summer is from December to February"
 
 
 # ---------- the season in general ----------
@@ -322,12 +402,14 @@ SOW_SEASON: Final[dict[str, tuple[int, ...]]] = {
     NORDIC: (5, 6, 7, 8),
     MILD: (2, *SOW_SEASON_MONTHS, 10),
     WARM: (1, 2, 3, 4, 5, 8, 9, 10, 11, 12),
+    SUBTROPICAL: (1, 2, 3, 4, 8, 9, 10, 11, 12),
     TROPICAL: (1, 2, 3, 8, 9, 10, 11, 12),
 }
 FROST_SEASON: Final[dict[str, tuple[int, ...]]] = {
     NORDIC: (5, 6, 7, 8, 9),
     MILD: (3, *FROST_SEASON_MONTHS),
     WARM: (1, 2, 3, 11, 12),
+    SUBTROPICAL: (1, 2, 12),
     TROPICAL: (1, 2, 12),
 }
 ALL_YEAR: Final = tuple(range(1, 13))
@@ -335,25 +417,32 @@ WATER_SEASON: Final[dict[str, tuple[int, ...]]] = {
     NORDIC: (5, 6, 7, 8, 9),
     MILD: (3, *WATER_SEASON_MONTHS, 11),
     WARM: ALL_YEAR,
+    SUBTROPICAL: ALL_YEAR,
     TROPICAL: ALL_YEAR,
+    # The Highveld is dry in winter, and the soil does not freeze.
+    f"{MILD}{SOUTH}": ALL_YEAR,
 }
 FEED_SEASON: Final[dict[str, tuple[int, ...]]] = {
     NORDIC: (5, 6, 7, 8),
     MILD: (3, *FERTILIZE_MONTHS, 10),
     WARM: ALL_YEAR,
+    SUBTROPICAL: ALL_YEAR,
     TROPICAL: ALL_YEAR,
 }
 
 
 # Where winter is the growing season, a garden year runs from August up to and including July.
-SEASON_START: Final[dict[str, int]] = {WARM: 8, TROPICAL: 8}
+# In the south all of this is half a year later: from July or, with a winter season, from February.
+SEASON_START: Final[dict[str, int]] = {WARM: 8, SUBTROPICAL: 8, TROPICAL: 8}
 # The two months in which someone is asked to look back on the season.
-REVIEW_MONTHS: Final[dict[str, tuple[int, int]]] = {MILD: (11, 12), WARM: (6, 7), TROPICAL: (5, 6)}
+REVIEW_MONTHS: Final[dict[str, tuple[int, int]]] = {
+    MILD: (11, 12), WARM: (6, 7), SUBTROPICAL: (6, 7), TROPICAL: (5, 6),
+}
 
 
 def season_start(zone: str) -> int:
     """Return the month in which the garden year begins."""
-    return SEASON_START.get(zone, 1)
+    return turn_month(SEASON_START.get(base_zone(zone), 1), zone)
 
 
 def season_year(day: date, start: int) -> int:
@@ -368,35 +457,45 @@ def season_month(month: int, start: int) -> int:
 
 def review_months(zone: str) -> tuple[int, int]:
     """Return the months in which the season is over and can be looked back on."""
-    return REVIEW_MONTHS.get(zone, (REVIEW_MONTH, REVIEW_MONTH + 1))
+    first, second = REVIEW_MONTHS.get(base_zone(zone), (REVIEW_MONTH, REVIEW_MONTH + 1))
+    return turn_month(first, zone), turn_month(second, zone)
+
+
+def _season(table: Mapping[str, tuple[int, ...]], zone: str, default: tuple[int, ...]) -> tuple[int, ...]:
+    """Return the months of a season; the tables are for the north unless they name a southern zone."""
+    if is_southern(zone) and zone in table:
+        return table[zone]
+    return turn_months(table.get(base_zone(zone), default), zone)
 
 
 def sow_season(zone: str) -> tuple[int, ...]:
     """Return the months in which advice on sowing outside makes sense."""
-    return SOW_SEASON.get(zone, SOW_SEASON_MONTHS)
+    return _season(SOW_SEASON, zone, SOW_SEASON_MONTHS)
 
 
 def frost_season(zone: str) -> tuple[int, ...]:
     """Return the months in which a general frost warning is useful."""
-    return FROST_SEASON.get(zone, FROST_SEASON_MONTHS)
+    return _season(FROST_SEASON, zone, FROST_SEASON_MONTHS)
 
 
 def water_season(zone: str) -> tuple[int, ...]:
     """Return the months in which open ground may need water."""
-    return WATER_SEASON.get(zone, WATER_SEASON_MONTHS)
+    return _season(WATER_SEASON, zone, WATER_SEASON_MONTHS)
 
 
 def feed_season(zone: str) -> tuple[int, ...]:
     """Return the months in which plants are fed."""
-    return FEED_SEASON.get(zone, FERTILIZE_MONTHS)
+    return _season(FEED_SEASON, zone, FERTILIZE_MONTHS)
 
 
 def pest_months(months: Iterable[int], zone: str) -> list[int]:
     """Return the months in which a pest or disease is about."""
+    if is_southern(zone):
+        return list(turn_months(pest_months(months, base_zone(zone)), zone))
     own = set(months)
     if zone == TROPICAL:
         return list(ALL_YEAR)
-    if zone == WARM:  # spring starts two months earlier and autumn lasts two months longer
+    if zone in (WARM, SUBTROPICAL):  # spring starts two months earlier and autumn lasts two months longer
         return sorted({(m + shift - 1) % 12 + 1 for m in own for shift in (-2, 0, 2)} | own)
     if zone == NORDIC:
         return sorted({m for m in own if 5 <= m <= 9} or own)
@@ -523,8 +622,14 @@ def zone_months(
     months: Mapping[str, Iterable[int]], min_temp_c: float | None, zone: str, crop_id: str | None = None
 ) -> dict[str, tuple[int, ...]]:
     """Return the calendar of a crop in a climate zone. Actions that are not given stay out."""
+    if is_southern(zone) and zone in ZONES:
+        north = zone_months(months, min_temp_c, base_zone(zone), crop_id)
+        extra = load_calendars()["extra"].get(zone, {}).get(crop_id, {})
+        return {
+            action: turn_months({*own, *extra.get(action, ())} if own else own, zone) for action, own in north.items()
+        }
     given = {action: {int(m) for m in months[action] or ()} for action in ACTIONS if action in months}
-    if zone not in ZONES or zone == TEMPERATE:
+    if zone == TEMPERATE or zone not in (*ZONES, SUBTROPICAL):
         return {action: tuple(months[action] or ()) for action in given}
     lowest = 5.0 if min_temp_c is None else float(min_temp_c)
     tender = lowest >= 0
@@ -584,6 +689,7 @@ FROST_DATES: Final[dict[str, dict[str, tuple[str, str]]]] = {
 
 
 FROST_DATES[NORDIC] = FROST_DATES[COOL]
+FROST_DATES[SUBTROPICAL] = FROST_DATES[TROPICAL]
 
 # Months and seasons in the growing tips. Where the seasons are turned around, such a sentence is wrong.
 SEASON_WORDS: Final[dict[str, str]] = {
@@ -631,7 +737,7 @@ def _note(crop_id: str | None, zone: str) -> dict[str, str]:
     """Return a warning for a plant that is hard to grow in a climate zone."""
     if zone == NORDIC and crop_id in NEEDS_LONG_SUMMER:
         return NOTES["short"]
-    if crop_id in {WARM: NEEDS_COLD, TROPICAL: NEEDS_SOME_COLD}.get(zone, ()):
+    if crop_id in {WARM: NEEDS_COLD, SUBTROPICAL: NEEDS_COLD, TROPICAL: NEEDS_SOME_COLD}.get(zone, ()):
         return NOTES["cold"]
     return {}
 
@@ -651,6 +757,12 @@ def _without_seasons(value: str, language: str) -> str:
 
 def adapt_tips(tips: dict[str, dict[str, str]], zone: str, crop_id: str | None = None) -> dict[str, dict[str, str]]:
     """Return growing tips with the frost dates of a climate zone."""
+    if is_southern(zone):
+        # Dishes and flavour have nothing to do with the garden: "May wine", "Easter cake".
+        return {
+            key: texts if key in ("dishes", "flavour") else {lang: turn_text(text, lang) for lang, text in texts.items()}
+            for key, texts in adapt_tips(tips, base_zone(zone), crop_id).items()
+        }
     if not (dates := FROST_DATES.get(zone)):
         return tips
     result = {}

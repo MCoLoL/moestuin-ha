@@ -94,12 +94,18 @@
       "options": {
         "auto": "Automatisch, op basis van je locatie",
         "temperate": "West-Europa, zeeklimaat (Nederland, België, Engeland, Ierland, grootste deel van Frankrijk; noordwestkust van de VS)",
-        "continental": "Midden-Europa, landklimaat (Oost- en Zuid-Duitsland, Polen, Oostenrijk; noordoosten en midwesten van de VS, zuiden van Ontario en Quebec)",
+        "continental": "Midden-Europa, landklimaat (Oost- en Zuid-Duitsland, Polen, Oostenrijk; noordoosten en midwesten van de VS, zuiden van Ontario en Quebec; hoge zuiden van Jordanië)",
         "cool": "Noord-Europa, koel (Schotland, Denemarken, zuiden van Noorwegen en Zweden, hooggelegen gebieden; oostkust van Canada)",
         "nordic": "Hoge noorden, korte zomer (noorden van Scandinavië, Finland, IJsland; prairies van Canada, Alaska)",
-        "mild": "Zuid-Europa, mild (Zuid-Frankrijk, Italië, kust van Spanje; binnenland van het zuidoosten van de VS, midden van Californië)",
-        "warm": "Uiterste zuiden, bijna geen vorst (Andalusië, Algarve, Sicilië, Kreta; Golfkust, grootste deel van Florida, zuiden van Californië)",
-        "tropical": "Zonder vorst, tropisch (Zuid-Florida, Hawaï)"
+        "mild": "Zuid-Europa, mild (Zuid-Frankrijk, Italië, kust van Spanje; binnenland van het zuidoosten van de VS, midden van Californië; hoogland van Jordanië)",
+        "warm": "Uiterste zuiden, bijna geen vorst (Andalusië, Algarve, Sicilië, Kreta; Golfkust, grootste deel van Florida, zuiden van Californië; Jordaanvallei en Aqaba)",
+        "tropical": "Zonder vorst, tropisch (Zuid-Florida, Hawaï)",
+        "cool_south": "Zuidelijk halfrond, koel hoogland (Snowy Mountains; Sutherland, Dullstroom, Lesotho)",
+        "temperate_south": "Zuidelijk halfrond, gematigd met vorst (Tasmanië, Canberra, Ballarat; oosten van de Vrijstaat, voet van de Drakensbergen)",
+        "mild_south": "Zuidelijk halfrond, mild met lichte vorst (Melbourne, binnenland van Victoria en Nieuw-Zuid-Wales; Johannesburg, Pretoria, Bloemfontein)",
+        "warm_south": "Zuidelijk halfrond, bijna geen vorst (Sydney, Adelaide, Perth, Alice Springs; Kaapstad, Gqeberha)",
+        "subtropical_south": "Zuidelijk halfrond, subtropisch (Brisbane, Gold Coast, noordkust van Nieuw-Zuid-Wales; Durban, Lowveld)",
+        "tropical_south": "Zuidelijk halfrond, tropisch (Darwin, Cairns, Broome)"
       }
     },
     "crop": {

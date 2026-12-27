@@ -22,6 +22,7 @@ from .const import (
     TEMPERATE,
     TURNED_AROUND,
 )
+from .south import base_zone, is_southern, turn_months
 
 ATTR_LOCATION: Final = "location"
 
@@ -163,6 +164,10 @@ def place_months(
     into a greenhouse before April. A cold frame does not protect them enough to change
     their calendar. Where winter is the growing season, glass only makes it too hot.
     """
+    if is_southern(zone):
+        north = {action: turn_months(set(months.get(action) or ()), zone) for action in ACTIONS}
+        inside = place_months(north, min_temp_c, location, base_zone(zone))
+        return {action: list(turn_months(own, zone)) for action, own in inside.items()}
     result = {action: sorted({int(m) for m in months.get(action) or []}) for action in ACTIONS}
     tender = min_temp_c is None or min_temp_c > 0
     if location not in COVERED or (location == COLD_FRAME and tender) or zone in TURNED_AROUND:

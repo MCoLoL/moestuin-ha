@@ -14,6 +14,8 @@ Sources, compared per crop:
   sowing months of peas and broad beans (October to January) and French beans (from March).
 - "mild" gets a second planting of cabbages in late summer and broad beans sown in autumn, as is
   usual in central Italy and in North Carolina.
+- "subtropical" is only used in the southern hemisphere (Brisbane, Durban), see below. All southern
+  zones are these calendars half a year later, see south.py.
 Herbs, flowers and field crops that are not in those guides follow the most similar vegetable.
 """
 
@@ -116,6 +118,53 @@ MILD_EXTRA = {
 }
 
 
+# Around the Mediterranean onions from seed are sown in spring. At the latitude of Melbourne and
+# Johannesburg the summer days are too short for that: there they are sown in autumn as well.
+MILD_SOUTH_EXTRA = {"-/45/-/bc": "onion_seed"}
+
+# Humid summers, mild winters: Brisbane, Durban, the Lowveld. These are the real months in the south.
+# Cool-season crops as in "tropical", but sown until spring; heat lovers go in after winter and again
+# at the end of summer, to stay clear of the wettest months with their fruit flies and diseases.
+# Groups that are not here follow "warm". Source: the subtropical column of the sowing chart of
+# The Seed Collection (Australia), narrowed down to the months in which it is not too hot and wet.
+SUBTROPICAL_SOUTH = {
+    "tomato": "1278/2389/2389/567abc",
+    "pepper": "178/89/29a/123456c",
+    "cucumber": "78/2389/2389a/145abc",
+    "courgette": "78/2389a/2389a/14569abc",
+    "pumpkin": "8/189a/19a/123456c",
+    "melon": "8/89a/9a/12bc",
+    "bean": "8/2389/49/4567abc",
+    "dry_bean": "8/89a/9/12c",
+    "corn": "8/1289a/9/145bc",
+    "lettuce": "2345678/345678/3456789/456789a",
+    "endive": "23/345/45/56789",
+    "spinach": "3/34567/4/56789",
+    "greens": "3/3456789/45/456789a",
+    "beet": "3/23456789/4/456789abc",
+    "chard": "3/23456789/4/456789abc",
+    "cabbage": "2345/34/34567/56789a",
+    "kale": "2345/3456/34567/56789a",
+    "carrot": "3/23456789/4/456789abc",
+    "parsnip": "3/3456/4/789a",
+    "turnip": "3/34567/4/56789",
+    "radish": "3/3456789/4/456789a",
+    "celery": "123/23/3456/6789a",
+    "parsley": "3/345678/45/456789ab",
+    "leek": "23/34/45/789a",
+    "onion_sets": "3/34/45/89ab",
+    "onion_seed": "34/45/56/9ab",
+    "spring_onion": "3/23456789/45/456789abc",
+    "garlic": "3/345/345/9ab",
+    "potato": "7/789/789/abc",
+    "pea": "3/34567/4/6789",
+    "broad_bean": "4/3456/5/789",
+    "strawberry": "23/3/45/6789a",
+    "artichoke": "23/3/45/89ab",
+    "basil": "78/9ab12/9ab12/123456abc",
+}
+
+
 # In the far north garlic is only planted in autumn, a month earlier than in the lowlands.
 NORDIC = {"garlic": "-/-/9a/8"}
 
@@ -124,6 +173,11 @@ def months(code: str) -> dict[str, list[int]]:
     """Read a line of months. An action without months is left out."""
     parts = [[int(m, 16) for m in part] if part != "-" else [] for part in code.split("/")]
     return {action: sorted(own) for action, own in zip(ACTIONS, parts, strict=True) if own}
+
+
+def turned(code: str) -> dict[str, list[int]]:
+    """Read a line of months from the south. The data file has them as if the garden was in the north."""
+    return {action: sorted((m + 5) % 12 + 1 for m in own) for action, own in months(code).items()}
 
 
 def main() -> None:
@@ -145,8 +199,15 @@ def main() -> None:
             "nordic": {group: months(code) for group, code in NORDIC.items()},
             "warm": {group: months(row[0]) for group, row in GROUPS.items()},
             "tropical": {group: months(row[1]) for group, row in GROUPS.items()},
+            "subtropical": {
+                group: turned(SUBTROPICAL_SOUTH[group]) if group in SUBTROPICAL_SOUTH else months(row[0])
+                for group, row in GROUPS.items()
+            },
         },
-        "extra": {"mild": {crop: months(code) for code, crops in MILD_EXTRA.items() for crop in crops.split()}},
+        "extra": {
+            "mild": {crop: months(code) for code, crops in MILD_EXTRA.items() for crop in crops.split()},
+            "mild_south": {crop: turned(code) for code, crops in MILD_SOUTH_EXTRA.items() for crop in crops.split()},
+        },
     }
     (DATA / "calendars.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
 

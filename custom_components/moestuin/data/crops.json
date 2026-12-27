@@ -102,7 +102,10 @@
    "min_temp_c": 10,
    "spacing_cm": 100,
    "days_to_harvest": 60,
-   "aliases": []
+   "aliases": [
+    "Zucchini",
+    "Baby marrow"
+   ]
   },
   {
    "id": "pumpkin",
@@ -170,7 +173,8 @@
    "days_to_harvest": 130,
    "aliases": [
     "Paprika's",
-    "Bell pepper"
+    "Bell pepper",
+    "Capsicum"
    ]
   },
   {
@@ -236,7 +240,8 @@
    "days_to_harvest": 130,
    "aliases": [
     "Eierplant",
-    "Eggplant"
+    "Eggplant",
+    "Brinjal"
    ]
   },
   {
@@ -461,7 +466,8 @@
    "spacing_cm": 30,
    "days_to_harvest": 60,
    "aliases": [
-    "Snijbiet"
+    "Snijbiet",
+    "Silverbeet"
    ]
   },
   {
@@ -1218,7 +1224,8 @@
    "aliases": [
     "Mais",
     "Maïs",
-    "Sweet corn"
+    "Sweet corn",
+    "Mealies"
    ]
   },
   {
@@ -1485,7 +1492,9 @@
    "min_temp_c": -5,
    "spacing_cm": 15,
    "days_to_harvest": 45,
-   "aliases": []
+   "aliases": [
+    "Dhania"
+   ]
   },
   {
    "id": "thyme",
@@ -1583,7 +1592,10 @@
    "min_temp_c": 15,
    "spacing_cm": 80,
    "days_to_harvest": 90,
-   "aliases": []
+   "aliases": [
+    "Rockmelon",
+    "Spanspek"
+   ]
   },
   {
    "id": "ground_cherry",

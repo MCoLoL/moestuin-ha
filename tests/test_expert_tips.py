@@ -37,4 +37,5 @@ def test_tip_fits_the_climate(zone: str) -> None:
     """Where the seasons are turned around, the tip for fennel does not name a month."""
     tip = CropDatabase.load(zone=zone).get("fennel").tips["expert"]["nl"]
     assert "Zandgrond" in tip
-    assert ("21 juni" in tip) == (zone not in ("warm", "tropical"))
+    assert ("21 juni" in tip) == (zone in ("temperate", "continental", "cool", "nordic", "mild"))
+    assert ("21 december" in tip) == (zone in ("temperate_south", "cool_south", "mild_south"))
