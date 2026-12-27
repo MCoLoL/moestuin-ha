@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.39.0";
+const CARD_VERSION = "0.45.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -139,6 +139,7 @@ const I18N = {
     remedies: "Natuurlijke oplossingen",
     health_log: "In logboek zetten",
     health_logged: "Staat in je logboek.",
+    by: "door",
     watch_title: "Let op deze maand",
     watch_none: "Geen bekende plagen of ziektes voor je planten deze maand. Mooi!",
     watch_on: (p) => `Bij: ${p}`,
@@ -317,6 +318,7 @@ const I18N = {
     remedies: "Natural remedies",
     health_log: "Add to diary",
     health_logged: "Added to your diary.",
+    by: "by",
     watch_title: "Watch out this month",
     watch_none: "No known pests or diseases for your plants this month. Nice!",
     watch_on: (p) => `On: ${p}`,
@@ -495,6 +497,7 @@ const I18N = {
     remedies: "Remèdes naturels",
     health_log: "Ajouter au journal",
     health_logged: "Ajouté à votre journal.",
+    by: "par",
     watch_title: "À surveiller ce mois-ci",
     watch_none: "Aucun ravageur ni maladie connu pour vos plantes ce mois-ci. Parfait !",
     watch_on: (p) => `Sur : ${p}`,
@@ -673,6 +676,7 @@ const I18N = {
     remedies: "Natürliche Mittel",
     health_log: "Ins Tagebuch",
     health_logged: "Im Tagebuch eingetragen.",
+    by: "von",
     watch_title: "Darauf diesen Monat achten",
     watch_none: "Diesen Monat keine bekannten Schädlinge oder Krankheiten für deine Pflanzen. Schön!",
     watch_on: (p) => `An: ${p}`,
@@ -1626,6 +1630,8 @@ class MoestuinCard extends HTMLElement {
       .flatMap((p) => (p.log || []).map((e) => ({ ...e, plant: p })))
       .filter((e) => inYear(e.date))
       .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    // Names only matter once more than one person works in the garden.
+    const together = new Set(plants.flatMap((p) => (p.log || []).map((e) => e.by)).filter(Boolean)).size > 1;
     let lastMonth = "";
     const diaryRows = entries.map((e) => {
       const st = LOG_STYLE[e.action] || LOG_STYLE.plant_out;
@@ -1635,7 +1641,7 @@ class MoestuinCard extends HTMLElement {
       return `${head}<div class="d-row">
         <span class="d-date">${esc(this._fmtDate(e.date, { day: "numeric" }))}</span>
         <span class="circle small" style="--c:${st.color};--soft:${st.soft}"><ha-icon icon="${st.icon}"></ha-icon></span>
-        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(String(e.amount).replace(".", this._lang === "en" ? "." : ","))} ${esc(t.units[e.unit] || e.unit)}</b>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
+        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(String(e.amount).replace(".", this._lang === "en" ? "." : ","))} ${esc(t.units[e.unit] || e.unit)}</b>` : ""}${together && e.by ? ` <span class="muted small">${esc(t.by)} ${esc(e.by)}</span>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
         ${e.photo && this._mediaUrl(e.photo) ? `<img class="d-thumb" src="${esc(this._mediaUrl(e.photo))}" alt="">` : ""}
         <button class="pill ghost" data-unlog="${esc(e.plant.uid)}|${esc(e.id)}" title="${esc(t.remove)}"><ha-icon icon="mdi:close"></ha-icon></button>
       </div>`;
