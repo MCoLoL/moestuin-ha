@@ -1,4 +1,4 @@
-"""Tests for the tips according to a well-known gardener."""
+"""Tests for the extra growing tips and their sources."""
 
 import json
 

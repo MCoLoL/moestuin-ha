@@ -90,7 +90,7 @@ Moestuin werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant 
 
 ## Bronnen
 
-De tips "Volgens Wim Lybaert" zijn in eigen woorden geschreven, op basis van [zijn moestuintips in Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) en [een interview in Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/). Wim Lybaert is niet betrokken bij Moestuin.
+De extra tips bij acht gewassen zijn in eigen woorden geschreven, op basis van artikelen in [Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) en [Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/).
 
 ## Licentie
 
@@ -132,7 +132,7 @@ Moestuin can show a "Buy seeds" link next to crops. The maker of Moestuin may re
 
 ### Sources
 
-The tips "According to Wim Lybaert" are written in our own words, based on [his growing tips in Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) and [an interview in Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/) (both in Dutch). Wim Lybaert is not involved in Moestuin.
+The extra tips for eight crops are written in our own words, based on articles in [Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) and [Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/) (both in Dutch).
 
 ### License
 
