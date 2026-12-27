@@ -25,6 +25,7 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Weekoverzicht op zaterdagochtend**: één melding op je telefoon met wat je dat weekend kunt zaaien, planten, bemesten en oogsten, afgestemd op het weer en op jouw planten en zaden. Alleen echte nachtvorst en droogte bij warm weer komen ook op andere dagen. Liever losse meldingen, met een maandoverzicht op de 1e? Dan zet je het weekoverzicht uit.
 - **Plantagenda**: leg met één tik vast wanneer je iets binnen of buiten hebt gezaaid, uitgeplant, gepoot, bemest of geoogst. Een jaaroverzicht laat in één oogopslag zien wat je wanneer hebt gedaan. Alles staat ook in een eigen Home Assistant-agenda.
 - **Activiteitenkalender**: alles wat er de komende twaalf maanden in jouw moestuin te doen is, van zaaien, poten, stekken en uitdunnen tot water, bemesten, snoeien en oogsten. Voor jouw planten, je jaarplan en het klimaat bij jou, en met één tik af te vinken. Staat ook in een eigen Home Assistant-agenda.
+- **Hoe staat je moestuin erbij?** Moestuin vraagt op het juiste moment of iets al opkomt, of het is aangeslagen en hoe het groeit. Je tikt het antwoord aan, voegt eventueel een foto toe en krijgt advies als het tegenvalt. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt een melding de volgende ochtend of er schade is. De gewone vragen staan in het weekoverzicht.
 - **Bemestingsagenda**: per plant wanneer je weer moet bemesten (zware eters elke 2 weken, middelmatige elke 4, lichte elke 8, van april tot en met september), ook in het weekoverzicht.
 - **Goede en slechte buren**: bij het kiezen van een plant zie je welke gewassen er graag naast groeien en welke niet, en een waarschuwing als een slechte buur al in je moestuin staat.
 - **Tuinplattegrond**: teken je bedden op maat, sleep ze op hun plek en zie per bed wat er staat.
@@ -41,7 +42,7 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Plagen en ziektes**: maak een foto van een ziek blad of een aangevreten vrucht en de AI van Home Assistant vertelt wat het is, met natuurlijke oplossingen. Daarnaast zie je per maand op welke plagen en ziektes je bij jouw planten moet letten (24 bekende, zoals bladluis, slakken, meeldauw en wortelvlieg), hoe je ze voorkomt (bijvoorbeeld met een koolkraag) en welke planten helpen, zoals afrikaantjes bij tomaten.
 - **Na het seizoen**: geef elke plant sterren en kies *weer doen*, *misschien* of *niet meer*, met een notitie. Volgend jaar zie je je oordeel terug bij het kiezen van een plant en in het maandoverzicht. Begin oktober en begin november herinnert een melding je eraan.
 - **Weer bij taken**: op het tabblad Vandaag staat de beste dag van de komende dagen om te zaaien en planten, te bemesten en water te geven (bijvoorbeeld een droge dag vlak voor een buitje).
-- Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.save_seed`, `moestuin.delete_seed`, `moestuin.water_bed`, `moestuin.identify_problem`, `moestuin.review_plant`, `moestuin.start_microgreens`, `moestuin.harvest_microgreens`, `moestuin.delete_microgreens` en `moestuin.setup_garden` voor automatiseringen.
+- Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.save_seed`, `moestuin.delete_seed`, `moestuin.water_bed`, `moestuin.identify_problem`, `moestuin.review_plant`, `moestuin.answer_checkup`, `moestuin.start_microgreens`, `moestuin.harvest_microgreens`, `moestuin.delete_microgreens` en `moestuin.setup_garden` voor automatiseringen.
 - **Tip van de dag**, met tips die passen bij de maand.
 - **Dashboardkaart** in natuurlijke kleuren met dertien tabbladen: Vandaag, Activiteiten, Deze maand, Mijn moestuin, Kiemgroenten, Encyclopedie, Weerhistorie, Plantagenda, Plattegrond, Jaarplan, Zaden, Gezondheid en Kalender. Werkt in licht en donker thema.
 
@@ -91,6 +92,10 @@ Met de optie **"Nieuwe planten delen voor de gewassenlijst"** (standaard uit) st
 
 Moestuin werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen. Open je de weerhistorie, dan vraagt Moestuin het weer op bij [Open-Meteo](https://open-meteo.com/) met de locatie van je moestuin, afgerond op ongeveer een kilometer. Weergegevens: Open-Meteo.com (CC BY 4.0).
 
+## Bronnen
+
+De extra tips bij acht gewassen zijn in eigen woorden geschreven, op basis van artikelen in [Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) en [Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/).
+
 ## Licentie
 
 Copyright (C) 2026 dominiquedecaluwe2328
@@ -111,7 +116,7 @@ Moestuin brings your vegetable garden into Home Assistant: a sowing and harvest 
 
 ![Setup wizard: a few questions and your garden is ready](docs/setup-wizard.png)
 
-Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States and Canada (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 110 crops or by your Home Assistant AI, your own plant photos, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → Moestuin*, or `type: custom:moestuin-card`).
+Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States and Canada (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 110 crops or by your Home Assistant AI, your own plant photos, short questions about how your plants are doing (after sowing and planting, and the morning after hail, storm or heavy rain) with advice when things go wrong, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → Moestuin*, or `type: custom:moestuin-card`).
 
 ### Installation
 
@@ -132,6 +137,10 @@ Works with Assist, Home Assistant's voice assistant, without any setup. Say or t
 ### Seed shop links and privacy
 
 Moestuin can show a "Buy seeds" link next to crops. The maker of Moestuin may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Moestuin runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details. When you open the weather history (temperature and rain of the past ten years), Moestuin asks [Open-Meteo](https://open-meteo.com/) for the weather, with the location of your garden rounded to about a kilometre. Weather data by Open-Meteo.com (CC BY 4.0).
+
+### Sources
+
+The extra tips for eight crops are written in our own words, based on articles in [Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) and [Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/) (both in Dutch).
 
 ### License
 

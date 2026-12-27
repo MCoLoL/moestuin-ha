@@ -24,6 +24,7 @@ SHARE_URL: Final = "https://moestuin-inbox.moestuin-ha.workers.dev/"
 CONF_SIDEBAR: Final = "sidebar"
 CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 CONF_NOTIFY_MICROGREENS: Final = "notify_microgreens"
+CONF_NOTIFY_CHECKUPS: Final = "notify_checkups"
 
 LANGUAGES: Final = ["nl", "en", "fr", "de"]
 DEFAULT_LANGUAGE: Final = "nl"
@@ -63,6 +64,7 @@ LOG_PRICK_OUT: Final = "prick_out"
 LOG_THIN: Final = "thin"
 LOG_CUTTINGS: Final = "cuttings"
 LOG_CARE: Final = "care"  # pruning, earthing up and other jobs; which one is in "job"
+LOG_CHECKUP: Final = "checkup"  # an answer to "how is it doing?", see checkups.py
 # Looking after a plant that is already there: these say nothing about when it was planted.
 CARE_ACTIONS: Final = [LOG_PRICK_OUT, LOG_THIN, LOG_CUTTINGS, LOG_CARE]
 LOG_ACTIONS: Final = [

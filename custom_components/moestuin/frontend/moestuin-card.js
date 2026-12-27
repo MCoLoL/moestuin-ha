@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.45.0";
+const CARD_VERSION = "0.48.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -13,7 +13,7 @@ const I18N = {
     title: "Moestuin",
     tabs: { today: "Vandaag", activities: "Activiteiten", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten", weather: "Weerhistorie", examples: "Voorbeeldtuinen" },
     weather_link: "Bekijk het weer van eerder",
-    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", prick_out: "Verspeend", thin: "Uitgedund", cuttings: "Gestekt", care: "Verzorgd", harvest: "Geoogst" },
+    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", checkup: "Tussenstand", prick_out: "Verspeend", thin: "Uitgedund", cuttings: "Gestekt", care: "Verzorgd", harvest: "Geoogst" },
     add_photo: "Foto",
     add_photo_title: "Eigen foto toevoegen",
     photos: (n) => `${n} foto's`,
@@ -45,7 +45,7 @@ const I18N = {
     water_amount_title: "Richtwaarde: liter water per m² per week, minder als het regent",
     spacing_title: "Afstand in de rij × tussen de rijen",
     tips_title: "Teeltinfo",
-    tip_labels: { about: "Over dit ras", thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten", caution: "Let op" },
+    tip_labels: { about: "Over dit ras", thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", expert: "Extra tip", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten", caution: "Let op" },
     kitchen_title: "In de keuken",
     plan_new_bed: "Nieuw bed",
     plan_size: "Tuin",
@@ -140,6 +140,7 @@ const I18N = {
     remedies: "Natuurlijke oplossingen",
     health_log: "In logboek zetten",
     health_logged: "Staat in je logboek.",
+    by: "door",
     watch_title: "Let op deze maand",
     prevent_next: "Volgende keer voorkomen",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
@@ -189,7 +190,7 @@ const I18N = {
     title: "Vegetable garden",
     tabs: { today: "Today", activities: "Activities", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", microgreens: "Microgreens", weather: "Weather history", examples: "Example gardens" },
     weather_link: "See the weather of the past",
-    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", prick_out: "Pricked out", thin: "Thinned", cuttings: "Cuttings taken", care: "Cared for", harvest: "Harvested" },
+    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", checkup: "Check-up", prick_out: "Pricked out", thin: "Thinned", cuttings: "Cuttings taken", care: "Cared for", harvest: "Harvested" },
     add_photo: "Photo",
     add_photo_title: "Add your own photo",
     photos: (n) => `${n} photos`,
@@ -221,7 +222,7 @@ const I18N = {
     water_amount_title: "Guideline: litres of water per m² per week, less when it rains",
     spacing_title: "Spacing in the row × between rows",
     tips_title: "Growing info",
-    tip_labels: { about: "About this variety", thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers", caution: "Caution" },
+    tip_labels: { about: "About this variety", thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", expert: "Extra tip", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers", caution: "Caution" },
     kitchen_title: "In the kitchen",
     plan_new_bed: "New bed",
     plan_size: "Garden",
@@ -316,6 +317,7 @@ const I18N = {
     remedies: "Natural remedies",
     health_log: "Add to diary",
     health_logged: "Added to your diary.",
+    by: "by",
     watch_title: "Watch out this month",
     prevent_next: "Prevent it next time",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
@@ -365,7 +367,7 @@ const I18N = {
     title: "Potager",
     tabs: { today: "Aujourd'hui", activities: "Activités", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Plan du potager", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", microgreens: "Micropousses", weather: "Historique météo", examples: "Potagers modèles" },
     weather_link: "Voir la météo passée",
-    log: { sow_indoors: "Semé à l'intérieur", sow_outdoors: "Semé dehors", plant_out: "Repiqué dehors", set_out: "Planté", fertilize: "Fertilisé", water: "Arrosé", problem: "Problème repéré", photo: "Photo ajoutée", prick_out: "Repiqué en godets", thin: "Éclairci", cuttings: "Bouturé", care: "Entretenu", harvest: "Récolté" },
+    log: { sow_indoors: "Semé à l'intérieur", sow_outdoors: "Semé dehors", plant_out: "Repiqué dehors", set_out: "Planté", fertilize: "Fertilisé", water: "Arrosé", problem: "Problème repéré", photo: "Photo ajoutée", checkup: "Suivi", prick_out: "Repiqué en godets", thin: "Éclairci", cuttings: "Bouturé", care: "Entretenu", harvest: "Récolté" },
     add_photo: "Photo",
     add_photo_title: "Ajouter votre propre photo",
     photos: (n) => `${n} photos`,
@@ -397,7 +399,7 @@ const I18N = {
     water_amount_title: "Repère : litres d'eau par m² et par semaine, moins s'il pleut",
     spacing_title: "Distance sur la ligne × entre les lignes",
     tips_title: "Conseils de culture",
-    tip_labels: { about: "À propos de cette variété", thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs", caution: "Attention" },
+    tip_labels: { about: "À propos de cette variété", thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", expert: "Conseil en plus", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs", caution: "Attention" },
     kitchen_title: "En cuisine",
     plan_new_bed: "Nouvelle planche",
     plan_size: "Potager",
@@ -492,6 +494,7 @@ const I18N = {
     remedies: "Remèdes naturels",
     health_log: "Ajouter au journal",
     health_logged: "Ajouté à votre journal.",
+    by: "par",
     watch_title: "À surveiller ce mois-ci",
     prevent_next: "Prévenir la prochaine fois",
     greet: { morning: "Bonjour !", afternoon: "Bon après-midi !", evening: "Bonsoir !", night: "Bonne nuit !" },
@@ -541,7 +544,7 @@ const I18N = {
     title: "Gemüsegarten",
     tabs: { today: "Heute", activities: "Aktivitäten", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplan", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", microgreens: "Microgreens", weather: "Wetterrückblick", examples: "Beispielgärten" },
     weather_link: "Wetter der Vergangenheit ansehen",
-    log: { sow_indoors: "Drinnen ausgesät", sow_outdoors: "Draußen ausgesät", plant_out: "Ausgepflanzt", set_out: "Gesteckt", fertilize: "Gedüngt", water: "Gegossen", problem: "Problem entdeckt", photo: "Foto hinzugefügt", prick_out: "Pikiert", thin: "Ausgedünnt", cuttings: "Stecklinge geschnitten", care: "Gepflegt", harvest: "Geerntet" },
+    log: { sow_indoors: "Drinnen ausgesät", sow_outdoors: "Draußen ausgesät", plant_out: "Ausgepflanzt", set_out: "Gesteckt", fertilize: "Gedüngt", water: "Gegossen", problem: "Problem entdeckt", photo: "Foto hinzugefügt", checkup: "Zwischenstand", prick_out: "Pikiert", thin: "Ausgedünnt", cuttings: "Stecklinge geschnitten", care: "Gepflegt", harvest: "Geerntet" },
     add_photo: "Foto",
     add_photo_title: "Eigenes Foto hinzufügen",
     photos: (n) => `${n} Fotos`,
@@ -573,7 +576,7 @@ const I18N = {
     water_amount_title: "Richtwert: Liter Wasser pro m² und Woche, bei Regen weniger",
     spacing_title: "Abstand in der Reihe × zwischen den Reihen",
     tips_title: "Anbautipps",
-    tip_labels: { about: "Über diese Sorte", thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen", caution: "Vorsicht" },
+    tip_labels: { about: "Über diese Sorte", thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", expert: "Extra-Tipp", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen", caution: "Vorsicht" },
     kitchen_title: "In der Küche",
     plan_new_bed: "Neues Beet",
     plan_size: "Garten",
@@ -668,6 +671,7 @@ const I18N = {
     remedies: "Natürliche Mittel",
     health_log: "Ins Tagebuch",
     health_logged: "Im Tagebuch eingetragen.",
+    by: "von",
     watch_title: "Darauf diesen Monat achten",
     prevent_next: "Nächstes Mal vorbeugen",
     greet: { morning: "Guten Morgen!", afternoon: "Guten Tag!", evening: "Guten Abend!", night: "Gute Nacht!" },
@@ -818,6 +822,7 @@ const LOG_STYLE = {
   water: { icon: "mdi:watering-can", color: "#3d8bd4", soft: "#dcecf8" },
   problem: { icon: "mdi:bug-outline", color: "#c0503a", soft: "#f9d9d2" },
   photo: { icon: "mdi:camera", color: "#6a7f8f", soft: "#e2e9ee" },
+  checkup: { icon: "mdi:clipboard-check-outline", color: "#5b7f3a", soft: "#e6f0d8" },
   prick_out: { icon: "mdi:content-cut", color: "#d9713a", soft: "#fbe3d5" },
   thin: { icon: "mdi:content-cut", color: "#d9713a", soft: "#fbe3d5" },
   cuttings: { icon: "mdi:source-branch", color: "#7a5fb5", soft: "#e8e1f5" },
@@ -1146,6 +1151,11 @@ class MoestuinCard extends HTMLElement {
       this._updateHistory();
       return;
     }
+    // And for the questions on the Today page.
+    if (this._tab === "today" && this._checkups?.isConnected && this.shadowRoot.activeElement === this._checkups) {
+      this._updateCheckups();
+      return;
+    }
     // And for the pests and diseases per month.
     if (this._tab === "health" && this._pests?.isConnected && this.shadowRoot.activeElement === this._pests) {
       this._updatePests();
@@ -1185,6 +1195,7 @@ class MoestuinCard extends HTMLElement {
     this._mountMicrogreens();
     this._mountActivities();
     this._mountHistory();
+    this._mountCheckups();
     this._mountPests();
     this._mountExamples();
 
@@ -1343,7 +1354,7 @@ class MoestuinCard extends HTMLElement {
         ? `<button class="alert pests" data-go="health">${inner}<span class="go" aria-hidden="true">›</span></button>`
         : `<div class="alert pests">${inner}</div>`);
     }
-    html += `<div class="alerts">${warnings.join("")}</div>`;
+    html += `<div class="alerts">${warnings.join("")}</div><div id="checkups-slot"></div>`;
 
     if (tip && tip.state && tip.state !== "unavailable") {
       html += `<div class="tip"><span class="tip-icon">💡</span><div><div class="label">${esc(t.tip)}</div>${esc(tip.state)}</div></div>`;
@@ -1456,7 +1467,7 @@ class MoestuinCard extends HTMLElement {
             ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${round(p.germination_min_c)}°</span>` : ""}
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
-          ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care"], t.tips_title)}
+          ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care", "expert"], t.tips_title)}
           ${this._tipBlock(p.tips, ["taste", "cooking", "dishes", "flower"], t.kitchen_title, "kitchen")}
           ${p.tips?.caution ? `<div class="caution"><b>${esc(t.tip_labels.caution)}</b> ${esc(p.tips.caution)}</div>` : ""}
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
@@ -1666,6 +1677,8 @@ class MoestuinCard extends HTMLElement {
       .flatMap((p) => (p.log || []).map((e) => ({ ...e, plant: p })))
       .filter((e) => inYear(e.date))
       .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    // Names only matter once more than one person works in the garden.
+    const together = new Set(plants.flatMap((p) => (p.log || []).map((e) => e.by)).filter(Boolean)).size > 1;
     let lastMonth = "";
     const diaryRows = entries.map((e) => {
       const st = LOG_STYLE[e.action] || LOG_STYLE.plant_out;
@@ -1675,7 +1688,7 @@ class MoestuinCard extends HTMLElement {
       return `${head}<div class="d-row">
         <span class="d-date">${esc(this._fmtDate(e.date, { day: "numeric" }))}</span>
         <span class="circle small" style="--c:${st.color};--soft:${st.soft}"><ha-icon icon="${st.icon}"></ha-icon></span>
-        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(String(e.amount).replace(".", this._lang === "en" ? "." : ","))} ${esc(t.units[e.unit] || e.unit)}</b>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
+        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(String(e.amount).replace(".", this._lang === "en" ? "." : ","))} ${esc(t.units[e.unit] || e.unit)}</b>` : ""}${together && e.by ? ` <span class="muted small">${esc(t.by)} ${esc(e.by)}</span>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
         ${e.photo && this._mediaUrl(e.photo) ? `<img class="d-thumb" src="${esc(this._mediaUrl(e.photo))}" alt="">` : ""}
         <button class="pill ghost" data-unlog="${esc(e.plant.uid)}|${esc(e.id)}" title="${esc(t.remove)}"><ha-icon icon="mdi:close"></ha-icon></button>
       </div>`;
@@ -2443,6 +2456,33 @@ class MoestuinCard extends HTMLElement {
 
   _updateHistory() {
     this._history.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
+  }
+
+  // ---------- questions how the plants are doing (moestuin-checkups.js) ----------
+
+  _mountCheckups() {
+    const slot = this.shadowRoot.querySelector("#checkups-slot");
+    if (!slot) return;
+    if (!this._checkups) {
+      this._checkups = document.createElement("moestuin-checkups");
+      if (!customElements.get("moestuin-checkups")) {
+        import(new URL(`./moestuin-checkups.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Moestuin: could not load the check-ups", err)
+        );
+      }
+    }
+    slot.replaceWith(this._checkups);
+    this._updateCheckups();
+  }
+
+  _updateCheckups() {
+    this._checkups.context = {
+      hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode),
+      // New questions come with a change in the garden, or with a new day.
+      state: this._state("garden"), day: this._isoToday(),
+      icon: (item) => this._icon(item),
+      upload: (file) => this._uploadPhoto(file),
+    };
   }
 
   // ---------- pests and diseases per month (moestuin-pests.js) ----------

@@ -598,7 +598,7 @@ SEASON_WORDS: Final[dict[str, str]] = {
 }
 
 # Plants that need real cold in winter, and plants for which the summer in the far north is short.
-SEASONAL_TIPS: Final = ("thinning", "water", "fertilizer", "care")
+SEASONAL_TIPS: Final = ("thinning", "water", "fertilizer", "care", "expert")
 NEEDS_COLD: Final = frozenset(
     "rhubarb wild_garlic redcurrant blackcurrant jostaberry gooseberry cloudberry arctic_bramble lingonberry "
     "bilberry cranberry honeyberry saskatoon aronia apple pear plum sweet_cherry sour_cherry nanking_cherry "

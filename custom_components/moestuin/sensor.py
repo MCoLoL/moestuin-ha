@@ -19,6 +19,7 @@ from .entity import MoestuinEntity
 from .locations import COVERED, early_crops, own_early_plants, place_months
 from .microgreens_sensor import MicrogreensSensor
 from .planning import bed_suggestions
+from .checkups import open_count
 from .climate import AUTO, CONF_CLIMATE, sow_season
 from .task_weather import best_days
 from .water import bed_water_status
@@ -223,6 +224,7 @@ class GardenSensor(MoestuinEntity, SensorEntity):
             ],
             "plan": {"width": garden.plan_width, "length": garden.plan_length},
             "reviews": garden.reviews(),
+            "open_checkups": open_count(self.data, today),
             "shop_name": self.data.shop.name if self.data.shop.active else None,
         }
 

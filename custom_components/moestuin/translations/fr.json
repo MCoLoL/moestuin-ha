@@ -20,6 +20,7 @@
           "notify_monthly": "Aperçu mensuel le 1er (sans l'aperçu du week-end)",
           "notify_fertilize": "Prévenir quand il faut fertiliser",
           "notify_microgreens": "Prévenir quand les micropousses peuvent aller à la lumière ou sont prêtes",
+          "notify_checkups": "Demander comment vont vos plantes, aussi après une météo violente",
           "notify_time": "Heure des notifications",
           "sidebar": "Afficher Moestuin dans la barre latérale",
           "shop_links": "Afficher les liens vers les semenciers"
@@ -34,7 +35,8 @@
           "sidebar": "Ajoute une application Moestuin au menu de Home Assistant.",
           "shop_links": "Affiche un lien pour acheter des graines à côté des cultures. Le créateur de Moestuin peut recevoir une petite commission par ces liens, sans frais supplémentaires pour vous.",
           "notify_weekly": "Un seul message avec ce que vous pouvez faire ce week-end, adapté à la météo. Remplace les messages séparés pour l'arrosage, la fertilisation et l'aperçu mensuel. Seuls un vrai gel et une sécheresse par temps chaud sont aussi signalés les autres jours.",
-          "notify_time": "Sert aussi pour l'aperçu du week-end le samedi. Choisissez une heure le matin."
+          "notify_time": "Sert aussi pour l'aperçu du week-end le samedi. Choisissez une heure le matin.",
+          "notify_checkups": "Des questions le samedi sur la levée, la reprise et la croissance. Après de fortes pluies, une tempête, de la grêle, une forte chaleur ou du gel, Moestuin demande le lendemain matin s'il y a des dégâts."
         }
       }
     }
@@ -56,6 +58,7 @@
           "notify_monthly": "Aperçu mensuel le 1er (sans l'aperçu du week-end)",
           "notify_fertilize": "Prévenir quand il faut fertiliser",
           "notify_microgreens": "Prévenir quand les micropousses peuvent aller à la lumière ou sont prêtes",
+          "notify_checkups": "Demander comment vont vos plantes, aussi après une météo violente",
           "notify_time": "Heure des notifications",
           "sidebar": "Afficher Moestuin dans la barre latérale",
           "shop_links": "Afficher les liens vers les semenciers",
@@ -72,7 +75,8 @@
           "shop_links": "Affiche un lien pour acheter des graines à côté des cultures. Le créateur de Moestuin peut recevoir une petite commission par ces liens, sans frais supplémentaires pour vous.",
           "share_new_plants": "Envoie le nom et les données de culture complétées par l'IA des plantes absentes de la liste aux créateurs de Moestuin, pour les ajouter dans une version future. Rien sur vous ni sur votre potager n'est envoyé.",
           "notify_weekly": "Un seul message avec ce que vous pouvez faire ce week-end, adapté à la météo. Remplace les messages séparés pour l'arrosage, la fertilisation et l'aperçu mensuel. Seuls un vrai gel et une sécheresse par temps chaud sont aussi signalés les autres jours.",
-          "notify_time": "Sert aussi pour l'aperçu du week-end le samedi. Choisissez une heure le matin."
+          "notify_time": "Sert aussi pour l'aperçu du week-end le samedi. Choisissez une heure le matin.",
+          "notify_checkups": "Des questions le samedi sur la levée, la reprise et la croissance. Après de fortes pluies, une tempête, de la grêle, une forte chaleur ou du gel, Moestuin demande le lendemain matin s'il y a des dégâts."
         }
       }
     }
@@ -344,6 +348,23 @@
         "easy_care": "Potager facile à vivre",
         "bees": "Potager plein d'abeilles et de fleurs"
       }
+    },
+    "checkup_question": {
+      "options": {
+        "sprouted": "Est-ce que ça lève ?",
+        "settled": "La reprise est-elle bonne ?",
+        "growing": "Comment ça pousse ?",
+        "recovered": "Est-ce rétabli ?",
+        "weather": "Dégâts dus à la météo"
+      }
+    },
+    "checkup_answer": {
+      "options": {
+        "good": "Bien",
+        "partly": "Moyen",
+        "bad": "Mauvais",
+        "later": "Demander plus tard"
+      }
     }
   },
   "entity": {
@@ -455,6 +476,12 @@
     },
     "microgreens_too_early": {
       "message": "Impossible de récolter avant d'avoir semé."
+    },
+    "checkup_closed": {
+      "message": "Cette question a déjà reçu une réponse."
+    },
+    "checkup_needs_plants": {
+      "message": "Choisissez la plante concernée."
     }
   },
   "services": {
@@ -881,6 +908,40 @@
         "tray": {
           "name": "Plateau",
           "description": "L'identifiant du plateau, ou le nom de la micropousse."
+        }
+      }
+    },
+    "answer_checkup": {
+      "name": "Répondre au suivi",
+      "description": "Répondez à une question sur l'état d'une plante ou sur les dégâts après une météo violente.",
+      "fields": {
+        "question": {
+          "name": "Question",
+          "description": "Levée, reprise, croissance, rétablissement ou dégâts dus à la météo."
+        },
+        "answer": {
+          "name": "Réponse",
+          "description": "Bien, moyen, mauvais ou demander plus tard."
+        },
+        "plant": {
+          "name": "Plante",
+          "description": "Nom de la plante. Inutile pour la question sur la météo."
+        },
+        "damaged": {
+          "name": "Plantes abîmées",
+          "description": "Pour la question sur la météo : quelles plantes sont abîmées."
+        },
+        "until": {
+          "name": "Jusqu'au",
+          "description": "Pour la question sur la météo : le dernier jour concerné par la réponse."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Ce que vous avez vu, par exemple : feuilles déchirées côté ouest."
+        },
+        "photo": {
+          "name": "Photo",
+          "description": "Une photo de la médiathèque de Home Assistant."
         }
       }
     }
