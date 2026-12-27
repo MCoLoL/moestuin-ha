@@ -757,6 +757,20 @@
         }
       }
     },
+    "arrange_bed": {
+      "name": "Beet einteilen",
+      "description": "Gibt Pflanzen einen eigenen Platz im Beet, für die Zeichnung deines Gartens.",
+      "fields": {
+        "bed": {
+          "name": "Beet",
+          "description": "Name oder ID des Beets auf deinem Gartenplan."
+        },
+        "plants": {
+          "name": "Pflanzen",
+          "description": "Liste mit Name oder ID jeder Pflanze und einer Fläche (area): x, y, width und length in cm ab der linken oberen Ecke des Beets. Ohne Fläche wählt die Zeichnung selbst einen Platz."
+        }
+      }
+    },
     "setup_garden": {
       "name": "Garten anlegen",
       "description": "Legt aus ein paar Antworten Beete mit passenden Kulturen an (der Assistent). Funktioniert nur, solange dein Garten leer ist.",

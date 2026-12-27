@@ -7,7 +7,7 @@ in cm, measured from the top left corner of its bed.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 import uuid
@@ -190,7 +190,7 @@ def make_beds(
     plants: list[GardenPlant] = []
     names = example.bed_names(language, {bed.name for bed in garden.beds})
     for name, item in zip(names, example.beds, strict=True):
-        chosen = [plant.crop for plant in item.plants if plant.crop.id not in leave_out]
+        chosen = [plant for plant in item.plants if plant.crop.id not in leave_out]
         if not chosen:
             continue
         bed = Bed(
@@ -198,10 +198,11 @@ def make_beds(
             width=item.width, length=item.length, location=item.location,
         )
         beds.append(bed)
-        for crop in chosen:
+        for spot in chosen:
             # No date yet: these are plans, the diary starts when the user sows.
-            plant = GardenPlant.from_crop(crop, language)
-            plant.bed_id = bed.id
+            plant = GardenPlant.from_crop(spot.crop, language)
+            plant.put_in(bed.id)
+            plant.area = asdict(spot.area)
             plants.append(plant)
     return beds, plants
 

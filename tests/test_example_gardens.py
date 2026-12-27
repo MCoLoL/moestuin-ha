@@ -131,6 +131,10 @@ async def test_take_over(hass: HomeAssistant, entry) -> None:
     assert len(garden.plants) == len(response["plants"]) == 13
     assert "leek" not in {plant.crop_id for plant in garden.plants}
     assert all(plant.bed_id and not plant.log for plant in garden.plants)
+    beds = {bed.id: bed for bed in garden.beds}
+    for plant in garden.plants:
+        bed, area = beds[plant.bed_id], plant.area
+        assert area["x"] + area["width"] <= bed.width and area["y"] + area["length"] <= bed.length
     assert (garden.plan_width, garden.plan_length) == (730, 400)
 
 

@@ -451,6 +451,18 @@ move_plant:
       example: "Bed 1"
       selector:
         text:
+arrange_bed:
+  fields:
+    bed:
+      required: true
+      example: "Bed 1"
+      selector:
+        text:
+    plants:
+      required: true
+      example: '[{"plant": "Tomaat", "area": {"x": 5, "y": 5, "width": 120, "length": 90}}]'
+      selector:
+        object:
 make_year_plan:
   fields:
     crops:

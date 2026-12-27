@@ -757,6 +757,20 @@
         }
       }
     },
+    "arrange_bed": {
+      "name": "Arrange bed",
+      "description": "Gives plants their own spot in a bed, for the drawing of your garden.",
+      "fields": {
+        "bed": {
+          "name": "Bed",
+          "description": "Name or id of the bed on your garden plan."
+        },
+        "plants": {
+          "name": "Plants",
+          "description": "List with the name or id of each plant and an area: x, y, width and length in cm from the top left corner of the bed. Without an area the drawing picks a spot."
+        }
+      }
+    },
     "setup_garden": {
       "name": "Set up garden",
       "description": "Creates beds with fitting crops from a few answers (the setup wizard). Only works while your garden is still empty.",
