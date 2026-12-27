@@ -59,6 +59,9 @@
     },
     "delete_microgreens": {
       "service": "mdi:delete-outline"
+    },
+    "answer_checkup": {
+      "service": "mdi:clipboard-check-outline"
     }
   }
 }

@@ -82,14 +82,14 @@ class GardenWeather:
         return rain < DRY_MAX_PRECIPITATION_MM and warm is not None and warm >= DRY_MIN_TEMPERATURE_C
 
 
-def _convert(value: float | None, unit: Any, to_unit: str, converter: type[BaseUnitConverter]) -> float | None:
+def convert_value(value: float | None, unit: Any, to_unit: str, converter: type[BaseUnitConverter]) -> float | None:
     """Convert to the unit used here; Home Assistant may show °F or inches."""
     if value is None or unit == to_unit or unit not in converter.VALID_UNITS:
         return value
     return round(converter.convert(value, unit, to_unit), 1)
 
 
-def _float(value: Any) -> float | None:
+def to_float(value: Any) -> float | None:
     try:
         return float(value)
     except (TypeError, ValueError):
@@ -103,11 +103,11 @@ def parse_forecast(state_attributes: dict[str, Any], condition: str | None, fore
 
     def celsius(value: Any) -> float | None:
         unit = state_attributes.get("temperature_unit")
-        return _convert(_float(value), unit, UnitOfTemperature.CELSIUS, TemperatureConverter)
+        return convert_value(to_float(value), unit, UnitOfTemperature.CELSIUS, TemperatureConverter)
 
     def millimetres(value: Any) -> float | None:
         unit = state_attributes.get("precipitation_unit")
-        return _convert(_float(value), unit, UnitOfPrecipitationDepth.MILLIMETERS, DistanceConverter)
+        return convert_value(to_float(value), unit, UnitOfPrecipitationDepth.MILLIMETERS, DistanceConverter)
 
     for item in forecast:
         moment = dt_util.parse_datetime(str(item.get("datetime", "")))
@@ -124,7 +124,7 @@ def parse_forecast(state_attributes: dict[str, Any], condition: str | None, fore
                 high=celsius(item.get("temperature")),
                 low=celsius(item.get("templow")),
                 precipitation=millimetres(item.get("precipitation")),
-                precipitation_probability=_float(item.get("precipitation_probability")),
+                precipitation_probability=to_float(item.get("precipitation_probability")),
             )
         )
     today = dt_util.now().date()

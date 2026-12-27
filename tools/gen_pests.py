@@ -1,6 +1,16 @@
-"""Generate data/pests.json: common garden pests and diseases with natural remedies (NL/EN).
+"""Generate data/pests.json: common garden pests and diseases, how to prevent and treat them (NL/EN).
 
 Written for this project from general organic-gardening practice in the Netherlands and Belgium.
+The months are for the temperate zone; climate.pest_months() moves them for other climates.
+Sources for the months of the flies and moths: RHS pest profiles and HOGENT (cabbage root fly).
+
+A helper is a plant to grow next to the crop. Its proof is "tested" when a field or greenhouse
+trial found an effect, and "tradition" when gardeners do it but the effect is not proven:
+- French marigolds and whitefly: Conboy et al. 2019, PLOS ONE (only when planted from the start)
+- French marigolds and root nematodes: WUR/PPO trials with Tagetes patula, not T. erecta
+- onions and carrot fly: Uvah & Coaker 1984 (only while the onions are young)
+- clover and cabbage root fly: Finch & Collier; they found that a strong smell adds nothing
+- sweet alyssum and aphids: USDA-ARS and UC trials in lettuce
 Run: python tools/gen_pests.py
 """
 import json
@@ -9,7 +19,13 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "custom_components" / "moestuin" / "data" / "pests.json"
 
 CABBAGES = ["kale", "brussels_sprouts", "broccoli", "cauliflower", "cabbage", "red_cabbage", "savoy_cabbage",
-            "kohlrabi", "chinese_cabbage", "radish", "turnip", "rocket"]
+            "kohlrabi", "chinese_cabbage", "pointed_cabbage", "romanesco", "cavolo_nero", "pak_choi", "mizuna",
+            "radish", "daikon", "turnip", "turnip_greens", "rocket", "swede", "tatsoi", "komatsuna", "choy_sum", "kailan",
+            "sprouting_broccoli", "broccolini", "kalettes", "black_radish"]
+ONIONS = ["onion", "onion_seed", "red_onion", "shallot", "spring_onion", "garlic", "leek"]
+LETTUCES = ["lettuce", "iceberg_lettuce", "romaine", "butterhead", "oak_leaf", "batavia"]
+SQUASHES = ["courgette", "round_courgette", "pattypan", "pumpkin", "butternut", "hokkaido", "spaghetti_squash"]
+BEANS = ["green_bean", "runner_bean", "broad_bean"]
 
 # id, kind, emoji, months, crops, nl name, en name, nl symptoms, en symptoms, nl remedies, en remedies
 PESTS = [
@@ -23,12 +39,10 @@ PESTS = [
     ("cabbage_white", "pest", "🦋", [5, 6, 7, 8, 9], CABBAGES, "Koolwitje (rupsen)", "Cabbage white caterpillars",
      "Gele eitjes onder het blad en groene of geelzwarte rupsen; grote gaten in de bladeren.",
      "Yellow eggs under leaves and green or yellow-black caterpillars; big holes in the leaves.",
-     ["Leg een insectengaas (fijnmazig net) over de kolen.", "Controleer de bladeren wekelijks en veeg eitjes weg.",
-      "Plant tijm, salie of Oost-Indische kers in de buurt."],
-     ["Cover the brassicas with insect mesh.", "Check the leaves weekly and wipe off eggs.",
-      "Plant thyme, sage or nasturtium nearby."]),
-    ("slugs", "pest", "🐌", [3, 4, 5, 6, 7, 8, 9, 10], ["lettuce", "iceberg_lettuce", "endive", "frisee", "spinach", "courgette", "cucumber", "pumpkin",
-     "strawberry", "kale", "cabbage", "basil", "lambs_lettuce", "swiss_chard", "chinese_cabbage", "green_bean"],
+     ["Controleer de bladeren wekelijks en veeg eitjes weg.", "Raap de rupsen met de hand."],
+     ["Check the leaves weekly and wipe off eggs.", "Pick the caterpillars by hand."]),
+    ("slugs", "pest", "🐌", [3, 4, 5, 6, 7, 8, 9, 10], [*LETTUCES, *SQUASHES, "endive", "frisee", "spinach", "cucumber",
+     "strawberry", "pak_choi", "pointed_cabbage", "runner_bean", "kale", "cabbage", "basil", "lambs_lettuce", "swiss_chard", "chinese_cabbage", "green_bean"],
      "Slakken", "Slugs and snails",
      "Weggevreten jonge plantjes en gaten in bladeren, met slijmsporen; vooral na regen en 's nachts.",
      "Young plants eaten and holes in leaves, with slime trails; mostly after rain and at night.",
@@ -36,48 +50,64 @@ PESTS = [
       "Geef 's ochtends water in plaats van 's avonds.", "Gebruik een slakkenrand of bierval."],
      ["Pick them in the evening with a torch.", "Lay down a board and collect the slugs under it in the morning.",
       "Water in the morning instead of the evening.", "Use a slug collar or a beer trap."]),
-    ("carrot_fly", "pest", "🪰", [5, 6, 7, 8, 9], ["carrot", "parsnip", "celeriac", "celery", "parsley"],
+    ("carrot_fly", "pest", "🪰", [5, 6, 7, 8, 9], ["carrot", "parsnip", "celeriac", "celery", "parsley", "hamburg_parsley"],
      "Wortelvlieg", "Carrot fly",
      "Bruine gangetjes in de wortels; het loof kleurt roodachtig en verwelkt.",
      "Brown tunnels in the roots; the leaves turn reddish and wilt.",
-     ["Leg insectengaas over de wortels.", "Zaai dun zodat je weinig hoeft uit te dunnen (de geur trekt de vlieg).",
-      "Zaai uien of prei tussen de wortels."],
-     ["Cover carrots with insect mesh.", "Sow thinly so you hardly need to thin (the smell attracts the fly).",
-      "Sow onions or leeks between the carrots."]),
-    ("onion_fly", "pest", "🪰", [5, 6, 7, 8], ["onion", "onion_seed", "shallot", "leek", "garlic", "spring_onion"],
-     "Uienvlieg", "Onion fly",
+     ["Oogst aangetaste wortels meteen en laat ze niet in de grond zitten."],
+     ["Harvest affected roots at once and do not leave them in the ground."]),
+    ("onion_fly", "pest", "🪰", [5, 6, 7, 8], ONIONS, "Uienvlieg", "Onion fly",
      "Jonge uien verwelken en vallen om; witte maden in de bol.",
      "Young onions wilt and fall over; white maggots in the bulb.",
-     ["Gebruik insectengaas.", "Wissel elk jaar van plek (wisselteelt).", "Zaai wortels tussen de uien."],
-     ["Use insect mesh.", "Move them to a new bed each year (crop rotation).", "Sow carrots between the onions."]),
-    ("leek_moth", "pest", "🦋", [5, 6, 7, 8, 9, 10], ["leek", "onion", "garlic", "shallot"], "Preimot en preimineervlieg",
-     "Leek moth and allium leaf miner",
-     "Gangetjes en witte vlekjes in de bladeren; rupsjes of maden in de schacht.",
-     "Tunnels and white spots in the leaves; caterpillars or maggots in the stem.",
-     ["Leg meteen na het planten insectengaas over de prei.", "Verwijder aangetaste bladeren en gooi ze niet op de composthoop."],
-     ["Cover leeks with insect mesh as soon as they are planted.", "Remove affected leaves and do not compost them."]),
-    ("flea_beetle", "pest", "🪲", [4, 5, 6, 7], ["radish", "rocket", "turnip", "kale", "cabbage", "chinese_cabbage", "mustard"],
+     ["Trek aangetaste planten uit en gooi ze niet op de composthoop."],
+     ["Pull up affected plants and do not compost them."]),
+    ("leek_moth", "pest", "🦋", [4, 5, 6, 7, 8, 9, 10], ONIONS, "Preimot", "Leek moth",
+     "Witte streepjes en gaatjes in de bladeren; kleine rupsjes in het hart van de plant.",
+     "White streaks and holes in the leaves; small caterpillars in the heart of the plant.",
+     ["Knijp rupsjes en de witte, netvormige cocons op het blad fijn.", "Knip zwaar aangetaste prei kort af, hij groeit weer uit."],
+     ["Squash caterpillars and the white, net-like cocoons on the leaves.", "Cut badly affected leeks back, they grow again."]),
+    ("allium_leaf_miner", "pest", "🪰", [3, 4, 5, 9, 10, 11], ONIONS + ["chives"], "Preimineervlieg", "Allium leaf miner",
+     "Rijtjes witte stipjes op het blad; later maden of bruine popjes in de schacht of de bol.",
+     "Rows of white dots on the leaves; later maggots or brown pupae in the stem or bulb.",
+     ["Verwijder aangetaste bladeren en gooi ze niet op de composthoop."],
+     ["Remove affected leaves and do not compost them."]),
+    ("flea_beetle", "pest", "🪲", [4, 5, 6, 7], [*CABBAGES, "mustard"],
      "Aardvlo", "Flea beetle",
      "Heel veel kleine gaatjes in de bladeren; kleine springende kevertjes.",
      "Lots of tiny holes in the leaves; small jumping beetles.",
-     ["Houd de grond vochtig, aardvlooien houden van droogte.", "Leg insectengaas over jonge plantjes."],
-     ["Keep the soil moist, flea beetles love dry weather.", "Cover young plants with insect mesh."]),
-    ("cabbage_root_fly", "pest", "🪰", [4, 5, 6, 7, 8], CABBAGES, "Koolvlieg", "Cabbage root fly",
+     ["Houd de grond vochtig, aardvlooien houden van droogte."],
+     ["Keep the soil moist, flea beetles love dry weather."]),
+    ("cabbage_root_fly", "pest", "🪰", [4, 5, 6, 7, 8, 9], CABBAGES, "Koolvlieg", "Cabbage root fly",
      "Planten verwelken bij warm weer; maden aan de wortels.", "Plants wilt in warm weather; maggots on the roots.",
-     ["Leg een koolkraag (karton of vilt) rond de stengel bij het uitplanten.", "Gebruik insectengaas."],
-     ["Put a collar (cardboard or felt) around the stem when planting out.", "Use insect mesh."]),
+     ["Trek zwaar aangetaste planten uit en gooi ze niet op de composthoop.",
+      "Aard licht aangetaste planten aan en geef water, dan maken ze nieuwe wortels."],
+     ["Pull up badly affected plants and do not compost them.",
+      "Earth up lightly affected plants and water them, so they make new roots."]),
+    ("black_bean_aphid", "pest", "🐜", [4, 5, 6, 7, 8], BEANS + ["borlotti", "artichoke", "nasturtium"], "Zwarte bonenluis",
+     "Black bean aphid",
+     "Dichte kolonies zwarte luisjes in de toppen en op de peulen; de groei stopt.",
+     "Dense colonies of black aphids in the tips and on the pods; growth stops.",
+     ["Knijp de toppen met luis eruit.", "Wrijf de kolonies fijn of spuit ze weg met water."],
+     ["Pinch out the tips with aphids.", "Rub out the colonies or hose them off with water."]),
+    ("pea_moth", "pest", "🦋", [6, 7, 8], ["pea", "marrowfat_pea", "sugar_snap"], "Erwtenmot", "Pea moth",
+     "Kleine witte rupsjes en vraat aan de erwten in de peul.", "Small white caterpillars and eaten peas inside the pods.",
+     ["Pluk en controleer de peulen; gooi aangetaste erwten weg."], ["Pick and check the pods; throw away affected peas."]),
+    ("asparagus_beetle", "pest", "🪲", [5, 6, 7, 8, 9], ["asparagus"], "Aspergekever", "Asparagus beetle",
+     "Zwart-rode kevertjes met gele vlekken en grijze larven; het loof wordt kaal en bruin.",
+     "Black and red beetles with yellow spots and grey larvae; the foliage gets bare and brown.",
+     ["Raap kevers en larven met de hand."], ["Pick beetles and larvae by hand."]),
     ("colorado_beetle", "pest", "🪲", [5, 6, 7, 8], ["potato", "eggplant", "tomato"], "Coloradokever", "Colorado beetle",
      "Geel-zwart gestreepte kevers en oranje larven die het blad kaal vreten.",
      "Yellow and black striped beetles and orange larvae that strip the leaves.",
-     ["Raap kevers, larven en oranje eitjes met de hand.", "Wissel elk jaar van plek."],
-     ["Pick beetles, larvae and orange eggs by hand.", "Move them to a new bed each year."]),
+     ["Raap kevers, larven en oranje eitjes met de hand."],
+     ["Pick beetles, larvae and orange eggs by hand."]),
     ("whitefly", "pest", "🦟", [5, 6, 7, 8, 9], ["tomato", "cucumber", "bell_pepper", "chili_pepper", "eggplant", "kale", "brussels_sprouts"],
      "Witte vlieg", "Whitefly",
      "Wolkjes kleine witte vliegjes als je aan de plant komt; plakkerig blad.",
      "Clouds of tiny white flies when you touch the plant; sticky leaves.",
-     ["Hang gele vangplaten op (vooral in de kas).", "Spuit met groene zeep.", "Plant afrikaantjes in de kas."],
-     ["Hang yellow sticky traps (especially in the greenhouse).", "Spray with soft soap.", "Plant marigolds in the greenhouse."]),
-    ("spider_mite", "pest", "🕷️", [6, 7, 8, 9], ["cucumber", "bell_pepper", "eggplant", "green_bean", "strawberry", "melon"],
+     ["Hang gele vangplaten op (vooral in de kas).", "Spuit met groene zeep."],
+     ["Hang yellow sticky traps (especially in the greenhouse).", "Spray with soft soap."]),
+    ("spider_mite", "pest", "🕷️", [6, 7, 8, 9], ["cucumber", "gherkin", "bell_pepper", "chili_pepper", "eggplant", "green_bean", "strawberry", "melon"],
      "Spint", "Spider mite",
      "Fijne gele stipjes op het blad en dunne webjes; vooral in een warme, droge kas.",
      "Fine yellow speckles on the leaves and fine webs; mostly in a warm, dry greenhouse.",
@@ -87,43 +117,162 @@ PESTS = [
      "Late blight",
      "Bruine vlekken op bladeren en stengels, bij tomaten ook bruine plekken op de vruchten; gaat snel bij nat weer.",
      "Brown patches on leaves and stems, on tomatoes also brown patches on the fruit; spreads fast in wet weather.",
-     ["Teel tomaten onder een afdak of in de kas.", "Geef water aan de voet, niet over het blad.",
-      "Haal zieke bladeren direct weg (niet op de composthoop).", "Kies resistente rassen."],
-     ["Grow tomatoes under cover or in the greenhouse.", "Water at the base, not over the leaves.",
-      "Remove diseased leaves at once (do not compost).", "Choose resistant varieties."]),
-    ("powdery_mildew", "disease", "🍄", [6, 7, 8, 9], ["courgette", "cucumber", "pumpkin", "pea", "gherkin", "melon", "strawberry"],
+     ["Haal zieke bladeren direct weg (niet op de composthoop).",
+      "Knip bij aardappels al het loof af als de ziekte doorzet en rooi pas twee weken later."],
+     ["Remove diseased leaves at once (do not compost).",
+      "If it spreads on potatoes, cut off all foliage and wait two weeks before lifting."]),
+    ("powdery_mildew", "disease", "🍄", [6, 7, 8, 9], [*SQUASHES, "cucumber", "pea", "snow_pea", "gherkin", "melon", "strawberry"],
      "Echte meeldauw", "Powdery mildew",
      "Witte, poederachtige laag op de bladeren.", "White, powdery coating on the leaves.",
      ["Geef regelmatig water, droogte maakt het erger.", "Spuit met verdunde melk (1 deel melk op 9 delen water).",
       "Haal de ergste bladeren weg."],
      ["Water regularly, drought makes it worse.", "Spray with diluted milk (1 part milk to 9 parts water).",
       "Remove the worst leaves."]),
-    ("downy_mildew", "disease", "🍄", [5, 6, 7, 8, 9, 10], ["lettuce", "iceberg_lettuce", "onion", "spinach", "cucumber", "pea"],
+    ("downy_mildew", "disease", "🍄", [5, 6, 7, 8, 9, 10], [*LETTUCES, "onion", "red_onion", "shallot", "spinach", "cucumber", "pea"],
      "Valse meeldauw", "Downy mildew",
      "Gele vlekken op de bovenkant van het blad en grijs schimmelpluis aan de onderkant.",
      "Yellow patches on top of the leaves and grey fuzz underneath.",
-     ["Zorg voor ruimte en luchtige plantafstand.", "Geef 's ochtends water aan de voet.", "Kies resistente rassen."],
-     ["Give the plants space and air.", "Water at the base in the morning.", "Choose resistant varieties."]),
-    ("grey_mould", "disease", "🍄", [5, 6, 7, 8, 9, 10], ["strawberry", "lettuce", "iceberg_lettuce", "tomato", "green_bean"],
+     ["Haal aangetaste bladeren weg."],
+     ["Remove affected leaves."]),
+    ("grey_mould", "disease", "🍄", [5, 6, 7, 8, 9, 10], ["strawberry", *LETTUCES, "tomato", "green_bean"],
      "Grauwe schimmel (botrytis)", "Grey mould (botrytis)",
      "Grijs, stoffig schimmelpluis op vruchten, bloemen of bladeren.", "Grey, dusty mould on fruit, flowers or leaves.",
-     ["Haal aangetaste delen direct weg.", "Leg stro onder aardbeien.", "Zorg voor ventilatie in de kas."],
-     ["Remove affected parts at once.", "Put straw under strawberries.", "Ventilate the greenhouse."]),
-    ("rust", "disease", "🟠", [6, 7, 8, 9, 10], ["leek", "garlic", "onion", "mint", "green_bean", "broad_bean"],
+     ["Haal aangetaste delen direct weg."],
+     ["Remove affected parts at once."]),
+    ("rust", "disease", "🟠", [6, 7, 8, 9, 10], ["leek", "garlic", "onion", "red_onion", "mint", *BEANS],
      "Roest", "Rust",
      "Oranje of bruine puistjes op de bladeren.", "Orange or brown pustules on the leaves.",
-     ["Haal aangetaste bladeren weg.", "Geef niet te veel stikstof.", "Wissel van plek."],
-     ["Remove affected leaves.", "Do not give too much nitrogen.", "Move to a new bed."]),
+     ["Haal aangetaste bladeren weg."],
+     ["Remove affected leaves."]),
     ("clubroot", "disease", "🦠", [5, 6, 7, 8, 9], CABBAGES + ["mustard"], "Knolvoet", "Clubroot",
      "Planten verwelken en blijven klein; dikke vergroeide wortels.", "Plants wilt and stay small; thick, swollen roots.",
-     ["Wissel streng: minstens 4 jaar geen kolen op die plek.", "Bekalk zure grond.", "Kies resistente rassen."],
-     ["Rotate strictly: no brassicas in that spot for at least 4 years.", "Lime acid soil.", "Choose resistant varieties."]),
-    ("blossom_end_rot", "disorder", "🍅", [6, 7, 8, 9], ["tomato", "bell_pepper", "courgette"], "Neusrot", "Blossom end rot",
+     ["Graaf zieke planten met wortel uit en gooi ze bij het restafval, niet op de composthoop."],
+     ["Dig up diseased plants with their roots and put them in the rubbish bin, not on the compost."]),
+    ("blossom_end_rot", "disorder", "🍅", [6, 7, 8, 9], ["tomato", "bell_pepper", *SQUASHES], "Neusrot", "Blossom end rot",
      "Zwarte, ingezonken plek aan de onderkant van de vrucht. Geen ziekte maar te ongelijk water geven.",
      "Black, sunken patch at the bottom of the fruit. Not a disease but uneven watering.",
      ["Geef regelmatig en gelijkmatig water.", "Leg mulch rond de plant om vocht vast te houden."],
      ["Water regularly and evenly.", "Mulch around the plant to keep moisture in."]),
+    ("celery_leaf_spot", "disease", "🍂", [7, 8, 9, 10], ["celery", "celeriac", "leaf_celery", "parsley"],
+     "Bladvlekkenziekte", "Celery leaf spot",
+     "Bruine vlekjes met zwarte puntjes op het blad; bladeren verdorren van buiten naar binnen.",
+     "Brown spots with black dots on the leaves; leaves wither from the outside in.",
+     ["Haal aangetaste bladeren weg."], ["Remove affected leaves."]),
+    ("root_nematodes", "pest", "🪱", [5, 6, 7, 8, 9], ["carrot", "potato", "strawberry", "onion", "leek", "beetroot", "celeriac"],
+     "Wortelaaltjes", "Root nematodes",
+     "Plekken waar planten klein blijven; vertakte wortels met knobbeltjes of bruine plekjes.",
+     "Patches where plants stay small; forked roots with small knots or brown spots.",
+     ["Aaltjes in de grond bestrijd je pas met het volgende gewas: zet op die plek iets van een andere familie."],
+     ["Nematodes in the soil are only tackled with the next crop: grow another plant family in that spot."]),
 ]
+
+MESH = ("Leg meteen na het zaaien of planten insectengaas over het bed en maak de randen goed dicht.",
+        "Put insect mesh over the bed right after sowing or planting and close the edges well.")
+ROTATE = ("Wissel elk jaar van plek (wisselteelt): poppen in de grond komen anders onder het gaas uit.",
+          "Move them to a new bed each year: otherwise pupae in the soil hatch under the mesh.")
+AT_BASE = ("Geef 's ochtends water aan de voet.", "Water at the base in the morning.")
+SPACE = ("Zorg voor ruimte en luchtige plantafstand.", "Give the plants space and air.")
+RESISTANT = ("Kies resistente rassen.", "Choose resistant varieties.")
+
+# What to do before the pest is there.
+PREVENT = {
+    "aphids": [("Geef niet te veel stikstof, luizen houden van zacht, snel gegroeid blad.",
+                "Do not give too much nitrogen, aphids love soft, fast-grown leaves."),
+               ("Kijk elke week in de toppen en onder het blad.", "Check the tips and under the leaves every week.")],
+    "cabbage_white": [MESH],
+    "slugs": [("Geef 's ochtends water in plaats van 's avonds.", "Water in the morning instead of the evening."),
+              ("Zet jonge planten pas buiten als ze stevig zijn.", "Only plant out young plants once they are sturdy.")],
+    "carrot_fly": [MESH, ("Zaai dun zodat je weinig hoeft uit te dunnen (de geur trekt de vlieg).",
+                          "Sow thinly so you hardly need to thin (the smell attracts the fly)."), ROTATE],
+    "onion_fly": [MESH, ROTATE],
+    "leek_moth": [MESH, ROTATE],
+    "allium_leaf_miner": [MESH, ROTATE],
+    "flea_beetle": [("Leg insectengaas over jonge plantjes.", "Cover young plants with insect mesh.")],
+    "cabbage_root_fly": [
+        ("Leg bij het uitplanten een koolkraag om elke stengel: een rondje karton, vilt of tapijt van 8 tot 15 cm, plat op de grond. "
+         "De vlieg kan dan geen eitjes bij de stengel leggen.",
+         "When planting out, put a collar around each stem: a disc of cardboard, felt or carpet of 8 to 15 cm, flat on the soil. "
+         "The fly then cannot lay eggs at the stem."),
+        MESH, ROTATE],
+    "black_bean_aphid": [("Knijp de top uit tuinbonen zodra de onderste peulen er zijn: daar beginnen de luizen.",
+                          "Pinch out the tops of broad beans once the lowest pods are there: that is where the aphids start.")],
+    "pea_moth": [("Leg insectengaas over de erwten zodra ze gaan bloeien.", "Cover the peas with insect mesh as soon as they flower."),
+                 ("Zaai vroeg een snel ras: dan is de bloei voorbij voordat de mot vliegt.",
+                  "Sow a quick variety early: it has finished flowering before the moth flies.")],
+    "asparagus_beetle": [("Knip het loof aan het eind van het jaar af en ruim het op: de kevers overwinteren erin.",
+                          "Cut down the foliage at the end of the year and clear it away: the beetles overwinter in it.")],
+    "root_nematodes": [("Zet elk jaar een andere plantenfamilie in het bed.", "Grow a different plant family in the bed each year.")],
+    "colorado_beetle": [("Wissel elk jaar van plek.", "Move them to a new bed each year.")],
+    "whitefly": [("Zet in het voorjaar geen planten met witte vlieg in de kas: kijk onder het blad als je ze koopt.",
+                  "Do not bring plants with whitefly into the greenhouse in spring: check under the leaves when you buy them.")],
+    "spider_mite": [("Laat planten in de kas niet uitdrogen en lucht goed op warme dagen.",
+                     "Do not let greenhouse plants dry out and ventilate well on warm days.")],
+    "blight": [("Teel tomaten onder een afdak of in de kas.", "Grow tomatoes under cover or in the greenhouse."),
+               ("Zet tomaten en aardappels ver uit elkaar.", "Keep tomatoes and potatoes far apart."),
+               ("Geef water aan de voet, niet over het blad.", "Water at the base, not over the leaves."), RESISTANT],
+    "powdery_mildew": [SPACE, RESISTANT],
+    "downy_mildew": [SPACE, AT_BASE, RESISTANT],
+    "grey_mould": [("Leg stro onder aardbeien.", "Put straw under strawberries."),
+                   ("Zorg voor ventilatie in de kas.", "Ventilate the greenhouse.")],
+    "rust": [SPACE, ("Geef niet te veel stikstof.", "Do not give too much nitrogen.")],
+    "clubroot": [("Wissel streng: minstens 4 jaar geen kolen op die plek.",
+                  "Rotate strictly: no brassicas in that spot for at least 4 years."), ("Bekalk zure grond.", "Lime acid soil."), RESISTANT],
+    "blossom_end_rot": [("Laat de grond nooit helemaal uitdrogen, ook niet in de vakantie.",
+                         "Never let the soil dry out completely, not even during your holiday.")],
+    "celery_leaf_spot": [AT_BASE, SPACE],
+}
+
+# Plants that help: plants, proof, nl, en. A plant that is a bad neighbour of a crop is left out by pests.py.
+HELPERS = {
+    "aphids": [
+        (["sweet_alyssum", "phacelia", "dill", "coriander"], "tested",
+         "De bloemen lokken zweefvliegen en sluipwespen. Hun larven eten bladluizen. Laat dille en koriander daarvoor bloeien.",
+         "The flowers attract hoverflies and parasitic wasps. Their larvae eat aphids. Let dill and coriander flower for this."),
+        (["nasturtium"], "tradition", "Lokplant: luizen gaan er graag op zitten. Knip de toppen met luis eraf.",
+         "Trap plant: aphids like to settle on it. Cut off the tips with aphids."),
+        (["garlic", "chives"], "tradition", "De sterke geur zou bladluizen op afstand houden.",
+         "The strong smell is said to keep aphids away."),
+    ],
+    "cabbage_white": [
+        (["thyme", "sage"], "tradition", "De kruidengeur zou de vlinder in de war brengen.", "The herbal scent is said to confuse the butterfly."),
+        (["nasturtium"], "tradition", "Lokplant: de vlinder legt er ook eitjes op. Zet hem een stukje van de kolen af en kijk hem na.",
+         "Trap plant: the butterfly lays eggs on it too. Put it a little away from the brassicas and check it."),
+    ],
+    "carrot_fly": [
+        (["onion", "onion_seed", "spring_onion"], "tested",
+         "Rijen uien tussen de wortels houden de vlieg weg zolang de uien jong zijn en blad maken. Vormen ze een bol, dan stopt het effect.",
+         "Rows of onions between the carrots keep the fly away while the onions are young and leafy. Once they form bulbs, the effect stops."),
+        (["leek", "chives", "rosemary"], "tradition", "De geur zou de geur van wortelloof verbergen.", "The scent is said to hide the smell of carrot leaves."),
+    ],
+    "onion_fly": [(["carrot"], "tradition", "Wortels tussen de uien zouden de uienvlieg in de war brengen.",
+                   "Carrots between the onions are said to confuse the onion fly.")],
+    "leek_moth": [(["carrot", "celery", "celeriac"], "tradition", "De geur zou de preimot afleiden.", "The scent is said to distract the leek moth.")],
+    "cabbage_root_fly": [
+        (["white_clover"], "tested",
+         "Klaver als groen tapijt tussen de kolen: de vlieg legt dan veel minder eitjes dan bij kolen in kale grond.",
+         "Clover as a green carpet between the brassicas: the fly then lays far fewer eggs than on brassicas in bare soil."),
+        (["garlic", "celery", "celeriac"], "tradition",
+         "De sterke geur zou de koolvlieg verjagen. Gebruik het naast een koolkraag of gaas, niet in plaats daarvan.",
+         "The strong smell is said to drive away the cabbage root fly. Use it alongside a collar or mesh, not instead of it."),
+    ],
+    "flea_beetle": [(["lettuce", "spinach"], "tradition", "Bedekken de grond en houden die koel en vochtig; daar houdt de aardvlo niet van.",
+                     "They cover the soil and keep it cool and moist, which flea beetles dislike.")],
+    "whitefly": [
+        (["french_marigold"], "tested",
+         "Zet ze tegelijk met de tomaten in de kas. Hun geur houdt witte vlieg weg, maar helpt nauwelijks als de vlieg er al zit.",
+         "Plant them in the greenhouse together with the tomatoes. Their scent keeps whitefly away, but hardly helps once the fly is there."),
+        (["basil"], "tradition", "De geur zou witte vlieg op afstand houden.", "The scent is said to keep whitefly away."),
+    ],
+    "black_bean_aphid": [(["savory"], "tradition", "Bonenkruid tussen de bonen zou zwarte luis op afstand houden.",
+                          "Savory between the beans is said to keep black aphids away.")],
+    "root_nematodes": [(["french_marigold"], "tested",
+                        "Zaai een heel bed vol en laat het minstens 3 maanden staan: dat ruimt wortelaaltjes op voor het volgende gewas. "
+                        "Een paar plantjes ertussen is niet genoeg.",
+                        "Sow a whole bed and leave it for at least 3 months: that clears root nematodes for the next crop. "
+                        "A few plants in between are not enough.")],
+    "asparagus_beetle": [(["tomato", "parsley"], "tradition", "Zouden de aspergekever op afstand houden.", "They are said to keep the asparagus beetle away.")],
+    "grey_mould": [(["garlic", "chives"], "tradition", "Tussen de aardbeien zouden ze schimmel remmen.", "Between strawberries they are said to slow down mould.")],
+}
 
 
 def main() -> None:
@@ -131,7 +280,10 @@ def main() -> None:
     for (pid, kind, emoji, months, crops, nl, en, s_nl, s_en, r_nl, r_en) in PESTS:
         out.append({"id": pid, "kind": kind, "emoji": emoji, "months": months, "crops": crops,
                     "name": {"nl": nl, "en": en}, "symptoms": {"nl": s_nl, "en": s_en},
-                    "remedies": {"nl": r_nl, "en": r_en}})
+                    "remedies": {"nl": r_nl, "en": r_en},
+                    "prevent": {"nl": [nl for nl, _ in PREVENT[pid]], "en": [en for _, en in PREVENT[pid]]},
+                    "helpers": [{"plants": plants, "proof": proof, "text": {"nl": nl, "en": en}}
+                                for plants, proof, nl, en in HELPERS.get(pid, ())]})
     OUT.write_text(json.dumps({"pests": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(len(out), "pests")
 
