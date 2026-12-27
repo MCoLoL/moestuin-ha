@@ -36,6 +36,12 @@ Vorstgevoelig. Wordt vaak tussen groenten gezet tegen bodemaaltjes.|Frost tender
 Kruidig, soms sterk en bitter.|Spicy, sometimes strong and bitter.|Bloemblaadjes spaarzaam rauw, of gedroogd als kleurstof in rijst.|Petals sparingly raw, or dried to colour rice.
 Gele rijst, soep, omelet.|Yellow rice, soup, omelette.
 !Eet alleen kleine hoeveelheden bloemblaadjes.|Eat only small amounts of petals.
+@french_marigold|Laag afrikaantje|French marigold|Tagetes patula|asteraceae|seed||Frans afrikaantje;Tagetes patula|daisy:#d9541e
+3,4|5|5,6|6,7,8,9,10|z|m|l|a|2|20|25|60|15
+Vorstgevoelig. Zet ze tegelijk met tomaten in de kas tegen witte vlieg, of zaai een heel bed vol tegen wortelaaltjes. Pluk uitgebloeide bloemen weg.|Frost tender. Plant them in the greenhouse together with tomatoes against whitefly, or sow a whole bed against root nematodes. Remove spent flowers.
+Kruidig en wat bitter.|Spicy and slightly bitter.|Bloemblaadjes spaarzaam rauw als versiering.|Petals sparingly raw as a garnish.
+Groene salade, kruidenboter, rijst.|Green salad, herb butter, rice.
+!Eet alleen kleine hoeveelheden bloemblaadjes.|Eat only small amounts of petals.
 @english_daisy|Madeliefje|English daisy|Bellis perennis|asteraceae|seed||Meizoentje|daisy:#ffffff
 6,7|5,6,7|9,10|3,4,5,6,7,8,9,10|p|m|l|a|-15|10|15|120|10
 Groeit vanzelf in het gazon. Pluk alleen waar geen honden komen en niet gespoten is.|Grows by itself in lawns. Pick only where no dogs come and nothing is sprayed.

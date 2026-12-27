@@ -60,7 +60,7 @@ async def test_add_variety(hass: HomeAssistant, entry) -> None:
     assert plant["germination_min_c"] == 15
     assert plant["row_spacing_cm"] == 90
     assert plant["water_l_m2_week"] == 25
-    assert set(plant["tips"]) == {"thinning", "water", "fertilizer", "care", "taste", "cooking", "dishes"}
+    assert set(plant["tips"]) == {"thinning", "water", "fertilizer", "care", "expert", "taste", "cooking", "dishes"}
     assert "Gerechten: Tomaat-mozzarella" in item["description"]
 
 

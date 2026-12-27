@@ -17,9 +17,12 @@ from homeassistant.helpers.event import async_call_later, async_track_time_chang
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
-from .climate import garden_zone
+from .activities import async_register_activities
+from .checkups import WeatherWatcher, async_register_checkups
+from .climate import garden_location, garden_zone
 from .const import (
     ATTR_ACTION,
+    ATTR_JOB,
     ATTR_LOG,
     ATTR_RATING,
     ATTR_VERDICT,
@@ -75,7 +78,7 @@ from .const import (
 )
 from .garden import Bed
 from .locations import ATTR_LOCATION, DEFAULT_SIZE, LOCATIONS, OPEN, place_text
-from .pests import Pests, async_identify
+from .pests import Pests, async_identify, async_register_pests
 from .seeds import Seed
 from .setup_wizard import async_register_setup_garden
 from .coordinator import WeatherCoordinator
@@ -84,11 +87,14 @@ from .data import MoestuinConfigEntry, MoestuinData
 from .frontend import async_register_app_panel, async_register_card, async_remove_app_panel
 from .garden import Garden
 from .guide import async_register_guide
+from .history import WeatherHistory, async_register_history
+from .jobs import Jobs
 from .microgreens import MicrogreenDatabase, Trays, async_register_microgreens
 from .shop import Shop
 from .tips import Tips
 from .notifications import async_setup_notifications
 from .voice import async_setup_voice
+from .who import as_caller
 from .year_plan import YearPlans, Yields
 from .year_plan_services import async_register_year_plan_services
 
@@ -121,6 +127,7 @@ LOG_ACTION_SCHEMA = vol.Schema(
         vol.Optional(ATTR_AMOUNT): vol.All(vol.Coerce(float), vol.Range(min=0)),
         vol.Optional(ATTR_UNIT): vol.In(HARVEST_UNITS),
         vol.Optional(ATTR_PHOTO): vol.All(cv.string, vol.Match(r"^media-source://")),
+        vol.Optional(ATTR_JOB): cv.string,
     }
 )
 
@@ -188,6 +195,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Register the Harvestino actions and the dashboard card."""
     await async_register_card(hass)
     async_register_guide(hass)
+    async_register_activities(hass)
+    async_register_history(hass)
+    async_register_pests(hass)
 
     def loaded() -> MoestuinData:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)
@@ -221,6 +231,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data.get(ATTR_AMOUNT),
             call.data.get(ATTR_UNIT),
             call.data.get(ATTR_PHOTO),
+            call.data.get(ATTR_JOB),
         )
         return {"plant": plant.as_attributes(data.language, data.garden.location_of(plant)), "entry": entry}
 
@@ -339,14 +350,14 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     hass.services.async_register(
         DOMAIN,
         SERVICE_ADD_PLANT,
-        add_plant,
+        as_caller(hass, add_plant),
         schema=ADD_PLANT_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
     hass.services.async_register(
         DOMAIN,
         SERVICE_LOG_ACTION,
-        log_action,
+        as_caller(hass, log_action),
         schema=LOG_ACTION_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
@@ -359,7 +370,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     )
     hass.services.async_register(DOMAIN, SERVICE_DELETE_BED, delete_bed, schema=DELETE_BED_SCHEMA)
     hass.services.async_register(
-        DOMAIN, SERVICE_IDENTIFY_PROBLEM, identify_problem, schema=IDENTIFY_SCHEMA,
+        DOMAIN, SERVICE_IDENTIFY_PROBLEM, as_caller(hass, identify_problem), schema=IDENTIFY_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
     hass.services.async_register(
@@ -383,13 +394,14 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     )
     async_register_year_plan_services(hass, loaded)
     async_register_microgreens(hass, loaded)
+    async_register_checkups(hass, loaded)
     return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> bool:
     """Set up Harvestino from a config entry."""
     if entry.title == OLD_NAME:
-        # Set up before v0.40, when the app had another name. A title the user chose stays.
+        # Set up before v0.49, when the app had another name. A title the user chose stays.
         hass.config_entries.async_update_entry(entry, title=NAME)
     language = entry.options.get(CONF_LANGUAGE, entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE))
     crops = await hass.async_add_executor_job(
@@ -404,14 +416,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     await year_plans.async_load()
     trays = Trays(hass, await hass.async_add_executor_job(partial(MicrogreenDatabase.load, language=language)))
     await trays.async_load()
+    jobs = await hass.async_add_executor_job(Jobs.load)
     weather = WeatherCoordinator(hass, entry)
     entry.runtime_data = MoestuinData(
         crops=crops, garden=garden, weather=weather, tips=tips, shop=shop, entry=entry, pests=pests,
-        year_plans=year_plans, trays=trays,
+        year_plans=year_plans, trays=trays, jobs=jobs,
+        history=WeatherHistory(hass, *garden_location(hass, entry)),
     )
     # The integration also works without weather, so don't block setup on it.
     entry.async_on_unload(weather.async_refresh_when_available())
     await weather.async_refresh()
+    entry.async_on_unload(WeatherWatcher(hass, entry.runtime_data).async_start())
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     async_setup_notifications(hass, entry)

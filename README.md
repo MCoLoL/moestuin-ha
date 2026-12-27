@@ -19,11 +19,14 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 - **Past bij jouw plek**: de kalender past zich aan het klimaat en de hoogte van je tuin aan, in heel Europa, de Verenigde Staten en Canada. Je kunt de streek ook zelf kiezen, en bij elke plant de kalender in andere streken bekijken. Alle [schema's per streek](docs/planting-schedules/nl.md) staan ook als tabel klaar.
 - **Deze maand**: vier sensoren met wat er nu gezaaid, geplant en geoogst kan worden.
 - **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met signalen voor **nachtvorst** en **droogte**.
+- **Weerhistorie**: temperatuur en neerslag van de afgelopen tien jaar op de plek van je moestuin, per dag, maand en jaar, vergeleken met het gemiddelde. Met de laatste nachtvorst in het voorjaar en de eerste in het najaar.
 - **Encyclopedie**: zoek in bijna 3.500 planten en rassen (groenten, fruit en noten, kruiden, eetbare bloemen, tomaten, aardappelen, granen en groenbemesters) met kalender, verzorging, smaak en gerechten, en zet ze met één tik in je moestuin.
 - **Kiemgroenten**: 33 soorten voor op een kweekschaal binnen, het hele jaar door, van tuinkers en radijs tot daikon, rode shiso en maisscheuten. Per soort lees je hoe je weekt, zaait en oogst. Zaai je een schaal, dan houdt Harvestino bij wanneer hij in het licht mag en wanneer je kunt oogsten, met een melding op de dag zelf.
 - **Mijn moestuin**: een lijst waarin je een plant typt of kiest. Staat hij in de ingebouwde lijst van 110 gewassen (alle soorten uit gangbare zaad- en pootgoedassortimenten plus gangbare keukenkruiden, met Vlaamse en Nederlandse namen), dan worden zon, water, grond, voeding en kalender meteen ingevuld. Zo niet, dan vult de AI die je in Home Assistant hebt ingesteld het aan. Je kunt eigen foto's toevoegen. Afvinken betekent geoogst.
 - **Weekoverzicht op zaterdagochtend**: één melding op je telefoon met wat je dat weekend kunt zaaien, planten, bemesten en oogsten, afgestemd op het weer en op jouw planten en zaden. Alleen echte nachtvorst en droogte bij warm weer komen ook op andere dagen. Liever losse meldingen, met een maandoverzicht op de 1e? Dan zet je het weekoverzicht uit.
 - **Plantagenda**: leg met één tik vast wanneer je iets binnen of buiten hebt gezaaid, uitgeplant, gepoot, bemest of geoogst. Een jaaroverzicht laat in één oogopslag zien wat je wanneer hebt gedaan. Alles staat ook in een eigen Home Assistant-agenda.
+- **Activiteitenkalender**: alles wat er de komende twaalf maanden in jouw moestuin te doen is, van zaaien, poten, stekken en uitdunnen tot water, bemesten, snoeien en oogsten. Voor jouw planten, je jaarplan en het klimaat bij jou, en met één tik af te vinken. Staat ook in een eigen Home Assistant-agenda.
+- **Hoe staat je moestuin erbij?** Harvestino vraagt op het juiste moment of iets al opkomt, of het is aangeslagen en hoe het groeit. Je tikt het antwoord aan, voegt eventueel een foto toe en krijgt advies als het tegenvalt. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt een melding de volgende ochtend of er schade is. De gewone vragen staan in het weekoverzicht.
 - **Bemestingsagenda**: per plant wanneer je weer moet bemesten (zware eters elke 2 weken, middelmatige elke 4, lichte elke 8, van april tot en met september), ook in het weekoverzicht.
 - **Goede en slechte buren**: bij het kiezen van een plant zie je welke gewassen er graag naast groeien en welke niet, en een waarschuwing als een slechte buur al in je moestuin staat.
 - **Tuinplattegrond**: teken je bedden op maat, sleep ze op hun plek en zie per bed wat er staat.
@@ -37,12 +40,12 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 - **Foto's en notities** bij elke regel in de plantagenda. Je eigen foto wordt de foto van de plant. Foto's komen in *Media > Mijn media > moestuin*.
 - **Zadenvoorraad**: welke zaden je hebt, tot wanneer ze goed kiemen (berekend per plantenfamilie) en welke je nu kunt zaaien, met een kooplink als ze op of over datum zijn. Het weekoverzicht noemt de zaden uit je voorraad die je nu kunt zaaien.
 - **Water geven per bed**: houdt de regen bij en ziet wanneer een bed droog staat (na 2 tot 5 droge dagen, afhankelijk van de warmte). Koppel een bodemvochtsensor of een slimme kraan per bed: dan meet hij echt en zet je de kraan met één knop een aantal minuten open.
-- **Plagen en ziektes**: maak een foto van een ziek blad of een aangevreten vrucht en de AI van Home Assistant vertelt wat het is, met natuurlijke oplossingen. Daarnaast zie je per maand op welke plagen en ziektes je bij jouw planten moet letten (18 bekende, zoals bladluis, slakken, meeldauw en wortelvlieg).
+- **Plagen en ziektes**: maak een foto van een ziek blad of een aangevreten vrucht en de AI van Home Assistant vertelt wat het is, met natuurlijke oplossingen. Daarnaast zie je per maand op welke plagen en ziektes je bij jouw planten moet letten (24 bekende, zoals bladluis, slakken, meeldauw en wortelvlieg), hoe je ze voorkomt (bijvoorbeeld met een koolkraag) en welke planten helpen, zoals afrikaantjes bij tomaten.
 - **Na het seizoen**: geef elke plant sterren en kies *weer doen*, *misschien* of *niet meer*, met een notitie. Volgend jaar zie je je oordeel terug bij het kiezen van een plant en in het maandoverzicht. Begin oktober en begin november herinnert een melding je eraan.
 - **Weer bij taken**: op het tabblad Vandaag staat de beste dag van de komende dagen om te zaaien en planten, te bemesten en water te geven (bijvoorbeeld een droge dag vlak voor een buitje).
-- Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.save_seed`, `moestuin.delete_seed`, `moestuin.water_bed`, `moestuin.identify_problem`, `moestuin.review_plant`, `moestuin.start_microgreens`, `moestuin.harvest_microgreens`, `moestuin.delete_microgreens` en `moestuin.setup_garden` voor automatiseringen.
+- Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.save_seed`, `moestuin.delete_seed`, `moestuin.water_bed`, `moestuin.identify_problem`, `moestuin.review_plant`, `moestuin.answer_checkup`, `moestuin.start_microgreens`, `moestuin.harvest_microgreens`, `moestuin.delete_microgreens` en `moestuin.setup_garden` voor automatiseringen.
 - **Tip van de dag**, met tips die passen bij de maand.
-- **Dashboardkaart** in natuurlijke kleuren met elf tabbladen: Vandaag, Deze maand, Mijn moestuin, Kiemgroenten, Encyclopedie, Plantagenda, Plattegrond, Jaarplan, Zaden, Gezondheid en Kalender. Werkt in licht en donker thema.
+- **Dashboardkaart** in natuurlijke kleuren met dertien tabbladen: Vandaag, Activiteiten, Deze maand, Mijn moestuin, Kiemgroenten, Encyclopedie, Weerhistorie, Plantagenda, Plattegrond, Jaarplan, Zaden, Gezondheid en Kalender. Werkt in licht en donker thema.
 
 ## Dashboardkaart toevoegen
 
@@ -51,7 +54,7 @@ De kaart wordt automatisch meegeladen. Open je dashboard, kies **Kaart toevoegen
 ```yaml
 type: custom:moestuin-card
 # optioneel:
-# tabs: [today, month, garden, microgreens, guide, agenda, plan, yearplan, seeds, calendar]
+# tabs: [today, activities, month, garden, microgreens, guide, weather, agenda, plan, yearplan, seeds, calendar]
 # default_tab: garden
 # title: Onze moestuin
 ```
@@ -78,7 +81,7 @@ Je hebt Home Assistant 2026.11 of nieuwer nodig, met een gekoppeld GitHub-accoun
 
    Of ga naar **Instellingen → Marketplace**, kies rechtsboven *Toevoegen via link* en plak `https://github.com/dominiquedecaluwe2328/moestuin-ha`.
 2. Kies **Harvestino** in de lijst, installeer en herstart Home Assistant. Ga daarna naar **Instellingen → Apparaten & diensten → Integratie toevoegen → Harvestino**.
-3. Kies je taal (Nederlands, Engels, Frans of Duits) en controleer de locatie van je moestuin.
+3. Kies je taal (Nederlands, Engels, Frans of Duits) en controleer de locatie van je moestuin. De locatie kun je later wijzigen bij de instellingen van Harvestino.
 
 ## Links naar zadenwinkels
 
@@ -88,7 +91,11 @@ Met de optie **"Nieuwe planten delen voor de gewassenlijst"** (standaard uit) st
 
 ## Privacy
 
-Harvestino werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen.
+Harvestino werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen. Open je de weerhistorie, dan vraagt Harvestino het weer op bij [Open-Meteo](https://open-meteo.com/) met de locatie van je moestuin, afgerond op ongeveer een kilometer. Weergegevens: Open-Meteo.com (CC BY 4.0).
+
+## Bronnen
+
+De extra tips bij acht gewassen zijn in eigen woorden geschreven, op basis van artikelen in [Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) en [Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/).
 
 ## Licentie
 
@@ -112,7 +119,7 @@ Harvestino brings your vegetable garden into Home Assistant: a sowing and harves
 
 ![Setup wizard: a few questions and your garden is ready](docs/setup-wizard.png)
 
-Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States and Canada (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 110 crops or by your Home Assistant AI, your own plant photos, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → Harvestino*, or `type: custom:moestuin-card`).
+Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States and Canada (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 110 crops or by your Home Assistant AI, your own plant photos, short questions about how your plants are doing (after sowing and planting, and the morning after hail, storm or heavy rain) with advice when things go wrong, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → Harvestino*, or `type: custom:moestuin-card`).
 
 ### Installation
 
@@ -124,7 +131,7 @@ You need Home Assistant 2026.11 or newer, with a GitHub account connected in the
 
    Or go to **Settings → Marketplace**, select *Add from link* and paste `https://github.com/dominiquedecaluwe2328/moestuin-ha`.
 2. Select **Harvestino** in the list, install it and restart Home Assistant. Then go to **Settings → Devices & services → Add integration → Harvestino**.
-3. Choose your language (Dutch, English, French or German) and check your garden location.
+3. Choose your language (Dutch, English, French or German) and check your garden location. You can change the location later in the settings.
 
 ### Talk to your garden
 
@@ -132,7 +139,11 @@ Works with Assist, Home Assistant's voice assistant, without any setup. Say or t
 
 ### Seed shop links and privacy
 
-Harvestino can show a "Buy seeds" link next to crops. The maker of Harvestino may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Harvestino runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details.
+Harvestino can show a "Buy seeds" link next to crops. The maker of Harvestino may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Harvestino runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details. When you open the weather history (temperature and rain of the past ten years), Harvestino asks [Open-Meteo](https://open-meteo.com/) for the weather, with the location of your garden rounded to about a kilometre. Weather data by Open-Meteo.com (CC BY 4.0).
+
+### Sources
+
+The extra tips for eight crops are written in our own words, based on articles in [Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) and [Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/) (both in Dutch).
 
 ### License
 

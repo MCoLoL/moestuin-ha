@@ -39,6 +39,7 @@ from .data import MoestuinConfigEntry, MoestuinData
 from .garden import GardenPlant
 from .texts import MONTHS
 from .voice_parser import FERTILIZE, HARVEST, PLANT, SOW, WATER, Item, Parsed, PlantNames, Target, parse, tokenize
+from .who import async_acting_as
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -688,7 +689,8 @@ class LogIntentHandler(intent.IntentHandler):
         language = "en" if intent_obj.language.startswith("en") else "nl"
         response = intent_obj.create_response()
         try:
-            response.async_set_speech(await self.voice.async_handle_intent(slots, language))
+            async with async_acting_as(intent_obj.hass, intent_obj.context):
+                response.async_set_speech(await self.voice.async_handle_intent(slots, language))
         except HomeAssistantError as err:
             raise intent.IntentHandleError(str(err)) from err
         return response
@@ -714,7 +716,8 @@ async def _async_listen(
     """Answer these sentences, using the same trigger as automations do."""
 
     async def answer(variables: dict[str, Any], context: Context | None = None) -> ScriptRunResult:
-        speech = await voice.async_handle(variables["trigger"]["sentence"], language)
+        async with async_acting_as(hass, context):
+            speech = await voice.async_handle(variables["trigger"]["sentence"], language)
         return ScriptRunResult(conversation_response=speech, service_response=None, variables={})
 
     @callback

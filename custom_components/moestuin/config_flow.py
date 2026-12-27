@@ -25,12 +25,13 @@ from homeassistant.helpers.selector import (
     TimeSelector,
 )
 
-from .climate import AUTO, CONF_CLIMATE, ZONES
+from .climate import AUTO, CONF_CLIMATE, ZONES, garden_location
 from .const import (
     CONF_AI_TASK_ENTITY,
     CONF_LANGUAGE,
     CONF_LOCATION,
     CONF_NOTIFY_FROST,
+    CONF_NOTIFY_CHECKUPS,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_MICROGREENS,
     CONF_NOTIFY_MONTHLY,
@@ -112,6 +113,7 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
             vol.Required(CONF_NOTIFY_MONTHLY, default=current.get(CONF_NOTIFY_MONTHLY, True)): BooleanSelector(),
             vol.Required(CONF_NOTIFY_FERTILIZE, default=current.get(CONF_NOTIFY_FERTILIZE, True)): BooleanSelector(),
             vol.Required(CONF_NOTIFY_MICROGREENS, default=current.get(CONF_NOTIFY_MICROGREENS, True)): BooleanSelector(),
+            vol.Required(CONF_NOTIFY_CHECKUPS, default=current.get(CONF_NOTIFY_CHECKUPS, True)): BooleanSelector(),
             vol.Required(
                 CONF_NOTIFY_TIME, default=current.get(CONF_NOTIFY_TIME, DEFAULT_NOTIFY_TIME)
             ): TimeSelector(),
@@ -178,13 +180,24 @@ class MoestuinOptionsFlow(OptionsFlowWithReload):
     ) -> ConfigFlowResult:
         """Show the settings."""
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
+            location = user_input.pop(CONF_LOCATION)
+            return self.async_create_entry(
+                data={
+                    **user_input,
+                    CONF_LATITUDE: location[CONF_LATITUDE],
+                    CONF_LONGITUDE: location[CONF_LONGITUDE],
+                }
+            )
         current = {**self.config_entry.data, **self.config_entry.options}
+        latitude, longitude = garden_location(self.hass, self.config_entry)
         schema = vol.Schema(
             {
                 vol.Required(
                     CONF_LANGUAGE, default=current.get(CONF_LANGUAGE, DEFAULT_LANGUAGE)
                 ): _language_selector(),
+                vol.Required(
+                    CONF_LOCATION, default={CONF_LATITUDE: latitude, CONF_LONGITUDE: longitude}
+                ): LocationSelector(),
                 vol.Required(CONF_CLIMATE, default=current.get(CONF_CLIMATE, AUTO)): _climate_selector(),
                 **_settings_schema(self.hass, current),
             }

@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -9,6 +10,8 @@ import pytest
 
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
+
+FRONTEND = Path(__file__).parent.parent / "custom_components" / "moestuin" / "frontend"
 
 
 async def test_tip_of_the_day(hass: HomeAssistant, entry) -> None:
@@ -129,11 +132,11 @@ def test_microgreen_pictures_exist() -> None:
 @pytest.mark.parametrize(
     ("language", "names"),
     [
-        ("nl", ["Mijn tuin", "Kiemgroenten", "Encyclopedie"]),
-        ("en-GB", ["My garden", "Microgreens", "Plant guide"]),
-        ("fr", ["Mon potager", "Micropousses", "Encyclopédie"]),
-        ("de", ["Mein Garten", "Microgreens", "Lexikon"]),
-        ("es", ["My garden", "Microgreens", "Plant guide"]),
+        ("nl", ["Mijn tuin", "Activiteiten", "Kiemgroenten", "Encyclopedie", "Weerhistorie"]),
+        ("en-GB", ["My garden", "Activities", "Microgreens", "Plant guide", "Weather history"]),
+        ("fr", ["Mon potager", "Activités", "Micropousses", "Encyclopédie", "Historique météo"]),
+        ("de", ["Mein Garten", "Aktivitäten", "Microgreens", "Lexikon", "Wetterrückblick"]),
+        ("es", ["My garden", "Activities", "Microgreens", "Plant guide", "Weather history"]),
     ],
 )
 def test_panel_buttons_have_names(language: str, names: list[str]) -> None:
@@ -157,3 +160,12 @@ def test_panel_buttons_have_names(language: str, names: list[str]) -> None:
         capture_output=True, text=True, check=True, timeout=30,
     )
     assert json.loads(result.stdout) == names
+
+
+@pytest.mark.parametrize("path", sorted(FRONTEND.glob("moestuin-*.js")), ids=lambda path: path.stem)
+def test_called_methods_exist(path: Path) -> None:
+    """A call to a method that is gone breaks the whole card, and only in the browser."""
+    script = path.read_text()
+    called = set(re.findall(r"this\.(_\w+)\(", script))
+    known = set(re.findall(r"^\s+(?:static |async |get |set |\*)*(_\w+)\(.*\{", script, re.M)) | set(re.findall(r"this\.(_\w+) = ", script))
+    assert not called - known

@@ -11,7 +11,7 @@ import subprocess
 
 import pytest
 
-from custom_components.moestuin import locations, microgreens, setup_wizard, texts, weekly
+from custom_components.moestuin import checkup_texts, locations, microgreens, setup_wizard, texts, weekly
 from custom_components.moestuin.climate import COOL, MILD
 from custom_components.moestuin.const import CONF_LANGUAGE, LANGUAGES
 from custom_components.moestuin.crops import CropDatabase
@@ -49,7 +49,7 @@ def test_translation_files(language: str) -> None:
     assert all(placeholders(other[key]) == placeholders(value) for key, value in english.items())
 
 
-@pytest.mark.parametrize("module", [texts, weekly, locations, microgreens])
+@pytest.mark.parametrize("module", [texts, weekly, locations, microgreens, checkup_texts])
 def test_messages(module) -> None:
     """Every message exists in all languages, with the same values to fill in."""
     assert set(module.TEXTS) == set(LANGUAGES) == set(LANGUAGE_NAMES) == set(texts.MONTHS) == set(setup_wizard.BED_NAMES)
@@ -188,7 +188,7 @@ def test_card_texts() -> None:
       console.log(JSON.stringify(out));
     """
     tables = [
-        ("moestuin-card.js", "I18N"), ("moestuin-card.js", "PLACE_TEXT"), ("moestuin-guide.js", "TEXTS"),
+        ("moestuin-card.js", "I18N"), ("moestuin-card.js", "PLACE_TEXT"), ("moestuin-activities.js", "TEXTS"), ("moestuin-checkups.js", "TEXTS"), ("moestuin-guide.js", "TEXTS"), ("moestuin-history.js", "TEXTS"),
         ("moestuin-microgreens.js", "TEXTS"), ("moestuin-wizard.js", "TEXTS"), ("moestuin-yearplan.js", "T"),
     ]
     result = subprocess.run(

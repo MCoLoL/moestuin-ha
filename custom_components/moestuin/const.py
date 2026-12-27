@@ -27,6 +27,7 @@ SHARE_URL: Final = "https://moestuin-inbox.moestuin-ha.workers.dev/"
 CONF_SIDEBAR: Final = "sidebar"
 CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 CONF_NOTIFY_MICROGREENS: Final = "notify_microgreens"
+CONF_NOTIFY_CHECKUPS: Final = "notify_checkups"
 
 LANGUAGES: Final = ["nl", "en", "fr", "de"]
 DEFAULT_LANGUAGE: Final = "nl"
@@ -62,6 +63,13 @@ LOG_FERTILIZE: Final = "fertilize"
 LOG_WATER: Final = "water"
 LOG_PROBLEM: Final = "problem"
 LOG_PHOTO: Final = "photo"  # just a picture of the plant
+LOG_PRICK_OUT: Final = "prick_out"
+LOG_THIN: Final = "thin"
+LOG_CUTTINGS: Final = "cuttings"
+LOG_CARE: Final = "care"  # pruning, earthing up and other jobs; which one is in "job"
+LOG_CHECKUP: Final = "checkup"  # an answer to "how is it doing?", see checkups.py
+# Looking after a plant that is already there: these say nothing about when it was planted.
+CARE_ACTIONS: Final = [LOG_PRICK_OUT, LOG_THIN, LOG_CUTTINGS, LOG_CARE]
 LOG_ACTIONS: Final = [
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
@@ -71,6 +79,7 @@ LOG_ACTIONS: Final = [
     LOG_WATER,
     LOG_PROBLEM,
     LOG_PHOTO,
+    *CARE_ACTIONS,
     ACTION_HARVEST,
 ]
 # Actions after which a plant is in the ground and can be fed.
@@ -142,6 +151,7 @@ ATTR_WATER_MINUTES: Final = "water_minutes"
 
 SERVICE_IDENTIFY_PROBLEM: Final = "identify_problem"
 ATTR_LOG: Final = "log"
+ATTR_JOB: Final = "job"
 
 # After the season: a review per plant.
 SERVICE_REVIEW_PLANT: Final = "review_plant"

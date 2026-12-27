@@ -18,12 +18,14 @@ from .const import (
     ACTION_PLANT_OUT,
     ACTION_SOW_OUTDOORS,
     ACTIONS,
+    CARE_ACTIONS,
     DOMAIN,
     FERTILIZE_INTERVAL_DAYS,
     FERTILIZE_MONTHS,
     IN_GROUND_ACTIONS,
     DEFAULT_PLAN_LENGTH_CM,
     DEFAULT_PLAN_WIDTH_CM,
+    LOG_CHECKUP,
     LOG_FERTILIZE,
     LOG_SET_OUT,
     LOG_PROBLEM,
@@ -37,6 +39,7 @@ from .crops import Crop, CropDatabase, Variety
 from .locations import OPEN, place_months
 from .seeds import Seed
 from .texts import month_ranges, text
+from .who import LOGGED_BY
 
 STORAGE_VERSION = 1
 STORAGE_KEY = f"{DOMAIN}.garden"
@@ -58,7 +61,7 @@ class GardenPlant:
     details: dict[str, Any] = field(default_factory=dict)
     photo_url: str | None = None
     photo_page: str | None = None
-    # Planting diary: [{"id", "date", "action", "note"}], see LOG_ACTIONS.
+    # Planting diary: [{"id", "date", "action", "note", "by"}], see LOG_ACTIONS.
     log: list[dict[str, Any]] = field(default_factory=list)
     kind: str | None = None  # seed, plant, bulb, tuber, green_manure
     family: str | None = None
@@ -110,6 +113,7 @@ class GardenPlant:
         amount: float | None = None,
         unit: str | None = None,
         photo: str | None = None,
+        job: str | None = None,
     ) -> dict[str, Any]:
         """Record something done with this plant."""
         entry: dict[str, Any] = {"id": uuid.uuid4().hex[:12], "date": day.isoformat(), "action": action, "note": note or None}
@@ -118,9 +122,13 @@ class GardenPlant:
             entry["unit"] = unit or "kg"
         if photo:
             entry["photo"] = photo
+        if job:
+            entry["job"] = job
+        if by := LOGGED_BY.get():
+            entry["by"] = by
         self.log.append(entry)
         self.log.sort(key=lambda item: item["date"])
-        if action not in (LOG_FERTILIZE, LOG_WATER, LOG_PROBLEM, LOG_PHOTO, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
+        if action not in (LOG_FERTILIZE, LOG_WATER, LOG_PROBLEM, LOG_PHOTO, LOG_CHECKUP, ACTION_HARVEST, *CARE_ACTIONS) and (self.planted_on is None or day.isoformat() < self.planted_on):
             self.planted_on = day.isoformat()
         return entry
 
@@ -434,6 +442,9 @@ class Garden:
         self._beds: dict[str, Bed] = {}
         self._seeds: dict[str, Seed] = {}
         self.rain: dict[str, float] = {}
+        # Severe weather: [{"date", "kind", "value", "sent", "answered"}], see checkups.py.
+        self.weather_events: list[dict[str, Any]] = []
+        self.snoozed: dict[str, str] = {}  # questions to ask again later: plant uid (or "weather") -> date
         self.zone = TEMPERATE  # the climate, for the watering and feeding season
         self.plan_width = DEFAULT_PLAN_WIDTH_CM
         self.plan_length = DEFAULT_PLAN_LENGTH_CM
@@ -457,6 +468,8 @@ class Garden:
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
         self._seeds = {item["id"]: Seed(**item) for item in data.get("seeds", [])}
         self.rain = {str(k): float(v) for k, v in (data.get("rain") or {}).items()}
+        self.weather_events = [dict(item) for item in data.get("weather_events", [])]
+        self.snoozed = dict(data.get("snoozed") or {})
         plan = data.get("plan") or {}
         self.plan_width = int(plan.get("width", DEFAULT_PLAN_WIDTH_CM))
         self.plan_length = int(plan.get("length", DEFAULT_PLAN_LENGTH_CM))
@@ -542,6 +555,34 @@ class Garden:
         self.rain[day.isoformat()] = round(mm, 1)
         cutoff = (day - timedelta(days=60)).isoformat()
         self.rain = {d: v for d, v in self.rain.items() if d >= cutoff}
+        await self._async_save()
+
+    # ---------- severe weather and questions ----------
+
+    async def async_record_weather(self, day: date, events: dict[str, float | None], keep_days: int) -> None:
+        """Remember severe weather of a day; the value grows while it gets worse."""
+        changed = False
+        for kind, value in events.items():
+            known = next((e for e in self.weather_events if e["date"] == day.isoformat() and e["kind"] == kind), None)
+            if known is None:
+                self.weather_events.append({"date": day.isoformat(), "kind": kind, "value": value})
+                changed = True
+            elif known["value"] != value:
+                known["value"] = value
+                changed = True
+        if changed:
+            cutoff = (day - timedelta(days=keep_days)).isoformat()
+            self.weather_events = [event for event in self.weather_events if event["date"] >= cutoff]
+            await self._async_save()
+
+    async def async_snooze(self, key: str, until: date) -> None:
+        """Ask a question again on a later day."""
+        self.snoozed = {k: v for k, v in self.snoozed.items() if k == "weather" or k in self._plants}
+        self.snoozed[key] = until.isoformat()
+        await self._async_save()
+
+    async def async_save_changes(self) -> None:
+        """Store changes made to several plants or events at once."""
         await self._async_save()
 
     # ---------- seeds ----------
@@ -653,6 +694,8 @@ class Garden:
                 "beds": [asdict(b) for b in self._beds.values()],
                 "seeds": [asdict(s) for s in self._seeds.values()],
                 "rain": self.rain,
+                "weather_events": self.weather_events,
+                "snoozed": self.snoozed,
                 "plan": {"width": self.plan_width, "length": self.plan_length},
             }
         )

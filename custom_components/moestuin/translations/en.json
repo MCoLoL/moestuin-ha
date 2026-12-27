@@ -20,6 +20,7 @@
           "notify_monthly": "Monthly overview on the 1st (without weekend overview)",
           "notify_fertilize": "Notify when it is time to feed",
           "notify_microgreens": "Notify when microgreens can go into the light or are ready",
+          "notify_checkups": "Ask how your plants are doing, also after severe weather",
           "notify_time": "Time for notifications",
           "sidebar": "Show Harvestino in the sidebar",
           "shop_links": "Show seed shop links"
@@ -34,7 +35,8 @@
           "sidebar": "Adds a Harvestino app to the Home Assistant menu.",
           "shop_links": "Shows a link to buy seeds next to crops. The maker of Harvestino may receive a small commission through these links, at no extra cost to you.",
           "notify_weekly": "One message with what you can do that weekend, matched to the weather. Replaces the separate messages for watering, feeding and the monthly overview. Only real frost and drought in warm weather are also reported on other days.",
-          "notify_time": "Also used for the weekend overview on Saturday. Choose a time in the morning."
+          "notify_time": "Also used for the weekend overview on Saturday. Choose a time in the morning.",
+          "notify_checkups": "Questions on Saturday about coming up, settling in and growing. After heavy rain, storm, hail, great heat or frost, Harvestino asks the next morning whether there is damage."
         }
       }
     }
@@ -45,6 +47,7 @@
         "title": "Garden settings",
         "data": {
           "language": "Language",
+          "location": "Garden location",
           "climate": "Climate",
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
@@ -55,6 +58,7 @@
           "notify_monthly": "Monthly overview on the 1st (without weekend overview)",
           "notify_fertilize": "Notify when it is time to feed",
           "notify_microgreens": "Notify when microgreens can go into the light or are ready",
+          "notify_checkups": "Ask how your plants are doing, also after severe weather",
           "notify_time": "Time for notifications",
           "sidebar": "Show Harvestino in the sidebar",
           "shop_links": "Show seed shop links",
@@ -62,6 +66,7 @@
         },
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
+          "location": "Used for your climate and for the weather history.",
           "climate": "Decides when you can sow, plant and harvest. Automatic looks at the location and height of your garden.",
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
@@ -70,7 +75,8 @@
           "shop_links": "Shows a link to buy seeds next to crops. The maker of Harvestino may receive a small commission through these links, at no extra cost to you.",
           "share_new_plants": "Sends the name and the AI-filled growing details of plants that are not in the list to the Harvestino makers, so they can be added in a later version. Nothing about you or your garden is sent.",
           "notify_weekly": "One message with what you can do that weekend, matched to the weather. Replaces the separate messages for watering, feeding and the monthly overview. Only real frost and drought in warm weather are also reported on other days.",
-          "notify_time": "Also used for the weekend overview on Saturday. Choose a time in the morning."
+          "notify_time": "Also used for the weekend overview on Saturday. Choose a time in the morning.",
+          "notify_checkups": "Questions on Saturday about coming up, settling in and growing. After heavy rain, storm, hail, great heat or frost, Harvestino asks the next morning whether there is damage."
         }
       }
     }
@@ -219,6 +225,10 @@
         "water": "Watered",
         "problem": "Problem spotted",
         "photo": "Photo",
+        "prick_out": "Pricked out",
+        "thin": "Thinned",
+        "cuttings": "Cuttings taken",
+        "care": "Cared for",
         "harvest": "Harvested"
       }
     },
@@ -322,6 +332,23 @@
         "leek": "Leek",
         "popcorn": "Popcorn shoots"
       }
+    },
+    "checkup_question": {
+      "options": {
+        "sprouted": "Is it coming up?",
+        "settled": "Has it settled in?",
+        "growing": "How is it growing?",
+        "recovered": "Has it recovered?",
+        "weather": "Weather damage"
+      }
+    },
+    "checkup_answer": {
+      "options": {
+        "good": "Good",
+        "partly": "So-so",
+        "bad": "Bad",
+        "later": "Ask later"
+      }
     }
   },
   "entity": {
@@ -377,6 +404,9 @@
       },
       "planting_diary": {
         "name": "Planting diary"
+      },
+      "activities": {
+        "name": "Activity calendar"
       }
     },
     "todo": {
@@ -427,6 +457,12 @@
     },
     "microgreens_too_early": {
       "message": "You cannot harvest before sowing."
+    },
+    "checkup_closed": {
+      "message": "This question has already been answered."
+    },
+    "checkup_needs_plants": {
+      "message": "Choose which plant it is about."
     }
   },
   "services": {
@@ -491,6 +527,10 @@
         "photo": {
           "name": "Photo",
           "description": "A photo from Media (media-source://...). Becomes the plant's photo."
+        },
+        "job": {
+          "name": "Job",
+          "description": "Which job it was, for example earth_up. The activity calendar fills this in."
         }
       }
     },
@@ -835,6 +875,40 @@
         "tray": {
           "name": "Tray",
           "description": "The id of the tray, or the name of the microgreen."
+        }
+      }
+    },
+    "answer_checkup": {
+      "name": "Answer check-up",
+      "description": "Answer a question about how a plant is doing, or about damage after severe weather.",
+      "fields": {
+        "question": {
+          "name": "Question",
+          "description": "Coming up, settled in, growth, recovered or weather damage."
+        },
+        "answer": {
+          "name": "Answer",
+          "description": "Good, so-so, bad or ask later."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Name of the plant. Not needed for the question about the weather."
+        },
+        "damaged": {
+          "name": "Damaged plants",
+          "description": "For the question about the weather: which plants are damaged."
+        },
+        "until": {
+          "name": "Up to and including",
+          "description": "For the question about the weather: the last day the answer is about."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "What you saw, for example: torn leaves on the west side."
+        },
+        "photo": {
+          "name": "Photo",
+          "description": "A photo from the Home Assistant media library."
         }
       }
     }
